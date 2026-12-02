@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Substation" section_id="73b4647b66f142d39dbb379ccae2c569" sys_domain="global" table="x_2335532_field_0_ufs_substn" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>81b1bed385354c24bca07e9f3ce27bfd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Substation" display_value="Substation" name="x_2335532_field_0_ufs_substn" sys_domain="global" view="Default view">73b4647b66f142d39dbb379ccae2c569</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>number</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>0e1b8ab5b7bf405fba29a0c321bbf2fa</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Substation" display_value="Substation" name="x_2335532_field_0_ufs_substn" sys_domain="global" view="Default view">73b4647b66f142d39dbb379ccae2c569</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>name</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>f64278df0f1d4d9884452ce3d1c535f6</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Substation" display_value="Substation" name="x_2335532_field_0_ufs_substn" sys_domain="global" view="Default view">73b4647b66f142d39dbb379ccae2c569</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>area</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>764e99f6e00e4bd5a07e8c22b41920f0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Substation" display_value="Substation" name="x_2335532_field_0_ufs_substn" sys_domain="global" view="Default view">73b4647b66f142d39dbb379ccae2c569</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>incharge</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>1f51f7acb6a14125a4481494f1cc59e0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Substation" display_value="Substation" name="x_2335532_field_0_ufs_substn" sys_domain="global" view="Default view">73b4647b66f142d39dbb379ccae2c569</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>778adaf24dbb4b4cb49e5bfbe71692c8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Substation" display_value="Substation" name="x_2335532_field_0_ufs_substn" sys_domain="global" view="Default view">73b4647b66f142d39dbb379ccae2c569</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>voltage_kv</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>05fab8d066534feb8e9c34fe19300221</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Substation" display_value="Substation" name="x_2335532_field_0_ufs_substn" sys_domain="global" view="Default view">73b4647b66f142d39dbb379ccae2c569</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>capacity_mva</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>65c06b42694c4c0b816b8ee9e342491d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Substation" display_value="Substation" name="x_2335532_field_0_ufs_substn" sys_domain="global" view="Default view">73b4647b66f142d39dbb379ccae2c569</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>status</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>6c5ed7325eaa4ce086dd7c1a04e122b4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Substation" display_value="Substation" name="x_2335532_field_0_ufs_substn" sys_domain="global" view="Default view">73b4647b66f142d39dbb379ccae2c569</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>active</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>f6915d54bad64814a4a9c60d3c557266</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Substation" display_value="Substation" name="x_2335532_field_0_ufs_substn" sys_domain="global" view="Default view">73b4647b66f142d39dbb379ccae2c569</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>ecb57d577b924b59bde356f481af8bb8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Substation" display_value="Substation" name="x_2335532_field_0_ufs_substn" sys_domain="global" view="Default view">73b4647b66f142d39dbb379ccae2c569</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Substation</caption>
+            <header>false</header>
+            <name>x_2335532_field_0_ufs_substn</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 22:45:00</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>73b4647b66f142d39dbb379ccae2c569</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2335532_field_0_ufs_substn</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+            <sys_update_name>sys_ui_section_73b4647b66f142d39dbb379ccae2c569</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 22:45:00</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

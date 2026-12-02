@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="692dcd477f5a4e7f853661d596b194a3" label="Transformer" name="x_2335532_field_0_ufs_xfrmr" type="collection">
+        <element label="Area" name="area" reference="x_2335532_field_0_ufs_area" type="reference"/>
+        <element default="true" label="Active" name="active" type="boolean"/>
+        <element choice="1" label="Phase Type" name="phase_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Single Phase" sequence="1" value="single_phase"/>
+                <element inactive_on_update="false" label="Three Phase" sequence="2" value="three_phase"/>
+            </choice>
+        </element>
+        <element label="Critical Facility" name="critical_facility" type="boolean"/>
+        <element choice="1" label="Status" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Active" sequence="1" value="active"/>
+                <element inactive_on_update="false" label="Inactive" sequence="2" value="inactive"/>
+                <element inactive_on_update="false" label="Faulty" sequence="4" value="faulty"/>
+                <element inactive_on_update="false" label="Under Maintenance" sequence="3" value="under_maintenance"/>
+            </choice>
+        </element>
+        <element label="Capacity (kVA)" name="capacity_kva" type="integer"/>
+        <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element label="Feeder" name="feeder" reference="x_2335532_field_0_ufs_feeder" type="reference"/>
+        <element label="Installation Site" max_length="200" name="installation_site" type="string"/>
+        <index name="index">
+            <element name="area"/>
+        </index>
+        <index name="index2">
+            <element name="feeder"/>
+        </index>
+    </element>
+</database>

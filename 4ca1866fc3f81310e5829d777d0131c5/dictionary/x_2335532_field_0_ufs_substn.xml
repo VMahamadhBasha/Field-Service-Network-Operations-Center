@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="edf731bbb6844ff38c3a31abbb6d13be" label="Substation" name="x_2335532_field_0_ufs_substn" type="collection">
+        <element choice="1" label="Status" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Under Maintenance" sequence="3" value="under_maintenance"/>
+                <element inactive_on_update="false" label="Active" sequence="1" value="active"/>
+                <element inactive_on_update="false" label="Inactive" sequence="2" value="inactive"/>
+            </choice>
+        </element>
+        <element label="Area" name="area" reference="x_2335532_field_0_ufs_area" type="reference"/>
+        <element default="true" label="Active" name="active" type="boolean"/>
+        <element label="Capacity (MVA)" name="capacity_mva" type="decimal"/>
+        <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element label="Voltage (kV)" name="voltage_kv" type="integer"/>
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element label="In-charge" name="incharge" reference="sys_user" type="reference"/>
+        <index name="index">
+            <element name="area"/>
+        </index>
+        <index name="index2">
+            <element name="incharge"/>
+        </index>
+    </element>
+</database>

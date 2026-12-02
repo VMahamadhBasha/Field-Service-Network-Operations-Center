@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Feeder" section_id="457d9542d64a4470865499226340396e" sys_domain="global" table="x_2335532_field_0_ufs_feeder" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>c005b29af983447fb6cc8061fff35c4b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Feeder" display_value="Feeder" name="x_2335532_field_0_ufs_feeder" sys_domain="global" view="Default view">457d9542d64a4470865499226340396e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>number</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>d41bf487cd3c446b9c437525e8f108e9</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Feeder" display_value="Feeder" name="x_2335532_field_0_ufs_feeder" sys_domain="global" view="Default view">457d9542d64a4470865499226340396e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>name</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>063616014f0041ed92852422d4c30710</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Feeder" display_value="Feeder" name="x_2335532_field_0_ufs_feeder" sys_domain="global" view="Default view">457d9542d64a4470865499226340396e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>substation</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>7e736fc3a7984f669821a6b278f19393</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Feeder" display_value="Feeder" name="x_2335532_field_0_ufs_feeder" sys_domain="global" view="Default view">457d9542d64a4470865499226340396e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>feeder_type</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>fc1eb20ba1554a7a8a8d6cbdd5494abe</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Feeder" display_value="Feeder" name="x_2335532_field_0_ufs_feeder" sys_domain="global" view="Default view">457d9542d64a4470865499226340396e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>f25aafa1ccf848988d558ce20b99ca20</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Feeder" display_value="Feeder" name="x_2335532_field_0_ufs_feeder" sys_domain="global" view="Default view">457d9542d64a4470865499226340396e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>voltage_kv</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>6e4d7df26426459dad290aa45e9bcae3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Feeder" display_value="Feeder" name="x_2335532_field_0_ufs_feeder" sys_domain="global" view="Default view">457d9542d64a4470865499226340396e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>length_km</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>9fb9c3ecfc6943cabc3ae0c6644589d2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Feeder" display_value="Feeder" name="x_2335532_field_0_ufs_feeder" sys_domain="global" view="Default view">457d9542d64a4470865499226340396e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>status</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>f2cc24b9277f4525bd8ef688fe48f947</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Feeder" display_value="Feeder" name="x_2335532_field_0_ufs_feeder" sys_domain="global" view="Default view">457d9542d64a4470865499226340396e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>active</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>a7d85ba8405f473eb3d8c33c6acfc327</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Feeder" display_value="Feeder" name="x_2335532_field_0_ufs_feeder" sys_domain="global" view="Default view">457d9542d64a4470865499226340396e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:11</sys_created_on>
+            <sys_id>714e90d373434cb9956afcbcf9d9ad2c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Feeder" display_value="Feeder" name="x_2335532_field_0_ufs_feeder" sys_domain="global" view="Default view">457d9542d64a4470865499226340396e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:11</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Feeder</caption>
+            <header>false</header>
+            <name>x_2335532_field_0_ufs_feeder</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 22:45:00</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>457d9542d64a4470865499226340396e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2335532_field_0_ufs_feeder</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+            <sys_update_name>sys_ui_section_457d9542d64a4470865499226340396e</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 22:45:00</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

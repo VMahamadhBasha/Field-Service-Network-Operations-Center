@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="request_subtype" table="x_2335532_field_0_ufs_request" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>request_subtype</element>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 22:44:53</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>request_subtype</sys_name>
+            <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+            <sys_update_name>sys_choice_x_2335532_field_0_ufs_request_request_subtype</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 22:44:53</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>new_connection</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Domestic Connection</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>domestic_connection</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>new_connection</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Commercial Connection</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>2</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>commercial_connection</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>new_connection</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Agricultural Connection</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>3</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>agricultural_connection</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>new_connection</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Industrial Connection</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>4</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>industrial_connection</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>meter_fault</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Meter Not Working</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>5</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>meter_not_working</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>meter_fault</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Meter Display Failure</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>6</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>meter_display_failure</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>meter_fault</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Meter Damaged</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>7</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>meter_damaged</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>meter_fault</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Incorrect Meter Operation</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>8</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>incorrect_meter_operation</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>meter_fault</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Meter Replacement</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>9</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>meter_replacement</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>meter_fault</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Other</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>10</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>other</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>power_outage</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Complete Power Failure</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>11</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>complete_power_failure</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>power_outage</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Intermittent Power Supply</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>12</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>intermittent_power_supply</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>power_outage</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Partial Power Interruption</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>13</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>partial_power_interruption</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>power_outage</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Low Voltage</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>14</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>low_voltage</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>power_outage</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Voltage Fluctuation</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>15</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>voltage_fluctuation</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>power_outage</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Other</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>16</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>other</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>utility_maintenance</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Transformer Maintenance</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>17</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>transformer_maintenance</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>utility_maintenance</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Feeder Inspection</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>18</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>feeder_inspection</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>utility_maintenance</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Feeder Repair</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>19</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>feeder_repair</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>utility_maintenance</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Substation Maintenance</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>20</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>substation_maintenance</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>utility_maintenance</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Distribution Line Inspection</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>21</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>distribution_line_inspection</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>utility_maintenance</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Distribution Line Repair</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>22</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>distribution_line_repair</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>utility_maintenance</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Scheduled Preventive Maintenance</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>23</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:06</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:06</sys_updated_on>
+            <value>scheduled_preventive_maintenance</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>utility_maintenance</dependent_value>
+            <element>request_subtype</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Emergency Equipment Maintenance</label>
+            <language>en</language>
+            <name>x_2335532_field_0_ufs_request</name>
+            <sequence>24</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:07</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:07</sys_updated_on>
+            <value>emergency_equipment_maintenance</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="fa53713639fe4ac6bb2ef1f9de319331" label="Area" name="x_2335532_field_0_ufs_area" type="collection">
+        <element label="Parent" name="parent" reference="x_2335532_field_0_ufs_area" type="reference"/>
+        <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element label="Pincode" max_length="20" name="pincode" type="string"/>
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element choice="1" label="Area Type" name="area_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="City" sequence="1" value="city"/>
+                <element inactive_on_update="false" label="Village" sequence="2" value="village"/>
+                <element inactive_on_update="false" label="Street" sequence="3" value="street"/>
+            </choice>
+        </element>
+        <element default="true" label="Active" name="active" type="boolean"/>
+        <index name="index">
+            <element name="parent"/>
+        </index>
+    </element>
+</database>

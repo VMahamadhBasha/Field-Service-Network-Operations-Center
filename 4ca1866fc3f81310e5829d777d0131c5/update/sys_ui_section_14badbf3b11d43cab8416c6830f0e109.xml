@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Transformer" section_id="14badbf3b11d43cab8416c6830f0e109" sys_domain="global" table="x_2335532_field_0_ufs_xfrmr" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_id>f1976b2a9ab54df69d484ff67c3a93ae</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Transformer" display_value="Transformer" name="x_2335532_field_0_ufs_xfrmr" sys_domain="global" view="Default view">14badbf3b11d43cab8416c6830f0e109</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>number</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_id>f53a59ec7bb44d8c80f21d2fbc43ec67</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Transformer" display_value="Transformer" name="x_2335532_field_0_ufs_xfrmr" sys_domain="global" view="Default view">14badbf3b11d43cab8416c6830f0e109</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>name</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_id>bde31ef8d4414c0bab122c29ff782bfe</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Transformer" display_value="Transformer" name="x_2335532_field_0_ufs_xfrmr" sys_domain="global" view="Default view">14badbf3b11d43cab8416c6830f0e109</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>feeder</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_id>4bac356f485942ab8778ffbfb6ffd229</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Transformer" display_value="Transformer" name="x_2335532_field_0_ufs_xfrmr" sys_domain="global" view="Default view">14badbf3b11d43cab8416c6830f0e109</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>area</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_id>a7efdd036973438ca99fe9c7bd2c1b08</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Transformer" display_value="Transformer" name="x_2335532_field_0_ufs_xfrmr" sys_domain="global" view="Default view">14badbf3b11d43cab8416c6830f0e109</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>installation_site</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_id>7207bf79d5084bf9bd1362463f26cfd4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Transformer" display_value="Transformer" name="x_2335532_field_0_ufs_xfrmr" sys_domain="global" view="Default view">14badbf3b11d43cab8416c6830f0e109</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_id>61b2246a1dab420f84a0dcba7791a6e6</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Transformer" display_value="Transformer" name="x_2335532_field_0_ufs_xfrmr" sys_domain="global" view="Default view">14badbf3b11d43cab8416c6830f0e109</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>capacity_kva</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_id>572ddd1be5ac4be3af2a66379d6ac6e1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Transformer" display_value="Transformer" name="x_2335532_field_0_ufs_xfrmr" sys_domain="global" view="Default view">14badbf3b11d43cab8416c6830f0e109</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>phase_type</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_id>abaa963992104d8c9dd9b78cb8a9008e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Transformer" display_value="Transformer" name="x_2335532_field_0_ufs_xfrmr" sys_domain="global" view="Default view">14badbf3b11d43cab8416c6830f0e109</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>status</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_id>80544f2b6c86470ba38d7c14fcbe265b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Transformer" display_value="Transformer" name="x_2335532_field_0_ufs_xfrmr" sys_domain="global" view="Default view">14badbf3b11d43cab8416c6830f0e109</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>critical_facility</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_id>11b89a3b70d74bb9ba27582c875eb01b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Transformer" display_value="Transformer" name="x_2335532_field_0_ufs_xfrmr" sys_domain="global" view="Default view">14badbf3b11d43cab8416c6830f0e109</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>active</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_id>62d48027797e4accbd932766084fb7d7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Transformer" display_value="Transformer" name="x_2335532_field_0_ufs_xfrmr" sys_domain="global" view="Default view">14badbf3b11d43cab8416c6830f0e109</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>12</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_id>9b0c184cc917491b826ae4474921c80c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Transformer" display_value="Transformer" name="x_2335532_field_0_ufs_xfrmr" sys_domain="global" view="Default view">14badbf3b11d43cab8416c6830f0e109</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Transformer</caption>
+            <header>false</header>
+            <name>x_2335532_field_0_ufs_xfrmr</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 22:44:59</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>14badbf3b11d43cab8416c6830f0e109</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2335532_field_0_ufs_xfrmr</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+            <sys_update_name>sys_ui_section_14badbf3b11d43cab8416c6830f0e109</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 22:44:59</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

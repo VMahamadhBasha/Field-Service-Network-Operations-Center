@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_index">
+  <sys_index action="DELETE" apply_defaults="true">
+    <sys_id>7d7125f5afda464f847ad11ae6f45850</sys_id>
+    <sys_scope display_value="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+    <sys_update_name>sys_index_x_2335532_field_0_ufs_permit_request</sys_update_name>
+    <col_name_string>request</col_name_string>
+    <index_col_name>c443c273d3d7441ebd3d6594bb201303</index_col_name>
+    <logical_table_name>x_2335532_field_0_ufs_permit</logical_table_name>
+    <unique_index>true</unique_index>
+  </sys_index>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>21f51c2b3bf81754a36804e0b5e45a31</instance_id>
+        <instance_name>dev503226</instance_name>
+        <name>sys_index_x_2335532_field_0_ufs_permit_request</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_index">
+  <sys_index action="INSERT_OR_UPDATE" apply_defaults="true">
+    <sys_id>7d7125f5afda464f847ad11ae6f45850</sys_id>
+    <sys_scope display_value="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+    <sys_update_name>sys_index_x_2335532_field_0_ufs_permit_request</sys_update_name>
+    <col_name_string>request</col_name_string>
+    <index_col_name>c443c273d3d7441ebd3d6594bb201303</index_col_name>
+    <logical_table_name>x_2335532_field_0_ufs_permit</logical_table_name>
+    <unique_index>true</unique_index>
+  </sys_index>
+</record_update>]]></payload>
+        <payload_hash>-1394256322</payload_hash>
+        <record_name>Work Permit: Request</record_name>
+        <reverted_from/>
+        <source>19a30663c33c1310e5829d777d013198</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 22:44:58</sys_created_on>
+        <sys_id>81c386a3c33c1310e5829d777d0131b2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a238eeb6a00000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 22:44:58</sys_updated_on>
+        <type>Indexes</type>
+        <update_guid>0dc386a3963c13107a688fa591cb50af</update_guid>
+        <update_guid_history>0dc386a3963c13107a688fa591cb50af:342304567</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 23:08:35</sys_created_on>
+        <sys_db_object display_value="" name="sys_index">sys_index</sys_db_object>
+        <sys_id>16534f5c5b2f4e38999375164499a210</sys_id>
+        <sys_metadata>7d7125f5afda464f847ad11ae6f45850</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2335532_field_0_ufs_permit</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>sys_index_x_2335532_field_0_ufs_permit_request</sys_update_name>
+        <sys_update_version display_value="sys_index_x_2335532_field_0_ufs_permit_request">81c386a3c33c1310e5829d777d0131b2</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 23:08:35</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

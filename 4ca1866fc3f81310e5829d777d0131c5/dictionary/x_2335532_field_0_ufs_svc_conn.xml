@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="dacc9d2246844e43aff50fdeb67dd089" label="Service Connection" name="x_2335532_field_0_ufs_svc_conn" type="collection">
+        <element display="true" label="Service Number" mandatory="true" max_length="40" name="service_number" type="string"/>
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element choice="1" label="Connection Type" name="connection_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Industrial" sequence="4" value="industrial"/>
+                <element inactive_on_update="false" label="Agricultural" sequence="3" value="agricultural"/>
+                <element inactive_on_update="false" label="Commercial" sequence="2" value="commercial"/>
+                <element inactive_on_update="false" label="Domestic" sequence="1" value="domestic"/>
+            </choice>
+        </element>
+        <element label="Critical Facility" name="critical_facility" type="boolean"/>
+        <element choice="1" label="Connection Status" name="connection_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Suspended" sequence="3" value="suspended"/>
+                <element inactive_on_update="false" label="Active" sequence="1" value="active"/>
+                <element inactive_on_update="false" label="Inactive" sequence="2" value="inactive"/>
+                <element inactive_on_update="false" label="Disconnected" sequence="4" value="disconnected"/>
+            </choice>
+        </element>
+        <element label="Village" name="village" reference="x_2335532_field_0_ufs_area" type="reference"/>
+        <element label="Meter Number" max_length="40" name="meter_number" type="string"/>
+        <element label="Contact Phone" max_length="40" name="contact_phone" type="string"/>
+        <element label="Door Number" max_length="40" name="door_number" type="string"/>
+        <element label="Contact Name" max_length="100" name="contact_name" type="string"/>
+        <element label="Customer" name="customer" reference="sys_user" type="reference"/>
+        <element default="true" label="Active" name="active" type="boolean"/>
+        <element label="Street" name="street" reference="x_2335532_field_0_ufs_area" type="reference"/>
+        <element label="Transformer" name="transformer" reference="x_2335532_field_0_ufs_xfrmr" type="reference"/>
+        <index name="index">
+            <element name="customer"/>
+        </index>
+        <index name="index2">
+            <element name="street"/>
+        </index>
+        <index name="index3">
+            <element name="transformer"/>
+        </index>
+        <index name="index4">
+            <element name="village"/>
+        </index>
+    </element>
+</database>

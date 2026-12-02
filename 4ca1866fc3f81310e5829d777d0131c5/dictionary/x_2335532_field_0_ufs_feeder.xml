@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="0b0967f7c8684faab7ffbdf3b3da3037" label="Feeder" name="x_2335532_field_0_ufs_feeder" type="collection">
+        <element choice="1" label="Status" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Active" sequence="1" value="active"/>
+                <element inactive_on_update="false" label="Inactive" sequence="2" value="inactive"/>
+                <element inactive_on_update="false" label="Under Maintenance" sequence="3" value="under_maintenance"/>
+            </choice>
+        </element>
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element label="Substation" name="substation" reference="x_2335532_field_0_ufs_substn" type="reference"/>
+        <element default="true" label="Active" name="active" type="boolean"/>
+        <element choice="1" label="Feeder Type" name="feeder_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Agricultural" sequence="3" value="agricultural"/>
+                <element inactive_on_update="false" label="Commercial" sequence="2" value="commercial"/>
+                <element inactive_on_update="false" label="Domestic" sequence="1" value="domestic"/>
+                <element inactive_on_update="false" label="Industrial" sequence="4" value="industrial"/>
+            </choice>
+        </element>
+        <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element label="Voltage (kV)" name="voltage_kv" type="integer"/>
+        <element label="Length (km)" name="length_km" type="decimal"/>
+        <index name="index">
+            <element name="substation"/>
+        </index>
+    </element>
+</database>
