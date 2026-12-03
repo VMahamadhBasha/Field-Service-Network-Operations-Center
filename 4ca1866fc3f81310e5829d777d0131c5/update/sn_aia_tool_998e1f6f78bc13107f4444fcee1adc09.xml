@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_tool">
+    <sn_aia_tool action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <description>Retrieves the valid predefined request subtypes for a given FSNOC request category from the existing ServiceNow choice configuration. Returns only active subtype choices belonging to the specified category. Does not create or modify records.</description>
+        <input_schema>[{"name":"request_category","description":"The original request category selected by the requester.","mandatory":true}]</input_schema>
+        <name>Get Valid Request Subtypes</name>
+        <record_type>custom</record_type>
+        <script><![CDATA[
+(function(inputs) {
+
+    var category = (inputs.request_category || "").trim();
+
+    var result = {
+        success: false,
+        request_category: category,
+        subtypes: [],
+        count: 0,
+        message: ""
+    };
+
+    // Only these categories require AI classification
+    var allowedCategories = [
+        "meter_fault",
+        "power_outage",
+        "utility_maintenance"
+    ];
+
+    if (allowedCategories.indexOf(category) === -1) {
+        result.message = "Invalid or unsupported request category. New Connection does not require AI classification.";
+        return result;
+    }
+
+    // Retrieve active subtype choices from ServiceNow
+    var choice = new GlideRecord("sys_choice");
+
+    choice.addQuery("name", "x_2335532_field_0_ufs_request");
+    choice.addQuery("element", "request_subtype");
+    choice.addQuery("dependent_value", category);
+    choice.addQuery("inactive", false);
+    choice.orderBy("sequence");
+    choice.query();
+
+    while (choice.next()) {
+
+        result.subtypes.push({
+            label: choice.getValue("label"),
+            value: choice.getValue("value")
+        });
+
+    }
+
+    result.count = result.subtypes.length;
+
+    if (result.count > 0) {
+        result.success = true;
+        result.message = "Valid request subtypes retrieved successfully.";
+    } else {
+        result.message = "No active subtype choices were found for this request category.";
+    }
+
+    return result;
+
+})(inputs);
+]]></script>
+        <sys_class_name>sn_aia_tool</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 05:21:29</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>998e1f6f78bc13107f4444fcee1adc09</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Get Valid Request Subtypes</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_tool_998e1f6f78bc13107f4444fcee1adc09</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 08:48:43</sys_updated_on>
+        <target_document/>
+        <target_document_table>sn_aia_tool</target_document_table>
+        <type>script</type>
+    </sn_aia_tool>
+</record_update>

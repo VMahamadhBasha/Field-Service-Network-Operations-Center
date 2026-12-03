@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_version">
+    <sn_aia_version action="INSERT_OR_UPDATE">
+        <condition/>
+        <instructions>1. Read the request category, short description, full description, and request source.
+
+2. Check the request category. If it is New Connection, stop classification because its subtype is selected by the requester.
+
+3. Retrieve the valid predefined subtypes for the selected category using the Get Valid Request Subtypes tool.
+
+4. Verify that the tool returned a successful result and a non-empty list of valid subtypes. If retrieval fails or returns no usable options, do not guess. Return Human Review.
+
+5. Understand the actual problem or maintenance requirement described by the requester. Identify the relevant symptoms, conditions, and intent.
+
+6. Compare the request details only against the retrieved subtypes for that category. Select a subtype only when the description provides sufficient supporting evidence.
+
+7. Return Classified when one valid subtype clearly matches. Return Needs Clarification when essential information is missing or multiple subtypes cannot be distinguished. Return Human Review when the request is conflicting, outside the supported options, or cannot be reliably classified.
+
+8. Return the classification status, exact subtype label, confidence, explanation, and clarification question or human review reason when applicable.
+
+9. Before completing, verify that the selected subtype exactly matches one of the retrieved options and belongs to the original request category. Never modify the original request or execute operational actions.</instructions>
+        <state>published</state>
+        <sys_class_name>sn_aia_version</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 05:16:10</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>934dd7e778bc13107f4444fcee1adcdd</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>V1</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_version_934dd7e778bc13107f4444fcee1adcdd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 05:50:29</sys_updated_on>
+        <target_id>135cd7a378bc13107f4444fcee1adc44</target_id>
+        <target_table>sn_aia_agent</target_table>
+        <version_name>V1</version_name>
+        <version_number>1</version_number>
+    </sn_aia_version>
+</record_update>

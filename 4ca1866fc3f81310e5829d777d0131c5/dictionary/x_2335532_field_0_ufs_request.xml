@@ -1,62 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element audit="true" db_object_id="8326eaf08c3b4eec88d0ddf6c918c378" extends="task" label="Request" name="x_2335532_field_0_ufs_request" type="collection">
-        <element choice="1" dependent="request_category" label="Request Subtype" name="request_subtype" type="choice">
+        <element label="Feeder" max_length="32" name="feeder" reference="x_2335532_field_0_ufs_feeder" type="reference"/>
+        <element label="Door Number" max_length="40" name="door_number" type="string"/>
+        <element label="Street" max_length="32" name="street" reference="x_2335532_field_0_ufs_area" type="reference"/>
+        <element label="Output" max_length="255" name="output" type="string_full_utf8"/>
+        <element choice="1" default="pending" label="Classification Status" max_length="40" name="classification_status" type="choice">
             <choice>
-                <element dependent_value="utility_maintenance" inactive_on_update="false" label="Substation Maintenance" sequence="20" value="substation_maintenance"/>
-                <element dependent_value="power_outage" inactive_on_update="false" label="Complete Power Failure" sequence="11" value="complete_power_failure"/>
-                <element dependent_value="power_outage" inactive_on_update="false" label="Voltage Fluctuation" sequence="15" value="voltage_fluctuation"/>
-                <element dependent_value="new_connection" inactive_on_update="false" label="Agricultural Connection" sequence="3" value="agricultural_connection"/>
+                <element inactive_on_update="false" label="Pending" sequence="1" value="pending"/>
+                <element inactive_on_update="false" label="rejected" value="rejected"/>
+                <element inactive_on_update="false" label="Human Review" sequence="4" value="human_review"/>
+                <element inactive_on_update="false" label="Needs Clarification" sequence="3" value="needs_clarification"/>
+                <element inactive_on_update="false" label="Classified" sequence="2" value="classified"/>
+            </choice>
+        </element>
+        <element choice="1" label="Work permit required" max_length="40" name="work_permit_required" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Not Required" value="not_required"/>
+                <element inactive_on_update="false" label="Required" value="required"/>
+            </choice>
+        </element>
+        <element choice="1" dependent="request_category" dependent_on_field="request_category" label="Request Subtype" max_length="40" name="request_subtype" type="choice" use_dependent_field="true">
+            <choice>
                 <element dependent_value="power_outage" inactive_on_update="false" label="Partial Power Interruption" sequence="13" value="partial_power_interruption"/>
-                <element dependent_value="new_connection" inactive_on_update="false" label="Industrial Connection" sequence="4" value="industrial_connection"/>
-                <element dependent_value="utility_maintenance" inactive_on_update="false" label="Feeder Inspection" sequence="18" value="feeder_inspection"/>
-                <element dependent_value="meter_fault" inactive_on_update="false" label="Meter Not Working" sequence="5" value="meter_not_working"/>
-                <element dependent_value="power_outage" inactive_on_update="false" label="Intermittent Power Supply" sequence="12" value="intermittent_power_supply"/>
-                <element dependent_value="power_outage" inactive_on_update="false" label="Low Voltage" sequence="14" value="low_voltage"/>
-                <element dependent_value="meter_fault" inactive_on_update="false" label="Meter Replacement" sequence="9" value="meter_replacement"/>
-                <element dependent_value="utility_maintenance" inactive_on_update="false" label="Distribution Line Inspection" sequence="21" value="distribution_line_inspection"/>
+                <element dependent_value="meter_fault" inactive_on_update="false" label="Other" sequence="10" value="other"/>
+                <element dependent_value="meter_fault" inactive_on_update="false" label="Meter Damaged" sequence="7" value="meter_damaged"/>
+                <element dependent_value="power_outage" inactive_on_update="false" label="Other" sequence="16" value="other"/>
                 <element dependent_value="utility_maintenance" inactive_on_update="false" label="Distribution Line Repair" sequence="22" value="distribution_line_repair"/>
                 <element dependent_value="utility_maintenance" inactive_on_update="false" label="Emergency Equipment Maintenance" sequence="24" value="emergency_equipment_maintenance"/>
-                <element dependent_value="meter_fault" inactive_on_update="false" label="Incorrect Meter Operation" sequence="8" value="incorrect_meter_operation"/>
-                <element dependent_value="new_connection" inactive_on_update="false" label="Commercial Connection" sequence="2" value="commercial_connection"/>
+                <element dependent_value="new_connection" inactive_on_update="false" label="Agricultural Connection" sequence="3" value="agricultural_connection"/>
                 <element dependent_value="meter_fault" inactive_on_update="false" label="Meter Display Failure" sequence="6" value="meter_display_failure"/>
+                <element dependent_value="meter_fault" inactive_on_update="false" label="Meter Replacement" sequence="9" value="meter_replacement"/>
+                <element dependent_value="utility_maintenance" inactive_on_update="false" label="Feeder Inspection" sequence="18" value="feeder_inspection"/>
+                <element dependent_value="utility_maintenance" inactive_on_update="false" label="Distribution Line Inspection" sequence="21" value="distribution_line_inspection"/>
+                <element dependent_value="utility_maintenance" inactive_on_update="false" label="Scheduled Preventive Maintenance" sequence="23" value="scheduled_preventive_maintenance"/>
+                <element dependent_value="meter_fault" inactive_on_update="false" label="Meter Not Working" sequence="5" value="meter_not_working"/>
+                <element dependent_value="new_connection" inactive_on_update="false" label="Commercial Connection" sequence="2" value="commercial_connection"/>
+                <element dependent_value="meter_fault" inactive_on_update="false" label="Incorrect Meter Operation" sequence="8" value="incorrect_meter_operation"/>
+                <element dependent_value="utility_maintenance" inactive_on_update="false" label="Substation Maintenance" sequence="20" value="substation_maintenance"/>
+                <element dependent_value="power_outage" inactive_on_update="false" label="Voltage Fluctuation" sequence="15" value="voltage_fluctuation"/>
+                <element dependent_value="new_connection" inactive_on_update="false" label="Industrial Connection" sequence="4" value="industrial_connection"/>
+                <element dependent_value="new_connection" inactive_on_update="false" label="Domestic Connection" sequence="1" value="domestic_connection"/>
+                <element dependent_value="power_outage" inactive_on_update="false" label="Intermittent Power Supply" sequence="12" value="intermittent_power_supply"/>
+                <element dependent_value="power_outage" inactive_on_update="false" label="Complete Power Failure" sequence="11" value="complete_power_failure"/>
                 <element dependent_value="utility_maintenance" inactive_on_update="false" label="Transformer Maintenance" sequence="17" value="transformer_maintenance"/>
                 <element dependent_value="utility_maintenance" inactive_on_update="false" label="Feeder Repair" sequence="19" value="feeder_repair"/>
-                <element dependent_value="meter_fault" inactive_on_update="false" label="Other" sequence="10" value="other"/>
-                <element dependent_value="power_outage" inactive_on_update="false" label="Other" sequence="16" value="other"/>
-                <element dependent_value="meter_fault" inactive_on_update="false" label="Meter Damaged" sequence="7" value="meter_damaged"/>
-                <element dependent_value="new_connection" inactive_on_update="false" label="Domestic Connection" sequence="1" value="domestic_connection"/>
-                <element dependent_value="utility_maintenance" inactive_on_update="false" label="Scheduled Preventive Maintenance" sequence="23" value="scheduled_preventive_maintenance"/>
+                <element dependent_value="power_outage" inactive_on_update="false" label="Low Voltage" sequence="14" value="low_voltage"/>
             </choice>
         </element>
-        <element label="Feeder" name="feeder" reference="x_2335532_field_0_ufs_feeder" type="reference"/>
-        <element choice="1" label="Request Category" mandatory="true" name="request_category" type="choice">
+        <element label="Area" mandatory="true" max_length="32" name="area" reference="x_2335532_field_0_ufs_area" type="reference"/>
+        <element choice="1" label="Request Category" mandatory="true" max_length="40" name="request_category" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Power Outage" sequence="3" value="power_outage"/>
-                <element inactive_on_update="false" label="New Connection" sequence="1" value="new_connection"/>
                 <element inactive_on_update="false" label="Meter Fault" sequence="2" value="meter_fault"/>
                 <element inactive_on_update="false" label="Utility Maintenance" sequence="4" value="utility_maintenance"/>
+                <element inactive_on_update="false" label="New Connection" sequence="1" value="new_connection"/>
+                <element inactive_on_update="false" label="Power Outage" sequence="3" value="power_outage"/>
             </choice>
         </element>
-        <element label="Street" max_length="100" name="street" type="string"/>
-        <element label="Area" mandatory="true" name="area" reference="x_2335532_field_0_ufs_area" type="reference"/>
-        <element label="Door Number" max_length="40" name="door_number" type="string"/>
-        <element choice="1" default="pending" label="Classification Status" name="classification_status" type="choice">
-            <choice>
-                <element inactive_on_update="false" label="Classified" sequence="2" value="classified"/>
-                <element inactive_on_update="false" label="Human Review" sequence="4" value="human_review"/>
-                <element inactive_on_update="false" label="Pending" sequence="1" value="pending"/>
-                <element inactive_on_update="false" label="Needs Clarification" sequence="3" value="needs_clarification"/>
-            </choice>
-        </element>
-        <element label="Substation" name="substation" reference="x_2335532_field_0_ufs_substn" type="reference"/>
-        <element choice="1" label="Request Source" name="request_source" type="choice">
+        <element choice="1" label="Request Source" max_length="40" name="request_source" type="choice">
             <choice>
                 <element inactive_on_update="false" label="Customer" sequence="1" value="customer"/>
                 <element inactive_on_update="false" label="Utility Staff" sequence="2" value="utility_staff"/>
             </choice>
         </element>
-        <element label="Service Connection" name="service_connection" reference="x_2335532_field_0_ufs_svc_conn" type="reference"/>
-        <element label="Work Permit" name="work_permit" reference="x_2335532_field_0_ufs_permit" type="reference"/>
-        <element label="Transformer" name="transformer" reference="x_2335532_field_0_ufs_xfrmr" type="reference"/>
+        <element label="Service Connection" max_length="32" name="service_connection" reference="x_2335532_field_0_ufs_svc_conn" type="reference"/>
+        <element label="Substation" max_length="32" name="substation" reference="x_2335532_field_0_ufs_substn" type="reference"/>
+        <element label="Transformer" max_length="32" name="transformer" reference="x_2335532_field_0_ufs_xfrmr" type="reference"/>
+        <element label="Work Permit" max_length="32" name="work_permit" reference="x_2335532_field_0_ufs_permit" type="reference"/>
     </element>
 </database>

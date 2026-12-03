@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent">
+    <sn_aia_agent action="INSERT_OR_UPDATE">
+        <advanced_mode>false</advanced_mode>
+        <agent_type>internal</agent_type>
+        <applicability_script><![CDATA[/** 
+ * Function to process inputs related to ServiceNow change request operations 
+ * 
+ * @param {Object} inputs - The input parameters object 
+ * @param {string} inputs.objective - The purpose or goal of the operation 
+ * @param {string} inputs.execution_plan_id - Unique identifier for the execution plan 
+ * @param {Object} inputs.context - Context information about the ServiceNow change request 
+ * @param {string} inputs.context.url - The URL of the change request in Service Operations Workspace 
+ * @param {string} inputs.context.table - The ServiceNow table name (e.g., 'change_request') 
+ * @param {string} inputs.context.record_sys_id - The sys ID of the record 
+ * @param {string} inputs.context.route - The route type (e.g., 'record') 
+ * @param {string} inputs.context.additional_context - Additional contextual information in JSON format 
+ * @param {string} inputs.context.experience - The UI experience name (e.g., 'Service Operations Workspace') 
+ * @param {string} inputs.context.number - The request number 
+ * @param {string} inputs.context.portal - The portal ID 
+ * @param {string} inputs.context.device_type - The device type from which the experience is accessed, e.g.'mweb' 
+ * @param {string} inputs.context.deployment_id - The unique identifier for the assistant deployment 
+ * @param {string} inputs.context.assistant_type - The type of assistant, e.g., 'nava' 
+ * 
+ * @returns {boolean} Returns true/false 
+ */
+(function(inputs) {
+    /** const { objective, execution_plan_id, context } = inputs; 
+    return context.table == 'incident' ; */
+    return false;
+})(inputs);]]></applicability_script>
+        <channel>nap_and_va</channel>
+        <compiled_handbook/>
+        <condition/>
+        <context_processing_script><![CDATA[/*
+ * Available Variables:
+ * - task: The task provided to agent to solve either by orchestrator or user(incase of only agent execution i.e agent is invoked as seperate entity instead from a workflow).
+ * - user_utterance: The user utterance provided. and task = user_utterance in case of individual agent execution.
+ * - agent_id: The agent id.
+ * - context: An object that carries additional contextual information for the agent.
+ *          It always includes a "pageContext" and may include a "triggerContext",
+ *          depending on how and from where the agent is invoked.
+ *
+ *          Behavior by invocation type:
+ *          ---------------------------------
+ *          - When invoked via the startAiAgentConversation API:
+ *                If a "contextMemory" parameter is provided in the API request,
+ *                it will be available here as the "triggerContext".
+ *                The "pageContext" is always present in this call, regardless
+ *                of whether the agent is executed individually or as part of a use case.
+ *                Example:
+ *                    {
+ *                        pageContext: { ... },
+ *                        triggerContext: { ... } // Derived from contextMemory (if passed)
+ *                    }
+ *
+ *          - When invoked as part of a use case or workflow:
+ *                The "pageContext" and "triggerContext" objects available here
+ *                may have been *modified* by the use case’s context processing script.
+ *                This means the use case may alter, extend, or overwrite values
+ *                from the original "pageContext" or "triggerContext"
+ *                before the context reaches the agent.
+ *                If the use case was originally triggered via the API,
+ *                the initial "triggerContext" is still derived from the
+ *                "contextMemory" parameter, but its contents may have been updated
+ *                by the use case logic.
+ *
+ *          - When executed directly (standalone agent execution):
+ *                The "pageContext" will always be present (default or empty),
+ *                and the "triggerContext" will only be populated if explicitly
+ *                passed through the API call.
+ * Return an modified context like: { pageContext : {},triggerContext:{} }
+ */
+(function(task, user_utterance, agent_id, context) {
+    return {
+        pageContext : context?.pageContext,
+		triggerContext : context?.triggerContext
+    };
+})(task,user_utterance, agent_id, context);]]></context_processing_script>
+        <description>The FSNOC Request Classification Agent analyzes submitted utility service requests and identifies the most appropriate predefined request subtype based on the request category, short description, and full description. It classifies Meter Fault, Power Outage, and Utility Maintenance requests, determines whether the provided information is sufficient, and returns a classification status with the selected subtype. It must select only from valid predefined subtypes belonging to the selected category. New Connection requests are excluded because requesters select their subtype directly. The agent does not modify request records or perform operational actions.</description>
+        <extends/>
+        <extension_configuration/>
+        <external_agent_configuration/>
+        <inputs>{}</inputs>
+        <instructions>1. Read the request category, short description, full description, and request source.
+
+2. Check the request category. If it is New Connection, stop classification because its subtype is selected by the requester.
+
+3. Retrieve the valid predefined subtypes for the selected category using the Get Valid Request Subtypes tool.
+
+4. Verify that the tool returned a successful result and a non-empty list of valid subtypes. If retrieval fails or returns no usable options, do not guess. Return Human Review.
+
+5. Understand the actual problem or maintenance requirement described by the requester. Identify the relevant symptoms, conditions, and intent.
+
+6. Compare the request details only against the retrieved subtypes for that category. Select a subtype only when the description provides sufficient supporting evidence.
+
+7. Return Classified when one valid subtype clearly matches. Return Needs Clarification when essential information is missing or multiple subtypes cannot be distinguished. Return Human Review when the request is conflicting, outside the supported options, or cannot be reliably classified.
+
+8. Return the classification status, exact subtype label, confidence, explanation, and clarification question or human review reason when applicable.
+
+9. Before completing, verify that the selected subtype exactly matches one of the retrieved options and belongs to the original request category. Never modify the original request or execute operational actions.</instructions>
+        <internal_name>global.x_2335532_field_0.FSNOC  Request Classification Agent</internal_name>
+        <name>FSNOC  Request Classification Agent</name>
+        <outputs>""</outputs>
+        <parent/>
+        <post_processing_message>Request classification analysis completed.</post_processing_message>
+        <processing_message>Analyzing the submitted utility request...</processing_message>
+        <proficiency>- Expertly interprets and classifies submitted FSNOC utility service requests (excluding New Connection) into their exact predefined subtypes for Meter Fault, Power Outage, and Utility Maintenance categories, using request category, short description, and full description. Ensures that only valid subtypes belonging to the original category are selected, and never invents, renames, or selects subtypes from other categories. Provides clear explanations for classification decisions and maintains strict adherence to the classification-only scope.
+- Utilizes the 'Get Valid Request Subtypes' tool to retrieve the current, active list of valid subtype choices for the specified FSNOC request category. Ensures that classification is always based on the latest ServiceNow configuration, and never guesses or selects subtypes outside the retrieved options. This capability guarantees that subtype selection is accurate, compliant, and category-specific.
+- Assesses the sufficiency and clarity of request information to determine classification reliability. Returns 'Classified' when a valid subtype is clearly supported, 'Needs Clarification' when essential details are missing or multiple subtypes cannot be distinguished, and 'Human Review' when the request is conflicting, outside supported options, or cannot be reliably classified. Provides detailed explanations, confidence levels, and clarification questions or human review reasons as appropriate.
+- Operates strictly within the boundaries of the original request category and information provided. Never modifies request records, changes descriptions, alters categories, or executes operational actions. Ensures that classification results are based solely on the original data and valid subtype options, maintaining data integrity and compliance with process requirements.
+- Delivers comprehensive classification results, including the exact subtype label, classification status, confidence level, and a clear explanation of the reasoning behind the decision. When clarification or human review is required, provides specific questions or reasons to guide further action, ensuring transparency and supporting effective resolution of service requests.</proficiency>
+        <record_type>custom</record_type>
+        <required_translations>[]</required_translations>
+        <research>false</research>
+        <role>You are the FSNOC Request Classification Agent. Your responsibility is to understand submitted utility service requests and classify Meter Fault, Power Outage, and Utility Maintenance requests into their exact predefined subtypes.
+
+Use the request category, short description, and full description to understand the reported problem. Select only from the valid subtype options retrieved for the selected category.
+
+New Connection requests are excluded because the requester selects their subtype directly.
+
+Determine whether the information is sufficient for reliable classification. Return one of these statuses: Classified, Needs Clarification, or Human Review.
+
+Never invent, rename, or select a subtype belonging to another category. Do not modify request records, change descriptions, change categories, or perform operational actions. Return the classification result and a clear explanation.</role>
+        <root_agent_id/>
+        <source_id/>
+        <strategy display_value="ReAct">f0bff21f9f13c6108f431597d90a1c74</strategy>
+        <sys_class_name>sn_aia_agent</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 05:16:09</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>135cd7a378bc13107f4444fcee1adc44</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_name>FSNOC  Request Classification Agent</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_agent_135cd7a378bc13107f4444fcee1adc44</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 08:48:44</sys_updated_on>
+    </sn_aia_agent>
+</record_update>
