@@ -3,16 +3,30 @@
         <sys_ui_form_section action="INSERT_OR_UPDATE">
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-02 23:14:09</sys_created_on>
+            <sys_created_on>2026-12-03 00:00:50</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>1148401be0be4420b1d17a42fe63201f</sys_id>
+            <sys_id>5c2596eb78b013107f4444fcee1adcce</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_2335532_field_0_ufs_outage" name="x_2335532_field_0_ufs_outage" sys_domain="global" view="Default view">44a31338e10e45349317de991635f8a7</sys_ui_form>
-            <sys_ui_section caption="Outage Complaint" display_value="Outage Complaint" name="x_2335532_field_0_ufs_outage" sys_domain="global" view="Default view">17f8510d693b459997fc68cb4e78db40</sys_ui_section>
+            <sys_ui_section caption="NULL" display_value="" name="x_2335532_field_0_ufs_outage" sys_domain="global" view="Default view">842596eb78b013107f4444fcee1adc41</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-02 23:14:09</sys_updated_on>
+            <sys_updated_on>2026-12-03 00:00:50</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 00:00:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>9c2596eb78b013107f4444fcee1adccf</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_2335532_field_0_ufs_outage" name="x_2335532_field_0_ufs_outage" sys_domain="global" view="Default view">44a31338e10e45349317de991635f8a7</sys_ui_form>
+            <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_outage" sys_domain="global" view="Default view">882596eb78b013107f4444fcee1adc42</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 00:00:50</sys_updated_on>
         </sys_ui_form_section>
         <sys_ui_form action="INSERT_OR_UPDATE">
             <name>x_2335532_field_0_ufs_outage</name>

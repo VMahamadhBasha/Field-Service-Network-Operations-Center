@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section action="DELETE" caption="Request" section_id="e1819ee378b013107f4444fcee1adc74" sys_domain="global" table="x_2335532_field_0_ufs_request" version="3" view="Request_Form">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>number</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:05</sys_created_on>
+            <sys_id>bd81dee378b013107f4444fcee1adc18</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:05</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>request_category</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:05</sys_created_on>
+            <sys_id>7181dee378b013107f4444fcee1adc1a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:05</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>request_subtype</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:05</sys_created_on>
+            <sys_id>f981dee378b013107f4444fcee1adc1a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:05</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>request_source</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:05</sys_created_on>
+            <sys_id>7581dee378b013107f4444fcee1adc1b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:05</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>classification_status</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:05</sys_created_on>
+            <sys_id>fd81dee378b013107f4444fcee1adc1b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:05</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>opened_by</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:06</sys_created_on>
+            <sys_id>7981dee378b013107f4444fcee1adc1c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:06</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>opened_at</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:06</sys_created_on>
+            <sys_id>f181dee378b013107f4444fcee1adc1d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:06</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:06</sys_created_on>
+            <sys_id>7d81dee378b013107f4444fcee1adc1d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:06</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>state</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:06</sys_created_on>
+            <sys_id>f581dee378b013107f4444fcee1adc1e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:06</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>priority</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:06</sys_created_on>
+            <sys_id>7181dee378b013107f4444fcee1adc1f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:06</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>assignment_group</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:06</sys_created_on>
+            <sys_id>f981dee378b013107f4444fcee1adc1f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:06</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>assigned_to</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:06</sys_created_on>
+            <sys_id>7581dee378b013107f4444fcee1adc20</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:06</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>work_permit</element>
+            <position>12</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:06</sys_created_on>
+            <sys_id>fd81dee378b013107f4444fcee1adc20</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:06</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>closed_at</element>
+            <position>13</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:06</sys_created_on>
+            <sys_id>7981dee378b013107f4444fcee1adc21</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:06</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>14</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:06</sys_created_on>
+            <sys_id>f181dee378b013107f4444fcee1adc22</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:06</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>short_description</element>
+            <position>15</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:06</sys_created_on>
+            <sys_id>7d81dee378b013107f4444fcee1adc22</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:06</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>description</element>
+            <position>16</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:06</sys_created_on>
+            <sys_id>f581dee378b013107f4444fcee1adc23</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:06</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="DELETE">
+            <caption>Request</caption>
+            <header>false</header>
+            <name>x_2335532_field_0_ufs_request</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:45:05</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>e1819ee378b013107f4444fcee1adc74</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2335532_field_0_ufs_request</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+            <sys_update_name>sys_ui_section_e1819ee378b013107f4444fcee1adc74</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:45:05</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Request Form" name="request_form">e49fdef44770931070beb4b4116d43f5</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>e105706197b0175007d2fd81c153af81</instance_id>
+        <instance_name>sya-nov-3729-0016</instance_name>
+        <name>sys_ui_section_e1819ee378b013107f4444fcee1adc74</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_ui_section caption="Request" section_id="e1819ee378b013107f4444fcee1adc74" sys_domain="global" table="x_2335532_field_0_ufs_request" version="3" view="Request_Form"><sys_ui_element action="INSERT_OR_UPDATE"><element>number</element><position>0</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:05</sys_created_on><sys_id>bd81dee378b013107f4444fcee1adc18</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:05</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>request_category</element><position>1</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:05</sys_created_on><sys_id>7181dee378b013107f4444fcee1adc1a</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:05</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>request_subtype</element><position>2</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:05</sys_created_on><sys_id>f981dee378b013107f4444fcee1adc1a</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:05</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>request_source</element><position>3</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:05</sys_created_on><sys_id>7581dee378b013107f4444fcee1adc1b</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:05</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>classification_status</element><position>4</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:05</sys_created_on><sys_id>fd81dee378b013107f4444fcee1adc1b</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:05</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>opened_by</element><position>5</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:06</sys_created_on><sys_id>7981dee378b013107f4444fcee1adc1c</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:06</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>opened_at</element><position>6</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:06</sys_created_on><sys_id>f181dee378b013107f4444fcee1adc1d</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:06</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>.split</element><position>7</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:06</sys_created_on><sys_id>7d81dee378b013107f4444fcee1adc1d</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:06</sys_updated_on><sys_user/><type>.split</type></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>state</element><position>8</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:06</sys_created_on><sys_id>f581dee378b013107f4444fcee1adc1e</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:06</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>priority</element><position>9</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:06</sys_created_on><sys_id>7181dee378b013107f4444fcee1adc1f</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:06</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>assignment_group</element><position>10</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:06</sys_created_on><sys_id>f981dee378b013107f4444fcee1adc1f</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:06</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>assigned_to</element><position>11</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:06</sys_created_on><sys_id>7581dee378b013107f4444fcee1adc20</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:06</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>work_permit</element><position>12</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:06</sys_created_on><sys_id>fd81dee378b013107f4444fcee1adc20</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:06</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>closed_at</element><position>13</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:06</sys_created_on><sys_id>7981dee378b013107f4444fcee1adc21</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:06</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>.end_split</element><position>14</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:06</sys_created_on><sys_id>f181dee378b013107f4444fcee1adc22</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:06</sys_updated_on><sys_user/><type>.end_split</type></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>short_description</element><position>15</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:06</sys_created_on><sys_id>7d81dee378b013107f4444fcee1adc22</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:06</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>description</element><position>16</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:06</sys_created_on><sys_id>f581dee378b013107f4444fcee1adc23</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Request" display_value="Request" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">e1819ee378b013107f4444fcee1adc74</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:06</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_section action="INSERT_OR_UPDATE"><caption>Request</caption><header>false</header><name>x_2335532_field_0_ufs_request</name><roles/><sys_class_name>sys_ui_section</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 23:45:05</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>e1819ee378b013107f4444fcee1adc74</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_2335532_field_0_ufs_request</sys_name><sys_overrides/><sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package><sys_policy/><sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope><sys_update_name>sys_ui_section_e1819ee378b013107f4444fcee1adc74</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 23:45:05</sys_updated_on><sys_user/><title>false</title><view display_value="Request Form" name="request_form">e49fdef44770931070beb4b4116d43f5</view><view_name/></sys_ui_section></sys_ui_section></record_update>]]></payload>
+        <payload_hash>468083732</payload_hash>
+        <record_name>Request</record_name>
+        <reverted_from/>
+        <source>673eca2f787013107f4444fcee1adc39</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 23:45:06</sys_created_on>
+        <sys_id>f581dee378b013107f4444fcee1adc27</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a23925c4690000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 23:45:06</sys_updated_on>
+        <type>Form Layout</type>
+        <update_guid>f981dee365b01310a8be37bc4a842f26</update_guid>
+        <update_guid_history>f981dee365b01310a8be37bc4a842f26:468083732</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 23:48:43</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_section">sys_ui_section</sys_db_object>
+        <sys_id>1d1b9e39a85b4fd696763775f43b20a4</sys_id>
+        <sys_metadata>e1819ee378b013107f4444fcee1adc74</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Request</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent display_value="Request">8326eaf08c3b4eec88d0ddf6c918c378</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>sys_ui_section_e1819ee378b013107f4444fcee1adc74</sys_update_name>
+        <sys_update_version display_value="sys_ui_section_e1819ee378b013107f4444fcee1adc74">f581dee378b013107f4444fcee1adc27</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 23:48:43</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

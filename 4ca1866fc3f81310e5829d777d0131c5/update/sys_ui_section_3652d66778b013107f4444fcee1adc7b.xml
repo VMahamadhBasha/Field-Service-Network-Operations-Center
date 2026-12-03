@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Request Tracking" section_id="3652d66778b013107f4444fcee1adc7b" sys_domain="global" table="x_2335532_field_0_ufs_request" version="3" view="request_form">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>request_source</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:48:45</sys_created_on>
+            <sys_id>17521a6778b013107f4444fcee1adc30</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request Tracking" display_value="Request Tracking" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">3652d66778b013107f4444fcee1adc7b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:48:45</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>opened_by</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:48:45</sys_created_on>
+            <sys_id>9f521a6778b013107f4444fcee1adc30</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request Tracking" display_value="Request Tracking" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">3652d66778b013107f4444fcee1adc7b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:48:45</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>opened_at</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:48:45</sys_created_on>
+            <sys_id>1b521a6778b013107f4444fcee1adc31</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request Tracking" display_value="Request Tracking" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">3652d66778b013107f4444fcee1adc7b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:48:45</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>classification_status</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:48:45</sys_created_on>
+            <sys_id>93521a6778b013107f4444fcee1adc32</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request Tracking" display_value="Request Tracking" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">3652d66778b013107f4444fcee1adc7b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:48:45</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>state</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:48:45</sys_created_on>
+            <sys_id>1f521a6778b013107f4444fcee1adc32</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request Tracking" display_value="Request Tracking" name="x_2335532_field_0_ufs_request" sys_domain="global" view="e49fdef44770931070beb4b4116d43f5">3652d66778b013107f4444fcee1adc7b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:48:45</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Request Tracking</caption>
+            <header>false</header>
+            <name>x_2335532_field_0_ufs_request</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 23:48:43</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>3652d66778b013107f4444fcee1adc7b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2335532_field_0_ufs_request</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+            <sys_update_name>sys_ui_section_3652d66778b013107f4444fcee1adc7b</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 23:48:43</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Request Form" name="request_form">e49fdef44770931070beb4b4116d43f5</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>
