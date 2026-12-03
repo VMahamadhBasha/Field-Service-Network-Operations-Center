@@ -3,16 +3,16 @@
         <sys_ui_form_section action="INSERT_OR_UPDATE">
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-02 23:14:10</sys_created_on>
+            <sys_created_on>2026-12-03 16:27:22</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>799c8e132ec740b082a2de050785560b</sys_id>
+            <sys_id>27e6f9f3787493107f4444fcee1adcd5</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_2335532_field_0_ufs_permit" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d33750eab0ec470a81998bf468417f0e</sys_ui_form>
-            <sys_ui_section caption="Work Permit" display_value="Work Permit" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">ee62877a257d4c4982cd442139880a8d</sys_ui_section>
+            <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-02 23:14:10</sys_updated_on>
+            <sys_updated_on>2026-12-03 16:27:22</sys_updated_on>
         </sys_ui_form_section>
         <sys_ui_form action="INSERT_OR_UPDATE">
             <name>x_2335532_field_0_ufs_permit</name>
