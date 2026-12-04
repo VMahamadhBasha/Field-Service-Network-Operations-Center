@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_gen_ai_skill">
+    <sys_gen_ai_skill action="INSERT_OR_UPDATE">
+        <skill_description>This agent is designed to classify and verify utility service requests within the FSNOC environment. It processes incoming requests, identifies the correct subtype based on predefined lists, preserves customer selections, and coordinates verification steps. The agent serves field service teams and workflow managers, ensuring requests are accurately categorized and validated before further processing.</skill_description>
+        <skill_document>b8ab3804b54d13107f447d37a7f3338a</skill_document>
+        <skill_name>Request Classification Agent</skill_name>
+        <skill_table>sn_aia_skill_metadata</skill_table>
+        <sys_class_name>sys_gen_ai_skill</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 06:46:51</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>7cab3804b54d13107f447d37a7f3338e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_gen_ai_skill_7cab3804b54d13107f447d37a7f3338e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 06:46:51</sys_updated_on>
+    </sys_gen_ai_skill>
+    <sys_translated_text action="delete_multiple" query="documentkey=7cab3804b54d13107f447d37a7f3338e"/>
+</record_update>

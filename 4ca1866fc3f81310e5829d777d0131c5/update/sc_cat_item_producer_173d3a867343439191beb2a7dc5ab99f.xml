@@ -2,6 +2,7 @@
     <sc_cat_item_producer action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
         <active>true</active>
+        <additional_review>false</additional_review>
         <allow_edit>false</allow_edit>
         <availability>on_both</availability>
         <billable>false</billable>
@@ -10,11 +11,12 @@
         <cc_render_type>system</cc_render_type>
         <checked_out/>
         <cost>0</cost>
+        <create_universal_request>false</create_universal_request>
         <custom_cart/>
         <delivery_plan/>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description><![CDATA[Submit a utility service request. The available request categories depend on whether you already have a Service Connection registered to you.]]></description>
+        <description><![CDATA[<p>Submit a utility service request. The available request categories depend on whether you already have a Service Connection registered to you.</p>]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -106,18 +108,12 @@
     var userId = gs.getUserID()
     var category = val(producer.u_request_category)
 
-    // ------------------------------------------------------------------ //
-    // 1. System managed fields (not user facing variables)
-    // ------------------------------------------------------------------ //
     current.active = true
     current.opened_by = userId
     current.state = 1 // Submitted
     current.classification_status = 'pending' // Pending
     current.request_source = isStaff() ? 'utility_staff' : 'customer'
 
-    // ------------------------------------------------------------------ //
-    // 2. Verify the submitted Service Connection server side
-    // ------------------------------------------------------------------ //
     var submittedConnId = val(producer.u_service_connection)
     var conn = null
 
@@ -129,7 +125,7 @@
     }
 
     if (submittedConnId && !conn) {
-        // Not registered to the submitting user - refuse to store the reference.
+     
         flag(
             'The selected Service Connection is not registered to you, so it was not saved. The request was flagged for manual review.'
         )
@@ -138,39 +134,37 @@
 
     current.service_connection = conn ? conn.getUniqueValue() : ''
 
-    // ------------------------------------------------------------------ //
-    // 3. Category specific mapping
-    // ------------------------------------------------------------------ //
+
     if (category === 'new_connection') {
-        // The applicant has no connection yet - the location they typed in and
-        // the subtype they picked are authoritative.
-        current.area = val(producer.u_area)
-        current.transformer = val(producer.u_transformer)
-        current.door_number = val(producer.u_door_number)
-        current.feeder = ''
-        current.substation = ''
-        current.service_connection = ''
+        
+        current.area = val(producer.u_area);
+        current.transformer = val(producer.u_transformer);
+        current.door_number = val(producer.u_door_number);
+		current.description = val(producer.u_description);
+        current.feeder = '';
+        current.substation = '';
+        current.service_connection = '';
+		current.request_subtype= val(producer.u_request_subtype);
 
         if (!val(producer.u_area) || !val(producer.u_transformer)) {
-            flag('Both Area and Transformer are required for a New Connection request.')
+            flag('Both Area and Transformer are required for a New Connection request.');
         }
     } else if (category === 'meter_fault') {
-        // Meter Fault is only valid for an existing, verified connection held by
-        // a user with the requester role.
+        
         if (!conn) {
-            flag('A Service Connection registered to you is required to report a Meter Fault.')
+            flag('A Service Connection registered to you is required to report a Meter Fault.');
         } else if (!gs.hasRole(REQUESTER_ROLE)) {
-            flag('The ' + REQUESTER_ROLE + ' role is required to report a Meter Fault.')
+            flag('The ' + REQUESTER_ROLE + ' role is required to report a Meter Fault.');
         }
 
-        applyConnectionLocation(conn)
-        applyConnectionAssets(conn)
-        // Subtype classification is left to the Request Classification Agent.
+        applyConnectionLocation(conn);
+        applyConnectionAssets(conn);
+     
     } else if (category === 'utility_maintenance') {
-        applyConnectionLocation(conn)
+        applyConnectionLocation(conn);
 
-        // The maintenance asset the user picked wins; the other two are cleared.
-        var assetType = val(producer.u_maint_asset_type)
+
+        var assetType = val(producer.u_maint_asset_type);
         current.transformer = assetType === 'transformer' ? val(producer.u_transformer) : ''
         current.feeder = assetType === 'feeder' ? val(producer.u_feeder) : ''
         current.substation = assetType === 'substation' ? val(producer.u_substation) : ''
@@ -183,29 +177,21 @@
         }
     }
 
-    // ------------------------------------------------------------------ //
-    // 4. Area is mandatory on the target table but is derived for the
-    //    existing-connection categories, so surface a clear message rather
-    //    than letting the insert fail on a bare mandatory-field error.
-    // ------------------------------------------------------------------ //
+ 
     if (!val(current.getValue('area'))) {
         flag(
             'The Area could not be determined from your Service Connection. The request was flagged for manual review.'
         )
     }
 
-    // ------------------------------------------------------------------ //
-    // 5. Task housekeeping
-    // ------------------------------------------------------------------ //
+
     if (!current.getValue('short_description')) {
         var summary = val(producer.u_description).replace(/\s+/g, ' ')
         if (summary.length > 100) summary = summary.substring(0, 100) + '...'
         current.short_description = summary ? categoryLabel(category) + ': ' + summary : categoryLabel(category)
     }
 
-    // ------------------------------------------------------------------ //
-    // helpers
-    // ------------------------------------------------------------------ //
+
     function val(v) {
         return v === null || v === undefined ? '' : ('' + v).trim()
     }
@@ -229,15 +215,14 @@
         return 'Utility Service Request'
     }
 
-    /** Door number / street / area taken from the connection, never re-typed. */
+ 
     function applyConnectionLocation(connection) {
         if (!connection) return
         current.door_number = connection.getValue('door_number') || ''
         current.street = connection.getValue('street') || ''
         current.area = deriveArea(connection)
     }
-
-    /** Transformer -> feeder -> substation chain for the faulted meter. */
+   
     function applyConnectionAssets(connection) {
         if (!connection) return
 
@@ -252,28 +237,23 @@
             }
         }
         if (feederId) {
-            var feeder = new GlideRecord(FEEDER)
+            var feeder = new GlideRecord(FEEDER);
             if (feeder.get(feederId)) {
                 substationId = feeder.getValue('substation') || ''
             }
         }
 
-        current.transformer = xfrmrId
-        current.feeder = feederId
-        current.substation = substationId
+        current.transformer = xfrmrId;
+        current.feeder = feederId;
+        current.substation = substationId;
+		current.description = val(producer.u_description);
     }
-
-    /**
-     * Service Connection has no direct Area reference, so Area is resolved
-     * through the connection's transformer, falling back to village / street
-     * (both are Area references on the connection).
-     */
     function deriveArea(connection) {
         var xfrmrId = connection.getValue('transformer') || ''
         if (xfrmrId) {
-            var xfrmr = new GlideRecord(XFRMR)
+            var xfrmr = new GlideRecord(XFRMR);
             if (xfrmr.get(xfrmrId) && xfrmr.getValue('area')) {
-                return xfrmr.getValue('area')
+                return xfrmr.getValue('area');
             }
         }
         return connection.getValue('village') || connection.getValue('street') || ''
@@ -289,22 +269,23 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-04 02:47:01</sys_created_on>
         <sys_id>173d3a867343439191beb2a7dc5ab99f</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>5</sys_mod_count>
         <sys_name>FSNOC - Utility Service Request</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sc_cat_item_producer_173d3a867343439191beb2a7dc5ab99f</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-04 02:47:01</sys_updated_on>
+        <sys_updated_on>2026-12-04 06:03:01</sys_updated_on>
         <table_name>x_2335532_field_0_ufs_request</table_name>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
+        <turn_off_nowassist_conversation>false</turn_off_nowassist_conversation>
         <type>item</type>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>1</version>
+        <version>6</version>
         <view/>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>

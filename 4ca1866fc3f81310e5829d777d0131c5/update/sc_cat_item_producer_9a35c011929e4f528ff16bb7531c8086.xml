@@ -2,6 +2,7 @@
     <sc_cat_item_producer action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
         <active>true</active>
+        <additional_review>false</additional_review>
         <allow_edit>false</allow_edit>
         <availability>on_both</availability>
         <billable>false</billable>
@@ -10,11 +11,12 @@
         <cc_render_type>system</cc_render_type>
         <checked_out/>
         <cost>0</cost>
+        <create_universal_request>false</create_universal_request>
         <custom_cart/>
         <delivery_plan/>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description><![CDATA[Report a power outage. Location details are taken automatically from the Service Connection you select.]]></description>
+        <description><![CDATA[<p>Report a power outage. Location details are taken automatically from the Service Connection you select.</p>]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -89,26 +91,33 @@
     var SVC_CONN = 'x_2335532_field_0_ufs_svc_conn'
     var XFRMR = 'x_2335532_field_0_ufs_xfrmr'
 
-    var userId = gs.getUserID()
+    var userId = gs.getUserID();
 
     // Reported By is always the logged in user - never a form variable.
-    current.reported_by = userId
+    current.reported_by = userId;
 
     // Left empty on purpose for later outage correlation processing.
-    current.consolidated_request = ''
+    current.consolidated_request = '';
 
-    var connId = val(producer.u_service_connection)
-    var conn = null
+    var connId = val(producer.u_service_connection);
+    var conn = null;
 
-    if (connId) {
-        var candidate = new GlideRecord(SVC_CONN)
-        if (candidate.get(connId) && candidate.getValue('customer') === userId) {
-            conn = candidate
-        }
+   if (connId) {
+    var candidate = new GlideRecord(SVC_CONN);
+
+    if (
+        candidate.get(connId) &&
+        (
+            candidate.getValue('customer') === userId ||
+            gs.hasRole('admin')
+        )
+    ) {
+        conn = candidate;
     }
+}
 
     if (!conn) {
-        current.service_connection = ''
+        current.service_connection = '';
         gs.addErrorMessage(
             gs.getMessage(
                 'An active Service Connection registered to you is required to report a power outage. The selected connection could not be verified.'
@@ -117,7 +126,7 @@
         return
     }
 
-    current.service_connection = conn.getUniqueValue()
+    current.service_connection = conn.getUniqueValue();
 
     // Door Number: direct string -> string copy.
     current.door_number = conn.getValue('door_number') || ''
@@ -169,22 +178,23 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-04 02:47:02</sys_created_on>
         <sys_id>9a35c011929e4f528ff16bb7531c8086</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_name>FSNOC - Report Power Outage</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sc_cat_item_producer_9a35c011929e4f528ff16bb7531c8086</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-04 02:47:02</sys_updated_on>
+        <sys_updated_on>2026-12-04 06:09:33</sys_updated_on>
         <table_name>x_2335532_field_0_ufs_outage</table_name>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
+        <turn_off_nowassist_conversation>false</turn_off_nowassist_conversation>
         <type>item</type>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>1</version>
+        <version>3</version>
         <view/>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>

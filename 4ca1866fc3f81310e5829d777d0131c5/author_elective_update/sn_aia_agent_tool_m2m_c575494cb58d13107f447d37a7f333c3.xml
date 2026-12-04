@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent_tool_m2m">
+    <sn_aia_agent_tool_m2m action="DELETE">
+        <active>true</active>
+        <agent display_value="Request Classification Agent">ad7a3c40b54d13107f447d37a7f333fb</agent>
+        <description>get record details</description>
+        <display_mode>inline</display_mode>
+        <display_output>true</display_output>
+        <document_status/>
+        <entity>sn_aia_agent</entity>
+        <entity_id>ad7a3c40b54d13107f447d37a7f333fb</entity_id>
+        <execution_mode>copilot</execution_mode>
+        <inputs>[{"name":"record","value":"","description":"record","mandatory":true}]</inputs>
+        <max_auto_executions>10</max_auto_executions>
+        <name>get record details</name>
+        <output_transformation_strategy>none</output_transformation_strategy>
+        <post_message/>
+        <post_processing_script/>
+        <pre_message/>
+        <pre_run>false</pre_run>
+        <requires_text_refined_message>false</requires_text_refined_message>
+        <requires_widget_transformation>true</requires_widget_transformation>
+        <should_display_refined_message>false</should_display_refined_message>
+        <sys_class_name>sn_aia_agent_tool_m2m</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 07:29:41</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>c575494cb58d13107f447d37a7f333c3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>get record details</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_agent_tool_m2m_c575494cb58d13107f447d37a7f333c3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 07:29:41</sys_updated_on>
+        <timeout/>
+        <tool display_value="get record details">fc75454cb58d13107f447d37a7f333fe</tool>
+        <tool_attributes>{}</tool_attributes>
+        <transformation_instructions/>
+        <widgets>db0e858eff62b210f465ffffffffff2c</widgets>
+    </sn_aia_agent_tool_m2m>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>e105706197b0175007d2fd81c153af81</instance_id>
+        <instance_name>sya-nov-3729-0016</instance_name>
+        <name>sn_aia_agent_tool_m2m_c575494cb58d13107f447d37a7f333c3</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent_tool_m2m"><sn_aia_agent_tool_m2m action="INSERT_OR_UPDATE"><active>true</active><agent display_value="Request Classification Agent">ad7a3c40b54d13107f447d37a7f333fb</agent><description>get record details</description><display_mode>inline</display_mode><display_output>true</display_output><document_status/><entity>sn_aia_agent</entity><entity_id>ad7a3c40b54d13107f447d37a7f333fb</entity_id><execution_mode>copilot</execution_mode><inputs>[{"name":"record","value":"","description":"record","mandatory":true}]</inputs><max_auto_executions>10</max_auto_executions><name>get record details</name><output_transformation_strategy>none</output_transformation_strategy><post_message/><post_processing_script/><pre_message/><pre_run>false</pre_run><requires_text_refined_message>false</requires_text_refined_message><requires_widget_transformation>true</requires_widget_transformation><should_display_refined_message>false</should_display_refined_message><sys_class_name>sn_aia_agent_tool_m2m</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-04 07:29:41</sys_created_on><sys_domain>global</sys_domain><sys_id>c575494cb58d13107f447d37a7f333c3</sys_id><sys_mod_count>0</sys_mod_count><sys_name>get record details</sys_name><sys_overrides/><sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package><sys_policy/><sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope><sys_update_name>sn_aia_agent_tool_m2m_c575494cb58d13107f447d37a7f333c3</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-04 07:29:41</sys_updated_on><timeout/><tool display_value="get record details">fc75454cb58d13107f447d37a7f333fe</tool><tool_attributes>{}</tool_attributes><transformation_instructions/><widgets>db0e858eff62b210f465ffffffffff2c</widgets></sn_aia_agent_tool_m2m></record_update>]]></payload>
+        <payload_hash>1759121268</payload_hash>
+        <record_name>get record details</record_name>
+        <reverted_from/>
+        <source>673eca2f787013107f4444fcee1adc39</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 07:29:42</sys_created_on>
+        <sys_id>1975494cb58d13107f447d37a7f333ca</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a23ff57b900000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 07:29:42</sys_updated_on>
+        <type>Agent Tool</type>
+        <update_guid>1975494cbf8d131053e8aa46e6fbcbc9</update_guid>
+        <update_guid_history>1975494cbf8d131053e8aa46e6fbcbc9:1759121268</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="get record details">5639c904b5cd13107f447d37a7f333eb</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 07:46:10</sys_created_on>
+        <sys_db_object display_value="" name="sn_aia_agent_tool_m2m">sn_aia_agent_tool_m2m</sys_db_object>
+        <sys_id>037f37fc7ae64fac801cb66958b97644</sys_id>
+        <sys_metadata>c575494cb58d13107f447d37a7f333c3</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>get record details</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>sn_aia_agent_tool_m2m_c575494cb58d13107f447d37a7f333c3</sys_update_name>
+        <sys_update_version display_value="sn_aia_agent_tool_m2m_c575494cb58d13107f447d37a7f333c3">1975494cb58d13107f447d37a7f333ca</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 07:46:10</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

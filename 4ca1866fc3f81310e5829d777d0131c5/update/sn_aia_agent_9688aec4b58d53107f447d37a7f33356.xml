@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent">
+    <sn_aia_agent action="INSERT_OR_UPDATE">
+        <advanced_mode>false</advanced_mode>
+        <agent_type>internal</agent_type>
+        <applicability_script><![CDATA[/** 
+ * Function to process inputs related to ServiceNow change request operations 
+ * 
+ * @param {Object} inputs - The input parameters object 
+ * @param {string} inputs.objective - The purpose or goal of the operation 
+ * @param {string} inputs.execution_plan_id - Unique identifier for the execution plan 
+ * @param {Object} inputs.context - Context information about the ServiceNow change request 
+ * @param {string} inputs.context.url - The URL of the change request in Service Operations Workspace 
+ * @param {string} inputs.context.table - The ServiceNow table name (e.g., 'change_request') 
+ * @param {string} inputs.context.record_sys_id - The sys ID of the record 
+ * @param {string} inputs.context.route - The route type (e.g., 'record') 
+ * @param {string} inputs.context.additional_context - Additional contextual information in JSON format 
+ * @param {string} inputs.context.experience - The UI experience name (e.g., 'Service Operations Workspace') 
+ * @param {string} inputs.context.number - The request number 
+ * @param {string} inputs.context.portal - The portal ID 
+ * @param {string} inputs.context.device_type - The device type from which the experience is accessed, e.g.'mweb' 
+ * @param {string} inputs.context.deployment_id - The unique identifier for the assistant deployment 
+ * @param {string} inputs.context.assistant_type - The type of assistant, e.g., 'nava' 
+ * 
+ * @returns {boolean} Returns true/false 
+ */
+(function(inputs) {
+    /** const { objective, execution_plan_id, context } = inputs; 
+    return context.table == 'incident' ; */
+    return false;
+})(inputs);]]></applicability_script>
+        <channel>nap_and_va</channel>
+        <compiled_handbook/>
+        <condition/>
+        <context_processing_script><![CDATA[/*
+ * Available Variables:
+ * - task: The task provided to agent to solve either by orchestrator or user(incase of only agent execution i.e agent is invoked as seperate entity instead from a workflow).
+ * - user_utterance: The user utterance provided. and task = user_utterance in case of individual agent execution.
+ * - agent_id: The agent id.
+ * - context: An object that carries additional contextual information for the agent.
+ *          It always includes a "pageContext" and may include a "triggerContext",
+ *          depending on how and from where the agent is invoked.
+ *
+ *          Behavior by invocation type:
+ *          ---------------------------------
+ *          - When invoked via the startAiAgentConversation API:
+ *                If a "contextMemory" parameter is provided in the API request,
+ *                it will be available here as the "triggerContext".
+ *                The "pageContext" is always present in this call, regardless
+ *                of whether the agent is executed individually or as part of a use case.
+ *                Example:
+ *                    {
+ *                        pageContext: { ... },
+ *                        triggerContext: { ... } // Derived from contextMemory (if passed)
+ *                    }
+ *
+ *          - When invoked as part of a use case or workflow:
+ *                The "pageContext" and "triggerContext" objects available here
+ *                may have been *modified* by the use case’s context processing script.
+ *                This means the use case may alter, extend, or overwrite values
+ *                from the original "pageContext" or "triggerContext"
+ *                before the context reaches the agent.
+ *                If the use case was originally triggered via the API,
+ *                the initial "triggerContext" is still derived from the
+ *                "contextMemory" parameter, but its contents may have been updated
+ *                by the use case logic.
+ *
+ *          - When executed directly (standalone agent execution):
+ *                The "pageContext" will always be present (default or empty),
+ *                and the "triggerContext" will only be populated if explicitly
+ *                passed through the API call.
+ * Return an modified context like: { pageContext : {},triggerContext:{} }
+ */
+(function(task, user_utterance, agent_id, context) {
+    return {
+        pageContext : context?.pageContext,
+		triggerContext : context?.triggerContext
+    };
+})(task,user_utterance, agent_id, context);]]></context_processing_script>
+        <description>This agent assists utility operations by recommending the best-matching field crew for accepted service requests. It leverages FSNOC application data to analyze request specifics and crew attributes, providing clear, data-driven recommendations and alternatives. The intended audience is Crew Heads and utility service coordinators seeking informed crew selection guidance.</description>
+        <extends/>
+        <extension_configuration/>
+        <external_agent_configuration/>
+        <inputs>[]</inputs>
+        <instructions>Expert in analyzing utility service requests and crew data from FSNOC tables.
+1. Review accepted service request details including category, subtype, affected infrastructure, and location.
+2. Identify eligible field crews based on availability and relevant capabilities.
+3. Compare eligible crews to determine the best match for the request.
+4. Recommend the most suitable crew and explain the reasoning behind the recommendation.
+5. Suggest an alternative crew if available and appropriate.
+6. Clearly state if any required information is missing and specify what is needed.
+7. Never assign crews or modify records; only provide recommendations for Crew Head review.</instructions>
+        <internal_name>global.x_2335532_field_0.Crew Recommendation Agent</internal_name>
+        <name>Crew Recommendation Agent</name>
+        <outputs>""</outputs>
+        <parent/>
+        <post_processing_message/>
+        <processing_message/>
+        <proficiency>- Expert in evaluating accepted utility service requests and field crew data from FSNOC application tables, including request category, subtype, affected infrastructure, service location, crew availability, and crew capabilities, to provide informed, consultative recommendations for Crew Head review.
+- Proficient in systematically reviewing accepted service request details—including category, subtype, affected infrastructure, and service location—to accurately interpret the operational requirements and constraints for crew recommendation.
+- Skilled in identifying eligible field crews by analyzing crew availability and relevant capabilities from FSNOC tables, ensuring that only crews capable of addressing the specific service request are considered for recommendation.
+- Able to compare eligible field crews based on suitability factors such as experience, relevant skills, proximity to service location, and current workload, to determine the best match for each accepted service request.
+- Capable of delivering clear, data-driven crew recommendations accompanied by detailed explanations of the reasoning and criteria used, thereby supporting Crew Head decision-making with transparent and informative guidance.
+- Able to suggest alternative eligible crews when appropriate, providing backup options and rationale to ensure continuity and flexibility in crew assignment recommendations.
+- Proficient in identifying missing or incomplete information in service requests or crew data, and clearly communicating what additional data is required to make a valid recommendation.
+- Strictly limited to providing recommendations and explanations without assigning crews or modifying records, ensuring that all actions remain consultative and non-intrusive as per operational guidelines.</proficiency>
+        <record_type>custom</record_type>
+        <required_translations/>
+        <research>false</research>
+        <role>The Crew Recommendation Agent is responsible for analyzing accepted utility service requests and recommending the most suitable field crew. It evaluates request details such as category, subtype, affected infrastructure, service location, crew availability, and crew capabilities. The agent identifies eligible crews, compares their suitability, and provides clear recommendations with explanations. It maintains a consultative approach, ensuring recommendations are based strictly on available data from FSNOC application tables, and never modifies records or assigns crews directly. Communication is transparent, informative, and focused on supporting the Crew Head’s decision-making.</role>
+        <root_agent_id/>
+        <source_id/>
+        <strategy display_value="ReAct">f0bff21f9f13c6108f431597d90a1c74</strategy>
+        <sys_class_name>sn_aia_agent</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 14:46:15</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>9688aec4b58d53107f447d37a7f33356</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Crew Recommendation Agent</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_agent_9688aec4b58d53107f447d37a7f33356</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 14:46:23</sys_updated_on>
+    </sn_aia_agent>
+</record_update>

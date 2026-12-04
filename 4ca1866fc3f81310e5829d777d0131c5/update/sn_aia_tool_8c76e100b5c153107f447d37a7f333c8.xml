@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_tool">
+    <sn_aia_tool action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <description>Retrieves the complete current FSNOC Request record from the existing Request table using its Sys ID. Returns all available field values, including reference field values and their readable display values. This tool is read-only and provides request details for use by other AI agents and tools.</description>
+        <input_schema>[{"name":"request_sys_id","description":"Sys ID of the FSNOC Request record to retrieve.","mandatory":true}]</input_schema>
+        <name>Get Request Record</name>
+        <record_type>custom</record_type>
+        <script><![CDATA[
+(function(inputs) {
+
+    var result = {
+        success: false,
+        message: "",
+        request_sys_id: inputs.request_sys_id,
+        request_record: {}
+    };
+
+    // Validate input
+    if (!inputs.request_sys_id) {
+        result.message = "Request Sys ID is required.";
+        return result;
+    }
+
+    // Retrieve FSNOC Request
+    var gr = new GlideRecordSecure(
+        "x_2335532_field_0_ufs_request"
+    );
+
+    if (!gr.get(inputs.request_sys_id)) {
+        result.message = "Request record not found or access denied.";
+        return result;
+    }
+
+    // Retrieve all available fields
+    var fields = gr.getFields();
+
+    for (var i = 0; i < fields.size(); i++) {
+
+        var fieldName = fields.get(i).getName();
+
+        result.request_record[fieldName] = {
+            value: gr.getValue(fieldName),
+            display_value: gr.getDisplayValue(fieldName)
+        };
+    }
+
+    result.success = true;
+    result.message = "FSNOC Request retrieved successfully.";
+
+    return result;
+
+})(inputs);
+]]></script>
+        <sys_class_name>sn_aia_tool</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 09:53:48</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>8c76e100b5c153107f447d37a7f333c8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Get Request Record</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_tool_8c76e100b5c153107f447d37a7f333c8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 09:53:48</sys_updated_on>
+        <target_document/>
+        <target_document_table>sn_aia_tool</target_document_table>
+        <type>script</type>
+    </sn_aia_tool>
+</record_update>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 08:41:43</sys_created_on>
+        <sys_id>00f5d5ccb50153107f447d37a7f333fc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>classify_the_request_subtype.aa75198cb50153107f447d37a7f33311.snc_internal</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_security_acl display_value="classify_the_request_subtype.aa75198cb50153107f447d37a7f33311">ea75198cb50153107f447d37a7f33339</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_00f5d5ccb50153107f447d37a7f333fc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 08:41:43</sys_updated_on>
+        <sys_user_role display_value="snc_internal" name="snc_internal">7fcaa702933002009c8579b4f47ffbde</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

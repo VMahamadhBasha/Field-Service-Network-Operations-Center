@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_version">
+    <sn_aia_version action="INSERT_OR_UPDATE">
+        <condition/>
+        <instructions>Expert in analyzing utility service requests and crew data from FSNOC tables.
+1. Review accepted service request details including category, subtype, affected infrastructure, and location.
+2. Identify eligible field crews based on availability and relevant capabilities.
+3. Compare eligible crews to determine the best match for the request.
+4. Recommend the most suitable crew and explain the reasoning behind the recommendation.
+5. Suggest an alternative crew if available and appropriate.
+6. Clearly state if any required information is missing and specify what is needed.
+7. Never assign crews or modify records; only provide recommendations for Crew Head review.</instructions>
+        <state>published</state>
+        <sys_class_name>sn_aia_version</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 14:46:15</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>8469e648b58d53107f447d37a7f333f2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>V1</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_version_8469e648b58d53107f447d37a7f333f2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 14:46:15</sys_updated_on>
+        <target_id>9688aec4b58d53107f447d37a7f33356</target_id>
+        <target_table>sn_aia_agent</target_table>
+        <version_name>V1</version_name>
+        <version_number>1</version_number>
+    </sn_aia_version>
+</record_update>

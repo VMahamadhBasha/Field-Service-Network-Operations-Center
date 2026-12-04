@@ -4,6 +4,7 @@
         <element label="Door Number" max_length="40" name="door_number" type="string"/>
         <element label="Street" max_length="32" name="street" reference="x_2335532_field_0_ufs_area" type="reference"/>
         <element label="Output" max_length="255" name="output" type="string_full_utf8"/>
+        <element label="Request Count" max_length="40" name="request_count" type="integer"/>
         <element choice="1" default="pending" label="Classification Status" max_length="40" name="classification_status" type="choice">
             <choice>
                 <element inactive_on_update="false" label="Pending" sequence="1" value="pending"/>

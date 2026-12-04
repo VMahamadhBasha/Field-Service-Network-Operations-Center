@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_generative_ai_prompt_config">
+    <sys_generative_ai_prompt_config action="INSERT_OR_UPDATE">
+        <ai_config display_value="OneExtend Capability Definition: Classify the Request subtype (Now LLM Service - Now LLM Generic)">d675d58cb50153107f447d37a7f333e5</ai_config>
+        <definition display_value="Classify the Request subtype (Now LLM Service - Now LLM Generic)">0e75d58cb50153107f447d37a7f333c8</definition>
+        <filter_properties>{}</filter_properties>
+        <filter_type>default</filter_type>
+        <is_default>true</is_default>
+        <order>0</order>
+        <sys_class_name>sys_generative_ai_prompt_config</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 08:39:41</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>d675d58cb50153107f447d37a7f333e8</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>d675d58cb50153107f447d37a7f333e5</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_generative_ai_prompt_config_d675d58cb50153107f447d37a7f333e8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 09:14:47</sys_updated_on>
+    </sys_generative_ai_prompt_config>
+</record_update>
