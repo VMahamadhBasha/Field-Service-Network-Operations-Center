@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="catalog_ui_policy_action">
+    <catalog_ui_policy_action action="INSERT_OR_UPDATE">
+        <catalog_item display_value="FSNOC - Utility Service Request">173d3a867343439191beb2a7dc5ab99f</catalog_item>
+        <catalog_variable>IO:aaaca1b858d64d7189e0a83f434f065d</catalog_variable>
+        <cleared>true</cleared>
+        <disabled>ignore</disabled>
+        <field/>
+        <field_message/>
+        <field_message_type>none</field_message_type>
+        <mandatory>false</mandatory>
+        <order>100</order>
+        <sys_class_name>catalog_ui_policy_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 02:46:58</sys_created_on>
+        <sys_id>afaf716906c34aba869ecace4eb5b700</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>aaaca1b858d64d7189e0a83f434f065d</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>catalog_ui_policy_action_afaf716906c34aba869ecace4eb5b700</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 02:46:58</sys_updated_on>
+        <table/>
+        <ui_policy display_value="FSNOC USR - Utility Maintenance: Service Connection and Maintenance Asset Type mandatory">1170629c397a4f128a2529e8a93cfe18</ui_policy>
+        <value/>
+        <value_action>ignore</value_action>
+        <variable>aaaca1b858d64d7189e0a83f434f065d</variable>
+        <variable_set/>
+        <visible>false</visible>
+    </catalog_ui_policy_action>
+    <sys_translated_text action="delete_multiple" query="documentkey=afaf716906c34aba869ecace4eb5b700"/>
+</record_update>
