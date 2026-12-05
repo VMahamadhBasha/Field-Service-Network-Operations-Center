@@ -3,7 +3,141 @@
         <category>custom</category>
         <client_script/>
         <controller_as>c</controller_as>
-        <css/>
+        <css>.smart-grid-hero {&#13;
+  min-height: 300px;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  padding: 50px 25px;&#13;
+  text-align: center;&#13;
+  background: linear-gradient(135deg, #0b1f3a, #17618a);&#13;
+  border-radius: 12px;&#13;
+  color: #ffffff;&#13;
+}&#13;
+&#13;
+.smart-grid-content {&#13;
+  max-width: 750px;&#13;
+}&#13;
+&#13;
+.hero-icon {&#13;
+  font-size: 48px;&#13;
+  margin-bottom: 15px;&#13;
+}&#13;
+&#13;
+.smart-grid-content h1 {&#13;
+  font-size: 34px;&#13;
+  font-weight: 700;&#13;
+  margin: 0 0 12px;&#13;
+  color: #ffffff;&#13;
+}&#13;
+&#13;
+.smart-grid-content h2 {&#13;
+  font-size: 19px;&#13;
+  font-weight: 600;&#13;
+  margin: 0 0 18px;&#13;
+  color: #bfdbfe;&#13;
+}&#13;
+&#13;
+.smart-grid-content p {&#13;
+  font-size: 16px;&#13;
+  line-height: 1.7;&#13;
+  color: #e2e8f0;&#13;
+  margin: 0;&#13;
+}&#13;
+&#13;
+.home-options {&#13;
+  padding: 45px 25px;&#13;
+  text-align: center;&#13;
+  background: #f1f5f9;&#13;
+}&#13;
+&#13;
+.home-options h2 {&#13;
+  font-size: 27px;&#13;
+  color: #123456;&#13;
+  font-weight: 700;&#13;
+  margin: 0 0 10px;&#13;
+}&#13;
+&#13;
+.home-subtitle {&#13;
+  color: #64748b;&#13;
+  font-size: 15px;&#13;
+  margin-bottom: 30px;&#13;
+}&#13;
+&#13;
+.home-options-grid {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(2, minmax(0, 1fr));&#13;
+  gap: 25px;&#13;
+  max-width: 850px;&#13;
+  margin: 0 auto;&#13;
+}&#13;
+&#13;
+.home-option-card {&#13;
+  display: block;&#13;
+  padding: 35px 25px;&#13;
+  background: #ffffff;&#13;
+  border: 1px solid #e2e8f0;&#13;
+  border-radius: 14px;&#13;
+  text-decoration: none !important;&#13;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);&#13;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;&#13;
+}&#13;
+&#13;
+.home-option-card:hover {&#13;
+  transform: translateY(-5px);&#13;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);&#13;
+  text-decoration: none !important;&#13;
+}&#13;
+&#13;
+.home-option-icon {&#13;
+  font-size: 48px;&#13;
+  margin-bottom: 18px;&#13;
+}&#13;
+&#13;
+.home-option-card h3 {&#13;
+  font-size: 21px;&#13;
+  color: #123456;&#13;
+  font-weight: 700;&#13;
+  margin: 0 0 12px;&#13;
+}&#13;
+&#13;
+.home-option-card p {&#13;
+  font-size: 14px;&#13;
+  line-height: 1.7;&#13;
+  color: #64748b;&#13;
+  min-height: 48px;&#13;
+  margin-bottom: 20px;&#13;
+}&#13;
+&#13;
+.home-option-card span {&#13;
+  display: inline-block;&#13;
+  color: #0876a8;&#13;
+  font-size: 15px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+@media (max-width: 600px) {&#13;
+  .smart-grid-hero {&#13;
+    min-height: 260px;&#13;
+    padding: 35px 18px;&#13;
+  }&#13;
+&#13;
+  .smart-grid-content h1 {&#13;
+    font-size: 26px;&#13;
+  }&#13;
+&#13;
+  .smart-grid-content h2 {&#13;
+    font-size: 16px;&#13;
+  }&#13;
+&#13;
+  .home-options-grid {&#13;
+    grid-template-columns: 1fr;&#13;
+  }&#13;
+&#13;
+  .home-options {&#13;
+    padding: 30px 15px;&#13;
+  }&#13;
+}</css>
         <data_table>sp_instance</data_table>
         <demo_data>{"options": &#13;
 	{&#13;
@@ -28,28 +162,55 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-05 08:05:23</sys_created_on>
         <sys_id>3d371218040153107f44d443ee80f503</sys_id>
-        <sys_mod_count>1</sys_mod_count>
+        <sys_mod_count>5</sys_mod_count>
         <sys_name>smart_grid_welcome</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sp_widget_3d371218040153107f44d443ee80f503</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-05 08:12:25</sys_updated_on>
-        <template><![CDATA[
-<div class="smart-grid-hero">
+        <sys_updated_on>2026-12-05 11:23:16</sys_updated_on>
+        <template><![CDATA[<div class="smart-grid-hero">
   <div class="smart-grid-content">
-    <h1>AI-Powered Smart Grid Management</h1>
+    <div class="hero-icon">⚡</div>
+    <h1>Welcome to FSNOC</h1>
+    <h2>Field Service Network Operations Center</h2>
     <p>
-      Welcome to Smart Grid Outage and Field Service Management.
-      Monitor power outages, manage service requests, and track
-      utility network operations in one place.
+      Smart utility operations, power outage monitoring,
+      and field service management in one place.
     </p>
-    <a href="?id=smartgrid_home" class="smart-grid-btn">
-      Explore Dashboard
-    </a>
   </div>
 </div>
-]]></template>
+
+<div class="home-options">
+  <h2>How can we help you?</h2>
+  <p class="home-subtitle">
+    Select an option to continue.
+  </p>
+
+  <div class="home-options-grid">
+
+    <a href="?id=sc_category" class="home-option-card">
+      <div class="home-option-icon">]]>🔌<![CDATA[</div>
+      <h3>New Connection Request</h3>
+      <p>
+        Apply for a new electricity connection
+        for your home or business.
+      </p>
+      <span>Apply Now →</span>
+    </a>
+
+    <a href="?id=fsnoc_login" class="home-option-card">
+      <div class="home-option-icon">]]>🔐<![CDATA[</div>
+      <h3>Login</h3>
+      <p>
+        Access your role-based FSNOC dashboard
+        and utility operations.
+      </p>
+      <span>Login →</span>
+    </a>
+
+  </div>
+</div>]]></template>
     </sp_widget>
 </record_update>

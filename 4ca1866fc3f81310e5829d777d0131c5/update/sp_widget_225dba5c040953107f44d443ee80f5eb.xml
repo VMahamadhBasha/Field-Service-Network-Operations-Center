@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[
+api.controller = function($scope, $window) {
+
+    var c = this;
+
+    c.username = '';
+    c.password = '';
+
+    c.errorMessage = '';
+    c.successMessage = '';
+    c.isLoading = false;
+
+    c.login = function() {
+
+        c.errorMessage = '';
+        c.successMessage = '';
+
+        if (!c.username || !c.password) {
+            c.errorMessage = 'Please enter User ID and Password';
+            return;
+        }
+
+        c.isLoading = true;
+
+        c.server.get({
+            action: 'login',
+            username: c.username,
+            password: c.password
+
+        }).then(function(response) {
+
+            c.isLoading = false;
+
+            var result = response.data.loginResult;
+
+            if (result && result.success) {
+
+                c.loggedInUser = result.user;
+
+                var role = result.user.role;
+                var page = '';
+
+                switch (role) {
+
+                    case 'admin':
+                        page = 'fsnoc_admin_dashboard';
+                        break;
+
+                    case 'crew_member':
+                        page = 'fsnoc_field_dashboard';
+                        break;
+
+                    case 'crew_head':
+                        page = 'fsnoc_crew_dashboard';
+                        break;
+
+                    case 'head_officer':
+                        page = 'fsnoc_officer_dashboard';
+                        break;
+
+                    case 'requester':
+                        page = 'fsnoc_requester_dashboard';
+                        break;
+
+                    default:
+                        c.errorMessage = 'No dashboard assigned to this role.';
+                        return;
+                }
+
+                // Redirect to the respective portal page
+                $window.location.href =
+                    '?id=' + page;
+
+            } else {
+
+                c.errorMessage = result ?
+                    result.message :
+                    'Login failed. Please try again.';
+
+            }
+
+        }, function(error) {
+
+            c.isLoading = false;
+            c.errorMessage = 'Unable to connect to the server.';
+
+            console.error(error);
+
+        });
+    };
+
+    c.clearMessages = function() {
+        c.errorMessage = '';
+        c.successMessage = '';
+    };
+
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+.fsnoc-login {
+    min-height: 100vh;
+    background: #eef3f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    font-family: Arial, sans-serif;
+}
+
+.fsnoc-login .login-container {
+    width: 100%;
+    max-width: 950px;
+    min-height: 530px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(16, 43, 70, 0.13);
+}
+
+/* Branding section */
+
+.fsnoc-login .login-brand {
+    background: linear-gradient(145deg, #102b46, #1769aa);
+    color: #fff;
+    padding: 65px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.fsnoc-login .brand-logo {
+    width: 65px;
+    height: 65px;
+    background: #fff;
+    color: #e59b27;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.fsnoc-login .login-brand h1 {
+    font-size: 38px;
+    font-weight: 800;
+    margin: 0 0 12px;
+    color: #fff;
+}
+
+.fsnoc-login .login-brand h2 {
+    font-size: 21px;
+    line-height: 1.5;
+    color: #fff;
+}
+
+.fsnoc-login .login-brand p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #d5e2ef;
+    margin-top: 15px;
+}
+
+.fsnoc-login .brand-footer {
+    margin-top: 55px;
+    font-size: 12px;
+    color: #c4d7e9;
+}
+
+/* Login form */
+
+.fsnoc-login .login-form-section {
+    padding: 65px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.fsnoc-login .login-heading {
+    margin-bottom: 35px;
+}
+
+.fsnoc-login .login-heading h2 {
+    font-size: 29px;
+    font-weight: 700;
+    color: #102b46;
+    margin-bottom: 10px;
+}
+
+.fsnoc-login .login-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.fsnoc-login .form-group {
+    margin-bottom: 23px;
+}
+
+.fsnoc-login .form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 9px;
+}
+
+.fsnoc-login .input-wrapper {
+    height: 49px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    padding: 0 14px;
+    transition: border-color 0.2s;
+}
+
+.fsnoc-login .input-wrapper:focus-within {
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.1);
+}
+
+.fsnoc-login .input-wrapper i {
+    color: #8293a5;
+    margin-right: 12px;
+}
+
+.fsnoc-login .input-wrapper input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #26384a;
+    box-shadow: none;
+}
+
+.fsnoc-login .input-wrapper input::placeholder {
+    color: #a0acb9;
+}
+
+.fsnoc-login .login-button {
+    width: 100%;
+    height: 49px;
+    background: #1769aa;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.fsnoc-login .login-button:hover {
+    background: #10558e;
+}
+
+.fsnoc-login .login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.fsnoc-login .login-button i {
+    margin-left: 10px;
+}
+
+.fsnoc-login .login-error {
+    color: #c62828;
+    background: #fff0f0;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.fsnoc-login .login-success {
+    color: #237a45;
+    background: #eaf8ef;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.fsnoc-login .login-security {
+    margin-top: 25px;
+    text-align: center;
+    color: #8293a5;
+    font-size: 12px;
+}
+
+.fsnoc-login .login-security i {
+    margin-right: 5px;
+}
+
+.fsnoc-login .login-copyright {
+    margin-top: 22px;
+    font-size: 12px;
+    color: #8293a5;
+    text-align: center;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+    .fsnoc-login .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .fsnoc-login .login-brand {
+        padding: 35px 30px;
+    }
+
+    .fsnoc-login .brand-footer {
+        margin-top: 20px;
+    }
+
+    .fsnoc-login .login-form-section {
+        padding: 40px 30px;
+    }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Role selection page for FSNOC dashboards</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>fsnoc_login_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>FSNOC Login Widget</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+    if (input && input.action == 'login') {
+
+        var auth = new FSNOCDemoAuthentication();
+
+        data.loginResult = auth.validateLogin(
+            input.username,
+            input.password
+        );
+
+    }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 10:54:15</sys_created_on>
+        <sys_id>225dba5c040953107f44d443ee80f5eb</sys_id>
+        <sys_mod_count>24</sys_mod_count>
+        <sys_name>FSNOC Login Widget</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_225dba5c040953107f44d443ee80f5eb</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 15:44:52</sys_updated_on>
+        <template><![CDATA[
+<div class="fsnoc-login">
+
+  <div class="login-container">
+
+    <!-- Left branding section -->
+    <div class="login-brand">
+      <div class="brand-logo">
+        <i class="fa fa-bolt"></i>
+      </div>
+
+      <h1>FSNOC</h1>
+
+      <h2>Field Service Network
+        Operations Center</h2>
+
+      <p>
+        Smart utility management.
+        Reliable field operations.
+        Better service delivery.
+      </p>
+
+      <div class="brand-footer">
+        Connecting people, power and operations.
+      </div>
+    </div>
+
+    <!-- Right login section -->
+    <div class="login-form-section">
+
+      <div class="login-heading">
+        <h2>Welcome Back!</h2>
+        <p>Sign in to continue to your dashboard</p>
+      </div>
+
+      <form ng-submit="c.login()">
+
+        <div class="form-group">
+          <label>User ID</label>
+
+          <div class="input-wrapper">
+            <i class="fa fa-user"></i>
+
+            <input
+              type="text"
+              ng-model="c.username"
+              ng-change="c.clearMessages()"
+              placeholder="Enter your User ID"
+              autocomplete="username"
+              required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+
+          <div class="input-wrapper">
+            <i class="fa fa-lock"></i>
+
+            <input
+              type="password"
+              ng-model="c.password"
+              ng-change="c.clearMessages()"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required>
+          </div>
+        </div>
+
+        <div class="login-error"
+             ng-if="c.errorMessage">
+          {{c.errorMessage}}
+        </div>
+
+        <div class="login-success"
+             ng-if="c.successMessage">
+          {{c.successMessage}}
+        </div>
+
+        <button
+          type="submit"
+          class="login-button"
+          ng-disabled="c.isLoading">
+
+          {{c.isLoading ? 'Signing In...' : 'Sign In'}}
+
+          <i class="fa fa-arrow-right"></i>
+        </button>
+
+      </form>
+
+      <div class="login-security">
+        <i class="fa fa-shield"></i>
+        Authorized personnel only
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="login-copyright">
+    © 2026 FSNOC. All rights reserved.
+  </div>
+
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

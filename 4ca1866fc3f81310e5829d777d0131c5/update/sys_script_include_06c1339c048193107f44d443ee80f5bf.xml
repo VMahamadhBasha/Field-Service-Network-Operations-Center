@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2335532_field_0.FSNOCDemoAuthentication</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>FSNOCDemoAuthentication</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var FSNOCDemoAuthentication = Class.create();
+
+FSNOCDemoAuthentication.prototype = {
+
+    initialize: function() {},
+
+    validateLogin: function(username, password) {
+
+        var result = {
+            success: false,
+            message: "Invalid User ID or Password",
+            user: null
+        };
+
+        if (gs.nil(username) || gs.nil(password)) {
+            result.message = "Please enter User ID and Password";
+            return result;
+        }
+
+        var tableName = 'x_2335532_field_0_fsnoc_demo_users';
+
+        // Find the requested user
+        var userGR = new GlideRecord(tableName);
+        userGR.addQuery('user_id', username);
+        userGR.query();
+
+        if (!userGR.next()) {
+            return result;
+        }
+
+        // Validate password
+        if (userGR.getValue('password') != password) {
+            return result;
+        }
+
+        // Save current user's details
+        var currentUser = {
+            sys_id: userGR.getUniqueValue(),
+            user_id: userGR.getValue('user_id'),
+            full_name: userGR.getValue('full_name'),
+            role: userGR.getValue('role'),
+            service_connection: userGR.getValue('service_connection')
+        };
+
+        // Deactivate all Demo Users
+        var allUsers = new GlideRecord(tableName);
+        allUsers.query();
+
+        while (allUsers.next()) {
+            allUsers.setValue('active', false);
+            allUsers.update();
+        }
+
+        // Activate only the currently logged-in user
+        var activeUser = new GlideRecord(tableName);
+
+        if (activeUser.get(currentUser.sys_id)) {
+            activeUser.setValue('active', true);
+            activeUser.update();
+        }
+
+        result.success = true;
+        result.message = "Login successful";
+        result.user = currentUser;
+
+        return result;
+    },
+
+    type: 'FSNOCDemoAuthentication'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 14:41:33</sys_created_on>
+        <sys_id>06c1339c048193107f44d443ee80f5bf</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>FSNOCDemoAuthentication</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_script_include_06c1339c048193107f44d443ee80f5bf</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 15:39:20</sys_updated_on>
+    </sys_script_include>
+</record_update>

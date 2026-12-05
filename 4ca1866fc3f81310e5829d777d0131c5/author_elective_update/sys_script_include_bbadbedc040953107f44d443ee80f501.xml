@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="DELETE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2335532_field_0.FSNOC Demo Authentication</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>FSNOC Demo Authentication</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var FSNOC_Demo_Authentication = Class.create();
+FSNOC_Demo_Authentication.prototype = Object.extendsObject(
+    global.AbstractAjaxProcessor, {
+
+    validateLogin: function() {
+
+        var username = this.getParameter('sysparm_username');
+        var password = this.getParameter('sysparm_password');
+
+        // Validate input
+        if (!username || !password) {
+            return JSON.stringify({
+                success: false,
+                message: 'Username and password are required.',
+                role: ''
+            });
+        }
+
+        // Find demo user
+        var demoUser = new GlideRecord(
+            'x_2335532_field_0_fsnoc_demo_users'
+        );
+
+        demoUser.addQuery('user_id', username);
+        demoUser.query();
+
+        if (!demoUser.next()) {
+            return JSON.stringify({
+                success: false,
+                message: 'Invalid username or password.',
+                role: ''
+            });
+        }
+
+        // Validate password
+        if (demoUser.getValue('password') != password) {
+            return JSON.stringify({
+                success: false,
+                message: 'Invalid username or password.',
+                role: ''
+            });
+        }
+
+        // Store matching user's sys_id and role
+        var userSysId = demoUser.getUniqueValue();
+        var userRole = demoUser.getValue('role');
+
+        // Set all demo users inactive
+        var deactivateUsers = new GlideRecord(
+            'x_2335532_field_0_fsnoc_demo_users'
+        );
+
+        deactivateUsers.setValue('active', false);
+        deactivateUsers.updateMultiple();
+
+        // Activate the successfully authenticated user
+        var activateUser = new GlideRecord(
+            'x_2335532_field_0_fsnoc_demo_users'
+        );
+
+        if (activateUser.get(userSysId)) {
+
+            activateUser.setValue('active', true);
+            activateUser.update();
+
+            return JSON.stringify({
+                success: true,
+                message: 'Login successful.',
+                role: userRole
+            });
+        }
+
+        return JSON.stringify({
+            success: false,
+            message: 'Unable to activate demo user.',
+            role: ''
+        });
+    },
+
+    type: 'FSNOC_Demo_Authentication'
+});
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 10:58:11</sys_created_on>
+        <sys_id>bbadbedc040953107f44d443ee80f501</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>FSNOC Demo Authentication</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_script_include_bbadbedc040953107f44d443ee80f501</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 12:21:12</sys_updated_on>
+    </sys_script_include>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>e105706197b0175007d2fd81c153af81</instance_id>
+        <instance_name>sya-nov-3729-0016</instance_name>
+        <name>sys_script_include_bbadbedc040953107f44d443ee80f501</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;x_2335532_field_0.FSNOC Demo Authentication&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;true&lt;/client_callable&gt;&lt;description/&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;FSNOC Demo Authentication&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var FSNOC_Demo_Authentication = Class.create();
+FSNOC_Demo_Authentication.prototype = Object.extendsObject(
+    global.AbstractAjaxProcessor, {
+
+    validateLogin: function() {
+
+        var username = this.getParameter('sysparm_username');
+        var password = this.getParameter('sysparm_password');
+
+        // Validate input
+        if (!username || !password) {
+            return JSON.stringify({
+                success: false,
+                message: 'Username and password are required.',
+                role: ''
+            });
+        }
+
+        // Find demo user
+        var demoUser = new GlideRecord(
+            'x_2335532_field_0_fsnoc_demo_users'
+        );
+
+        demoUser.addQuery('user_id', username);
+        demoUser.query();
+
+        if (!demoUser.next()) {
+            return JSON.stringify({
+                success: false,
+                message: 'Invalid username or password.',
+                role: ''
+            });
+        }
+
+        // Validate password
+        if (demoUser.getValue('password') != password) {
+            return JSON.stringify({
+                success: false,
+                message: 'Invalid username or password.',
+                role: ''
+            });
+        }
+
+        // Store matching user's sys_id and role
+        var userSysId = demoUser.getUniqueValue();
+        var userRole = demoUser.getValue('role');
+
+        // Set all demo users inactive
+        var deactivateUsers = new GlideRecord(
+            'x_2335532_field_0_fsnoc_demo_users'
+        );
+
+        deactivateUsers.setValue('active', false);
+        deactivateUsers.updateMultiple();
+
+        // Activate the successfully authenticated user
+        var activateUser = new GlideRecord(
+            'x_2335532_field_0_fsnoc_demo_users'
+        );
+
+        if (activateUser.get(userSysId)) {
+
+            activateUser.setValue('active', true);
+            activateUser.update();
+
+            return JSON.stringify({
+                success: true,
+                message: 'Login successful.',
+                role: userRole
+            });
+        }
+
+        return JSON.stringify({
+            success: false,
+            message: 'Unable to activate demo user.',
+            role: ''
+        });
+    },
+
+    type: 'FSNOC_Demo_Authentication'
+});
+]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-05 10:58:11&lt;/sys_created_on&gt;&lt;sys_id&gt;bbadbedc040953107f44d443ee80f501&lt;/sys_id&gt;&lt;sys_mod_count&gt;2&lt;/sys_mod_count&gt;&lt;sys_name&gt;FSNOC Demo Authentication&lt;/sys_name&gt;&lt;sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0"&gt;4ca1866fc3f81310e5829d777d0131c5&lt;/sys_package&gt;&lt;sys_policy&gt;read&lt;/sys_policy&gt;&lt;sys_scope display_value="Field Service Network Operations Center"&gt;4ca1866fc3f81310e5829d777d0131c5&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_bbadbedc040953107f44d443ee80f501&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-05 12:21:12&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-363814284</payload_hash>
+        <record_name>FSNOC Demo Authentication</record_name>
+        <reverted_from/>
+        <source>673eca2f787013107f4444fcee1adc39</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 12:21:12</sys_created_on>
+        <sys_id>85c193dc048d53107f44d443ee80f5d6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a24626b74f0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 12:21:12</sys_updated_on>
+        <type>Script Include</type>
+        <update_guid>85c193dc8f8d531084ed0c9dafc9d7d5</update_guid>
+        <update_guid_history>85c193dc8f8d531084ed0c9dafc9d7d5:-363814284,3480571cc48d5310a5f59d0be3330830:-1544101352,35fb8b1cfd4d5310a31010163ca076fe:88732807,8c84475c0cc953109f75b6cfa749c4b3:-1544101352,7b64cb1cbbc95310e94bd66fc2ec8f41:-464161175,84a04bd06a895310d84c6b64329959bc:-1544101352,d5ce7e94cd4953109f887ca7df6c330f:-2119379349</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 13:32:08</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_include">sys_script_include</sys_db_object>
+        <sys_id>13f9f07c130c428ab14c8b2fb0d4a5e4</sys_id>
+        <sys_metadata>bbadbedc040953107f44d443ee80f501</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC Demo Authentication</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent/>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>sys_script_include_bbadbedc040953107f44d443ee80f501</sys_update_name>
+        <sys_update_version display_value="sys_script_include_bbadbedc040953107f44d443ee80f501">85c193dc048d53107f44d443ee80f5d6</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 13:32:08</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

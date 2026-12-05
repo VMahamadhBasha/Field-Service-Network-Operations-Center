@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_db_object">
+    <sys_db_object action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <actions_access>false</actions_access>
+        <alter_access>false</alter_access>
+        <caller_access/>
+        <client_scripts_access>false</client_scripts_access>
+        <configuration_access>false</configuration_access>
+        <create_access>true</create_access>
+        <create_access_controls>true</create_access_controls>
+        <delete_access>true</delete_access>
+        <filter_extension/>
+        <is_data_interface>false</is_data_interface>
+        <is_df_table>false</is_df_table>
+        <is_extendable>true</is_extendable>
+        <label>FSNOC Demo Users</label>
+        <live_feed_enabled>false</live_feed_enabled>
+        <name>x_2335532_field_0_fsnoc_demo_users</name>
+        <number_ref display_value="FSN">8bd0be1c04c153107f44d443ee80f54e</number_ref>
+        <provider_class/>
+        <read_access>true</read_access>
+        <scriptable_table>false</scriptable_table>
+        <super_class/>
+        <sys_class_name>sys_db_object</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 09:57:19</sys_created_on>
+        <sys_id>3cb0f61c04c153107f44d443ee80f5a5</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>FSNOC Demo Users</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_db_object_3cb0f61c04c153107f44d443ee80f5a5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 09:57:25</sys_updated_on>
+        <update_access>true</update_access>
+        <user_role display_value="x_2335532_field_0.fsnoc_demo_users_user" name="x_2335532_field_0.fsnoc_demo_users_user">15d03e1c04c153107f44d443ee80f5f7</user_role>
+        <ws_access>true</ws_access>
+    </sys_db_object>
+</record_update>

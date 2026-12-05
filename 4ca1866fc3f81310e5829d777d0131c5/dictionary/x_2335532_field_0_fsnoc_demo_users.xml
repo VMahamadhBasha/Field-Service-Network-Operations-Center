@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="3cb0f61c04c153107f44d443ee80f5a5" label="FSNOC Demo Users" max_length="40" name="x_2335532_field_0_fsnoc_demo_users" type="collection">
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Active" max_length="40" name="active" type="boolean"/>
+        <element label="Full Name" max_length="255" name="full_name" type="string_full_utf8"/>
+        <element label="Password" mandatory="true" max_length="255" name="password" type="string_full_utf8"/>
+        <element default="javascript:current.getTableName();" label="Class" max_length="80" name="sys_class_name" type="sys_class_name"/>
+        <element label="Service Connection" max_length="32" name="service_connection" reference="x_2335532_field_0_ufs_svc_conn" type="reference"/>
+        <element choice="1" label="Role" max_length="40" name="role" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Head Officer" value="head_officer"/>
+                <element inactive_on_update="false" label="Crew Head" value="crew_head"/>
+                <element inactive_on_update="false" label="Request Agent" value="request_agent"/>
+                <element inactive_on_update="false" label="Crew Member" value="crew_member"/>
+                <element inactive_on_update="false" label="Admin" value="admin"/>
+                <element inactive_on_update="false" label="Requester" value="requester"/>
+                <element inactive_on_update="false" label="Public User" value="public_user"/>
+            </choice>
+        </element>
+        <element label="User ID" mandatory="true" max_length="255" name="user_id" type="string_full_utf8"/>
+        <index name="index">
+            <element name="sys_class_name"/>
+        </index>
+        <index name="index2">
+            <element name="service_connection"/>
+        </index>
+    </element>
+</database>
