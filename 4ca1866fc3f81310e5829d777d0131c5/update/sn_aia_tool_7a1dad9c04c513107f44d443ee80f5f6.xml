@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_tool">
+    <sn_aia_tool action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <description>Retrieves the existing Service Connection record using its Sys ID. Returns customer information, contact details, connection status, connection type, door number, and meter number. This tool is read-only and is used to validate existing customer service connection details.</description>
+        <input_schema>[{"name":"service_connection_sys_id","description":"Sys ID of the existing Service Connection record associated with the FSNOC Request.","mandatory":false}]</input_schema>
+        <name>Get Service Connection Details</name>
+        <record_type>custom</record_type>
+        <script><![CDATA[
+(function(inputs) {
+
+    var result = {
+        success: false,
+        message: "",
+        service_connection_sys_id: inputs.service_connection_sys_id,
+        service_connection: {}
+    };
+
+    // 1. Validate input
+    if (!inputs.service_connection_sys_id) {
+        result.message = "Service Connection Sys ID is required.";
+        return result;
+    }
+
+    if (!/^[a-f0-9]{32}$/i.test(inputs.service_connection_sys_id)) {
+        result.message = "Invalid Service Connection Sys ID format.";
+        return result;
+    }
+
+    // 2. Retrieve Service Connection
+    var gr = new GlideRecordSecure(
+        "x_2335532_field_0_ufs_svc_conn"
+    );
+
+    if (!gr.get(inputs.service_connection_sys_id)) {
+        result.message = "Service Connection not found or access denied.";
+        return result;
+    }
+
+    // 3. Retrieve available fields
+    var fields = [
+        "number",
+        "contact_name",
+        "customer",
+        "contact_phone",
+        "connection_status",
+        "connection_type",
+        "door_number",
+        "meter_number"
+    ];
+
+    for (var i = 0; i < fields.length; i++) {
+
+        var fieldName = fields[i];
+
+        if (gr.isValidField(fieldName)) {
+            result.service_connection[fieldName] = {
+                value: gr.getValue(fieldName),
+                display_value: gr.getDisplayValue(fieldName)
+            };
+        }
+    }
+
+    // 4. Return result
+    result.success = true;
+    result.message = "Service Connection retrieved successfully.";
+
+    return result;
+
+})(inputs);
+]]></script>
+        <sys_class_name>sn_aia_tool</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 05:01:25</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>7a1dad9c04c513107f44d443ee80f5f6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Get Service Connection Details</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_tool_7a1dad9c04c513107f44d443ee80f5f6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 05:01:25</sys_updated_on>
+        <target_document/>
+        <target_document_table>sn_aia_tool</target_document_table>
+        <type>script</type>
+    </sn_aia_tool>
+</record_update>

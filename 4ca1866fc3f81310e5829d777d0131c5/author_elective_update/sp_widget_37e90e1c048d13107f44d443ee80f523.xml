@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="DELETE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Entry point for customers to submit a new utility service request</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>fsnoc-new-request</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>FSNOC New Request</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 07:07:55</sys_created_on>
+        <sys_id>37e90e1c048d13107f44d443ee80f523</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>FSNOC New Request</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_37e90e1c048d13107f44d443ee80f523</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 07:09:00</sys_updated_on>
+        <template><![CDATA[<div class="fsnoc-widget">
+  <h2>FSNOC New Request Widget</h2>
+  <p>Field Service Network Operations Center</p>
+  <button class="btn btn-primary">
+    New Request
+  </button>
+</div>]]></template>
+    </sp_widget>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>e105706197b0175007d2fd81c153af81</instance_id>
+        <instance_name>sya-nov-3729-0016</instance_name>
+        <name>sp_widget_37e90e1c048d13107f44d443ee80f523</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_widget"&gt;&lt;sp_widget action="INSERT_OR_UPDATE"&gt;&lt;category&gt;custom&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css/&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data/&gt;&lt;description&gt;Entry point for customers to submit a new utility service request&lt;/description&gt;&lt;docs/&gt;&lt;field_list/&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;fsnoc-new-request&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]&gt;&lt;/link&gt;&lt;name&gt;FSNOC New Request&lt;/name&gt;&lt;option_schema/&gt;&lt;public&gt;true&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+
+})();]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-05 07:07:55&lt;/sys_created_on&gt;&lt;sys_id&gt;37e90e1c048d13107f44d443ee80f523&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;FSNOC New Request&lt;/sys_name&gt;&lt;sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0"&gt;4ca1866fc3f81310e5829d777d0131c5&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Field Service Network Operations Center"&gt;4ca1866fc3f81310e5829d777d0131c5&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_37e90e1c048d13107f44d443ee80f523&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-05 07:09:00&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[&lt;div class="fsnoc-widget"&gt;
+  &lt;h2&gt;FSNOC New Request Widget&lt;/h2&gt;
+  &lt;p&gt;Field Service Network Operations Center&lt;/p&gt;
+  &lt;button class="btn btn-primary"&gt;
+    New Request
+  &lt;/button&gt;
+&lt;/div&gt;]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1701349008</payload_hash>
+        <record_name>FSNOC New Request</record_name>
+        <reverted_from/>
+        <source>673eca2f787013107f4444fcee1adc39</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 07:09:00</sys_created_on>
+        <sys_id>3f4a865c048d13107f44d443ee80f5a1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a24508e6600000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 07:09:00</sys_updated_on>
+        <type>Widget</type>
+        <update_guid>ff4a865ce98d1310d0f8cf78a1630ba0</update_guid>
+        <update_guid_history>ff4a865ce98d1310d0f8cf78a1630ba0:1701349008,770ace1c748d13100b6b36269e17ecd8:1717607413</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="FSNOC New Request">54d8d2d8040153107f44d443ee80f52d</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 08:12:23</sys_created_on>
+        <sys_db_object display_value="" name="sp_widget">sp_widget</sys_db_object>
+        <sys_id>181bb45eb07a4740bb6f5efd80311000</sys_id>
+        <sys_metadata>37e90e1c048d13107f44d443ee80f523</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC New Request</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>sp_widget_37e90e1c048d13107f44d443ee80f523</sys_update_name>
+        <sys_update_version display_value="sp_widget_37e90e1c048d13107f44d443ee80f523">3f4a865c048d13107f44d443ee80f5a1</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 08:12:23</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

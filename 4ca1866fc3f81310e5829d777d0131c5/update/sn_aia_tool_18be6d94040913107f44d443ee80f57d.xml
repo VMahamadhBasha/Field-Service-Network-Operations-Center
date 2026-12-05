@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_tool">
+    <sn_aia_tool action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <description>Validates the information provided in an FSNOC Request. Checks mandatory request details, verifies the selected request category and subtype, and validates the consistency of customer address and existing service connection information. Returns validation status, missing fields, validation issues, and a clear explanation. This tool is read-only and must not modify any records.</description>
+        <input_schema>[{"name":"request_sys_id","description":"Sys ID of the FSNOC Request record that needs information validation.","mandatory":true}]</input_schema>
+        <name>Validate Request Information</name>
+        <record_type>custom</record_type>
+        <script><![CDATA[
+(function(inputs) {
+
+    var result = {
+        success: false,
+        validation_status: "Invalid",
+        message: "",
+        request_sys_id: inputs.request_sys_id || "",
+        missing_fields: [],
+        validation_issues: [],
+        validated_request: {}
+    };
+
+    // 1. Validate input
+    var sysId = (inputs.request_sys_id || "").trim();
+
+    if (!sysId) {
+        result.message = "Request Sys ID is required.";
+        return result;
+    }
+
+    if (!/^[a-f0-9]{32}$/i.test(sysId)) {
+        result.message = "Invalid Request Sys ID format.";
+        return result;
+    }
+
+    // 2. Retrieve Request
+    // TEMPORARY DIAGNOSTIC: GlideRecord instead of GlideRecordSecure
+    var request = new GlideRecord(
+        "x_2335532_field_0_ufs_request"
+    );
+
+    if (!request.get(sysId)) {
+        result.message = "Request record not found.";
+        return result;
+    }
+
+    function getValue(fieldName) {
+        return request.isValidField(fieldName)
+            ? (request.getValue(fieldName) || "")
+            : "";
+    }
+
+    // 3. Read request details
+    var category = getValue("request_category");
+    var subtype = getValue("request_subtype");
+    var shortDescription = getValue("short_description");
+    var description = getValue("description");
+    var serviceConnection = getValue("service_connection");
+    var street = getValue("street");
+    var doorNumber = getValue("door_number");
+
+    result.validated_request = {
+        number: getValue("number"),
+        request_category: category,
+        request_subtype: subtype,
+        short_description: shortDescription,
+        description: description,
+        service_connection: serviceConnection,
+        street: street,
+        door_number: doorNumber
+    };
+
+    // 4. Check mandatory information
+    if (!category) {
+        result.missing_fields.push("request_category");
+    }
+
+    if (!shortDescription) {
+        result.missing_fields.push("short_description");
+    }
+
+    if (!description) {
+        result.missing_fields.push("description");
+    }
+
+    if (!street) {
+        result.missing_fields.push("street");
+    }
+
+    if (!doorNumber) {
+        result.missing_fields.push("door_number");
+    }
+
+    // 5. Validate category and subtype
+    var validCategories = [
+        "new_connection",
+        "meter_fault",
+        "power_outage",
+        "utility_maintenance"
+    ];
+
+    if (category && validCategories.indexOf(category) === -1) {
+        result.validation_issues.push(
+            "Request category is not recognized."
+        );
+    }
+
+    if (category === "new_connection") {
+
+        if (!subtype) {
+            result.missing_fields.push("request_subtype");
+        }
+
+    } else if (
+        category === "meter_fault" ||
+        category === "power_outage" ||
+        category === "utility_maintenance"
+    ) {
+
+        if (!subtype) {
+            result.missing_fields.push("request_subtype");
+        } else {
+
+            var choice = new GlideRecord("sys_choice");
+
+            choice.addQuery(
+                "name",
+                "x_2335532_field_0_ufs_request"
+            );
+            choice.addQuery("element", "request_subtype");
+            choice.addQuery("dependent_value", category);
+            choice.addQuery("value", subtype);
+            choice.addQuery("inactive", false);
+            choice.setLimit(1);
+            choice.query();
+
+            if (!choice.next()) {
+                result.validation_issues.push(
+                    "Selected subtype is not an active valid choice for the request category."
+                );
+            }
+        }
+    }
+
+    // 6. Validate existing Service Connection
+    if (category && category !== "new_connection") {
+
+        if (!serviceConnection) {
+
+            result.missing_fields.push("service_connection");
+
+        } else {
+
+            var connection = new GlideRecord(
+                "x_2335532_field_0_ufs_svc_conn"
+            );
+
+            if (!connection.get(serviceConnection)) {
+
+                result.validation_issues.push(
+                    "Existing Service Connection not found."
+                );
+
+            } else {
+
+                result.validated_request.service_connection_number =
+                    connection.isValidField("number")
+                        ? connection.getValue("number")
+                        : "";
+
+                result.validated_request.connection_status =
+                    connection.isValidField("connection_status")
+                        ? connection.getDisplayValue("connection_status")
+                        : "";
+
+                result.validated_request.connection_type =
+                    connection.isValidField("connection_type")
+                        ? connection.getDisplayValue("connection_type")
+                        : "";
+
+                result.validated_request.connection_door_number =
+                    connection.isValidField("door_number")
+                        ? connection.getValue("door_number")
+                        : "";
+            }
+        }
+    }
+
+    // 7. Remove duplicate missing fields
+    var uniqueMissingFields = [];
+
+    for (var i = 0; i < result.missing_fields.length; i++) {
+        if (uniqueMissingFields.indexOf(result.missing_fields[i]) === -1) {
+            uniqueMissingFields.push(result.missing_fields[i]);
+        }
+    }
+
+    result.missing_fields = uniqueMissingFields;
+
+    // 8. Final validation result
+    if (
+        result.missing_fields.length === 0 &&
+        result.validation_issues.length === 0
+    ) {
+
+        result.success = true;
+        result.validation_status = "Valid";
+        result.message = "Request information validation successful.";
+
+    } else {
+
+        result.success = true;
+        result.validation_status = "Invalid";
+        result.message =
+            "Request requires correction or additional information.";
+    }
+
+    return result;
+
+})(inputs);
+]]></script>
+        <sys_class_name>sn_aia_tool</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 05:08:21</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>18be6d94040913107f44d443ee80f57d</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Validate Request Information</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_tool_18be6d94040913107f44d443ee80f57d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 06:52:11</sys_updated_on>
+        <target_document/>
+        <target_document_table>sn_aia_tool</target_document_table>
+        <type>script</type>
+    </sn_aia_tool>
+</record_update>

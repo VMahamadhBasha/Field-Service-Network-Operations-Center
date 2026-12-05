@@ -8,7 +8,7 @@
         <document_status/>
         <entity>sn_aia_agent</entity>
         <entity_id>ad7a3c40b54d13107f447d37a7f333fb</entity_id>
-        <execution_mode>copilot</execution_mode>
+        <execution_mode>autopilot</execution_mode>
         <inputs>[{"name":"request_sys_id","value":"","description":"Sys ID of the FSNOC Request record to retrieve.","mandatory":true}]</inputs>
         <max_auto_executions>10</max_auto_executions>
         <name>Get Request Record</name>
@@ -25,7 +25,7 @@
         <sys_created_on>2026-12-04 09:53:49</sys_created_on>
         <sys_domain>global</sys_domain>
         <sys_id>1c76e100b5c153107f447d37a7f333ce</sys_id>
-        <sys_mod_count>1</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_name>Get Request Record</sys_name>
         <sys_overrides/>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
@@ -33,7 +33,7 @@
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sn_aia_agent_tool_m2m_1c76e100b5c153107f447d37a7f333ce</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-04 09:58:04</sys_updated_on>
+        <sys_updated_on>2026-12-05 05:01:24</sys_updated_on>
         <timeout/>
         <tool display_value="Get Request Record">8c76e100b5c153107f447d37a7f333c8</tool>
         <tool_attributes>{}</tool_attributes>

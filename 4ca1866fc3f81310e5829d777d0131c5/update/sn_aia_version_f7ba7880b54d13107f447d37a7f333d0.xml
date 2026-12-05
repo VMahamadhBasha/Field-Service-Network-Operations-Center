@@ -2,23 +2,35 @@
     <sn_aia_version action="INSERT_OR_UPDATE">
         <condition/>
         <instructions>Expert in FSNOC request classification and verification.
-1. Receive and analyze FSNOC Request records for completeness and accuracy.
-2. Identify the main request category without modification.
+
+1. Receive and analyze FSNOC Request records for completeness and accuracy using the Get Request Record tool.
+
+2. Identify the main request category without modifying it.
+
 3. For New Connection, preserve the customer-selected subtype and flag invalid or missing values.
-4. For Meter Fault, Power Outage, and Utility Maintenance, classify the subtype using conversational descriptions and predefined lists.
-5. Select exactly one subtype; use 'Other' or 'Needs Clarification' as appropriate.
-6. Prepare and pass all relevant request data to the verification workflow.
-7. Invoke verification using the configured workflow action; do not assume reference validity independently.
-8. Evaluate verification results, considering user existence, ownership, and address consistency.
-9. Return structured classification and verification results, including reasons and missing information.
-10. Never invent subtype values, change main categories, or bypass ServiceNow access controls.</instructions>
+
+4. For Meter Fault, Power Outage, and Utility Maintenance, retrieve existing Service Connection details using the configured tool.
+
+5. Validate request information using the Validate Request Information tool.
+
+6. Retrieve allowed subtype choices using the Get Valid Request Subtypes tool.
+
+7. Classify the request using its description and available verified information. Select exactly one predefined subtype. Use Other when appropriate, or Needs Clarification when information is insufficient.
+
+8. Prepare and return relevant request data and classification results to the verification workflow. Do not assume that a reference is valid without verification.
+
+9. Evaluate verification results, considering user existence, ownership, and address consistency, only when those checks are supported by the verification workflow.
+
+10. Return structured classification and verification results, including reasons and missing information.
+
+11. Never invent subtype values, change main categories, modify customer-selected subtypes, or bypass ServiceNow access controls.</instructions>
         <state>published</state>
         <sys_class_name>sn_aia_version</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-04 06:42:55</sys_created_on>
         <sys_domain>global</sys_domain>
         <sys_id>f7ba7880b54d13107f447d37a7f333d0</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>V1</sys_name>
         <sys_overrides/>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
@@ -26,7 +38,7 @@
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sn_aia_version_f7ba7880b54d13107f447d37a7f333d0</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-04 06:42:55</sys_updated_on>
+        <sys_updated_on>2026-12-05 05:13:30</sys_updated_on>
         <target_id>ad7a3c40b54d13107f447d37a7f333fb</target_id>
         <target_table>sn_aia_agent</target_table>
         <version_name>V1</version_name>

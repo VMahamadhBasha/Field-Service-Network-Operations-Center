@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent_tool_m2m">
+    <sn_aia_agent_tool_m2m action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <agent display_value="Request Classification Agent">ad7a3c40b54d13107f447d37a7f333fb</agent>
+        <description>Retrieves the active, predefined request subtype choices for the given request category from the ServiceNow choice configuration. Returns only valid subtype values and their display labels. Does not create or modify records.</description>
+        <display_mode>inline</display_mode>
+        <display_output>true</display_output>
+        <document_status/>
+        <entity>sn_aia_agent</entity>
+        <entity_id>ad7a3c40b54d13107f447d37a7f333fb</entity_id>
+        <execution_mode>autopilot</execution_mode>
+        <inputs>[{"name":"request_category","value":"","description":"The original request category selected by the requester: meter_fault, power_outage, or utility_maintenance.","mandatory":false}]</inputs>
+        <max_auto_executions>10</max_auto_executions>
+        <name>Get Valid Request Subtypes</name>
+        <output_transformation_strategy>none</output_transformation_strategy>
+        <post_message/>
+        <post_processing_script/>
+        <pre_message/>
+        <pre_run>false</pre_run>
+        <requires_text_refined_message>false</requires_text_refined_message>
+        <requires_widget_transformation>true</requires_widget_transformation>
+        <should_display_refined_message>false</should_display_refined_message>
+        <sys_class_name>sn_aia_agent_tool_m2m</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 05:08:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>64be2d18040913107f44d443ee80f54a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Get Valid Request Subtypes</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_agent_tool_m2m_64be2d18040913107f44d443ee80f54a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 05:08:22</sys_updated_on>
+        <timeout/>
+        <tool display_value="Get Valid Request Subtypes">a8be2d18040913107f44d443ee80f546</tool>
+        <tool_attributes>{}</tool_attributes>
+        <transformation_instructions/>
+        <widgets>db0e858eff62b210f465ffffffffff2c</widgets>
+    </sn_aia_agent_tool_m2m>
+</record_update>
