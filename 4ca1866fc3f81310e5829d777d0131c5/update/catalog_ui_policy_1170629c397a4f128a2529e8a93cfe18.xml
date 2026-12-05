@@ -27,7 +27,7 @@
 
 }]]></script_true>
         <set_values/>
-        <short_description>FSNOC USR - Utility Maintenance: Service Connection and Maintenance Asset Type mandatory</short_description>
+        <short_description>FSNOC USR - Utility Maintenance: asset type and subtype mandatory</short_description>
         <sys_class_name>catalog_ui_policy</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-04 02:46:56</sys_created_on>

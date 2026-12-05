@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description/>
+        <display_name>Run Server Side Script</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>4</order>
+        <step_config display_value="Run Server Side Script">41de4a935332120028bc29cac2dc349a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:07:12</sys_created_on>
+        <sys_id>1c0785c7053d42ca8dadc596c3e48768</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Run Server Side Script</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_atf_step_1c0785c7053d42ca8dadc596c3e48768</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:07:12</sys_updated_on>
+        <table/>
+        <test display_value="FSNOC ATF - Power Outage submissions">ff53c6c6f59f4a3a8c7fe124ee125e3f</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=1c0785c7053d42ca8dadc596c3e48768"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>1c0785c7053d42ca8dadc596c3e48768</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:36:46</sys_created_on>
+        <sys_id>2420e15d77d643d69373855911edf4f7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:46</sys_updated_on>
+        <value>var CASES_BY_USER = {
+    'c702a8bde3e54b509b64883180723b72': [
+        {
+            id: '1',
+            desc: 'Demo Customer One, SC-PRD-0003, scope individual',
+            expect: 'CREATED',
+            vars: {
+                u_service_connection: '5be471ed81f54d8b94bc1fc704cac641',
+                u_outage_scope: 'individual',
+                u_description: 'ATF outage case 1 - no power at my premises since 19:00'
+            },
+            verify: {
+                service_connection: '5be471ed81f54d8b94bc1fc704cac641',
+                reported_by: 'c702a8bde3e54b509b64883180723b72',
+                area: 'a8f8423fe7e14fa2848a4bdafed535a3',
+                door_number: '45-B',
+                street: 'Market Street',
+                outage_scope: 'individual',
+                consolidated_request: ''
+            },
+            notSysId: ['street']
+        },
+        {
+            id: '2',
+            desc: 'Demo Customer One, SC-PRD-0003, scope line_general',
+            expect: 'CREATED',
+            vars: {
+                u_service_connection: '5be471ed81f54d8b94bc1fc704cac641',
+                u_outage_scope: 'line_general',
+                u_description: 'ATF outage case 2 - the whole street is dark'
+            },
+            verify: {
+                service_connection: '5be471ed81f54d8b94bc1fc704cac641',
+                reported_by: 'c702a8bde3e54b509b64883180723b72',
+                outage_scope: 'line_general',
+                area: 'a8f8423fe7e14fa2848a4bdafed535a3',
+                street: 'Market Street'
+            },
+            notSysId: ['street']
+        },
+        {
+            id: '3',
+            desc: 'Demo Customer One, outage scope EMPTY',
+            expect: 'REJECTED',
+            vars: {
+                u_service_connection: '5be471ed81f54d8b94bc1fc704cac641',
+                u_outage_scope: '',
+                u_description: 'ATF outage case 3 - missing scope'
+            }
+        },
+        {
+            id: '4',
+            desc: 'Demo Customer One, invalid outage scope citywide',
+            expect: 'REJECTED',
+            vars: {
+                u_service_connection: '5be471ed81f54d8b94bc1fc704cac641',
+                u_outage_scope: 'citywide',
+                u_description: 'ATF outage case 4 - invalid scope value'
+            }
+        },
+        {
+            id: '5',
+            desc: 'Demo Customer One, description EMPTY',
+            expect: 'REJECTED',
+            vars: {
+                u_service_connection: '5be471ed81f54d8b94bc1fc704cac641',
+                u_outage_scope: 'individual',
+                u_description: ''
+            }
+        },
+        {
+            id: '6',
+            desc: "Demo Customer One, Abel Tuter's SC-PRD-0001",
+            expect: 'REJECTED',
+            vars: {
+                u_service_connection: '4855821a8ecf43c6becd366254dd4d9c',
+                u_outage_scope: 'individual',
+                u_description: 'ATF outage case 6 - connection owned by another customer'
+            }
+        }
+    ],
+    '18f97efa42fc4843a34aa26058cb8c24': [
+        {
+            id: '7',
+            desc: 'UNAUTHORIZED: crew_head attempts an outage report',
+            expect: 'REJECTED',
+            vars: {
+                u_service_connection: '5302cb0468a54778a677f11e7c0c7c58',
+                u_outage_scope: 'individual',
+                u_description: 'ATF outage case 7 - crew head attempting outage report'
+            }
+        }
+    ],
+    '536a1114c30d5710e5829d777d01312a': [
+        {
+            id: '8',
+            desc: 'UNAUTHORIZED: requester with no connection attempts an outage report',
+            expect: 'REJECTED',
+            vars: {
+                u_service_connection: '5be471ed81f54d8b94bc1fc704cac641',
+                u_outage_scope: 'individual',
+                u_description: 'ATF outage case 8 - requester without a connection'
+            }
+        }
+    ]
+};
+(function(outputs, steps, params, stepResult, assertEqual) {
+    var NL = String.fromCharCode(10);
+    var OUTAGE_TABLE = 'x_2335532_field_0_ufs_outage';
+    var PRODUCER_ID = '9a35c011929e4f528ff16bb7531c8086';
+    var SYSID_RE = /^[0-9a-f]{32}$/;
+    var failures = [];
+    var ledger = [];
+
+    var userId = '' + gs.getUserID();
+    var CASES = CASES_BY_USER[userId] || [];
+    ledger.push('impersonated user: ' + gs.getUserName() + ' (' + userId + '), cases: ' + CASES.length);
+
+    if (!CASES.length) {
+        stepResult.setOutputMessage('NO CASES for impersonated user ' + userId + ' - impersonation step did not take effect');
+        assertEqual({ name: 'cases found for impersonated user', shouldbe: 'at least 1', value: '0 (user ' + userId + ')' });
+        return;
+    }
+
+    var item = new GlideRecord('sc_cat_item_producer');
+    if (!item.get(PRODUCER_ID)) {
+        stepResult.setOutputMessage('FATAL: record producer ' + PRODUCER_ID + ' not found');
+        assertEqual({ name: 'record producer loaded', shouldbe: PRODUCER_ID, value: 'NOT FOUND' });
+        return;
+    }
+
+    for (var i = 0; i &lt; CASES.length; i++) {
+        var c = CASES[i];
+        var tag = 'CASE ' + c.id + ' [' + c.desc + ']';
+
+        var current = new GlideRecord(OUTAGE_TABLE);
+        current.initialize();
+        current.setValue('description', c.vars.u_description || '');
+        current.setValue('outage_scope', c.vars.u_outage_scope || '');
+
+        var threw = '';
+        try {
+            var ev = new GlideScopedEvaluator();
+            ev.putVariable('current', current);
+            ev.putVariable('producer', c.vars);
+            ev.evaluateScript(item, 'script', null);
+        } catch (e) {
+            threw = '' + e;
+        }
+
+        if (threw) {
+            failures.push(tag + ' producer script THREW: ' + threw);
+            ledger.push(tag + ' expected=' + c.expect + ' actual=ERROR (' + threw + ')');
+            continue;
+        }
+
+        var abortedByProducer = !!current.isActionAborted();
+        var sysId = '';
+        if (!abortedByProducer) {
+            sysId = current.insert();
+            sysId = sysId ? '' + sysId : '';
+        }
+        var actual = sysId ? 'CREATED' : 'REJECTED';
+        var how = abortedByProducer ? 'rejected by producer script' : (sysId ? 'inserted' : 'rejected by guard business rule');
+        var line = tag + ' expected=' + c.expect + ' actual=' + actual + ' (' + how + ')';
+
+        if (actual !== c.expect) {
+            failures.push(line);
+            ledger.push(line + '  &lt;&lt;&lt; OUTCOME MISMATCH');
+            continue;
+        }
+        if (actual === 'REJECTED' || !c.verify) {
+            ledger.push(line + '  PASS');
+            continue;
+        }
+
+        var gr = new GlideRecord(OUTAGE_TABLE);
+        if (!gr.get(sysId)) {
+            failures.push(tag + ' inserted record ' + sysId + ' could not be re-read');
+            ledger.push(line + '  &lt;&lt;&lt; INSERTED RECORD NOT READABLE');
+            continue;
+        }
+
+        var bad = [];
+        var verified = 0;
+        for (var f in c.verify) {
+            var exp = String(c.verify[f]);
+            var act = gr.getValue(f);
+            act = (act === null || act === undefined) ? '' : String(act);
+            verified++;
+            if (act !== exp) bad.push(f + ' expected[' + (exp === '' ? 'EMPTY' : exp) + '] actual[' + (act === '' ? 'EMPTY' : act) + ']');
+        }
+        if (c.notSysId) {
+            for (var k = 0; k &lt; c.notSysId.length; k++) {
+                var nf = c.notSysId[k];
+                var nv = gr.getValue(nf);
+                nv = (nv === null || nv === undefined) ? '' : String(nv);
+                verified++;
+                if (SYSID_RE.test(nv)) bad.push(nf + ' must hold a name, not a 32-char sys_id, actual[' + nv + ']');
+            }
+        }
+
+        if (bad.length) {
+            failures.push(tag + ' field mismatches: ' + bad.join('; '));
+            ledger.push(line + '  &lt;&lt;&lt; FIELD MISMATCH: ' + bad.join('; '));
+        } else {
+            ledger.push(line + '  PASS, ' + verified + ' field assertions OK, number=' + gr.getValue('number'));
+        }
+    }
+
+    stepResult.setOutputMessage('POWER OUTAGE CASES' + NL + ledger.join(NL));
+    assertEqual({
+        name: 'FSNOC power outage case failures',
+        shouldbe: 'none',
+        value: failures.length ? failures.join(' || ') : 'none'
+    });
+})(outputs, steps, params, stepResult, assertEqual);</value>
+        <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>1c0785c7053d42ca8dadc596c3e48768</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:36:46</sys_created_on>
+        <sys_id>eecaf7a67eb741d58ffda33829d22afd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:46</sys_updated_on>
+        <value>3.1</value>
+        <variable display_value="Jasmine version">42f2564b73031300440211d8faf6a777</variable>
+    </sys_variable_value>
+</record_update>

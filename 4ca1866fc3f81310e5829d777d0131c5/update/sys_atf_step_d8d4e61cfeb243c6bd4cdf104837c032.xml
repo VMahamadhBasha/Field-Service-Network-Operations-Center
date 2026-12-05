@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description/>
+        <display_name>Run Server Side Script</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>1</order>
+        <step_config display_value="Run Server Side Script">41de4a935332120028bc29cac2dc349a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:07:14</sys_created_on>
+        <sys_id>d8d4e61cfeb243c6bd4cdf104837c032</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Run Server Side Script</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_atf_step_d8d4e61cfeb243c6bd4cdf104837c032</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:07:14</sys_updated_on>
+        <table/>
+        <test display_value="FSNOC ATF - Access matrix">835259fa5529405cba25b5c0de7dbbae</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=d8d4e61cfeb243c6bd4cdf104837c032"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>d8d4e61cfeb243c6bd4cdf104837c032</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:36:47</sys_created_on>
+        <sys_id>88335b0f5c6e408ea8666460adabf9bb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:47</sys_updated_on>
+        <value>var USERS = [
+    { id: '176a99d0c30d5710e5829d777d01310e', label: 'fsnoc.test.norole (no FSNOC role)', role: 'none', cats: 'new_connection', outage: false, any: true },
+    { id: 'c702a8bde3e54b509b64883180723b72', label: 'Demo Customer One (requester, 2 active conns)', role: 'requester', cats: 'meter_fault', outage: true, any: true },
+    { id: '62826bf03710200044e0bfc8bcbe5df1', label: 'Abel Tuter (requester, 1 active conn)', role: 'requester', cats: 'meter_fault', outage: true, any: true },
+    { id: '536a1114c30d5710e5829d777d01312a', label: 'fsnoc.test.req.noconn (requester, no connection)', role: 'requester', cats: '', outage: false, any: false },
+    { id: '18f97efa42fc4843a34aa26058cb8c24', label: 'Demo Proddatur Crew Head (crew_head)', role: 'crew_head', cats: 'utility_maintenance', outage: false, any: true },
+    { id: 'f44a894f9a13475eb9a5429b42ddd5a5', label: 'Demo Proddatur Crew Member One (crew_member)', role: 'crew_member', cats: 'utility_maintenance', outage: false, any: true },
+    { id: '600d880390a147e9bdbd90eb86445ae3', label: 'head_officer', role: 'head_officer', cats: '', outage: false, any: false },
+    { id: '9ce3d0015dd14958b3e9f5a3785e8a59', label: 'ufs_admin', role: 'admin', cats: '', outage: false, any: false },
+    { id: '46d44a23a9fe19810012d100cca80666', label: 'Beth Anglin (request_agent only)', role: 'request_agent', cats: '', outage: false, any: false },
+    { id: '176a1114c30d5710e5829d777d013137', label: 'admin+requester precedence user', role: 'admin', cats: '', outage: false, any: false },
+    { id: '1b6a1114c30d5710e5829d777d013151', label: 'crew_head+requester precedence user', role: 'crew_head', cats: 'utility_maintenance', outage: false, any: true }
+];
+(function(outputs, steps, params, stepResult, assertEqual) {
+    var NL = String.fromCharCode(10);
+    var access = new x_2335532_field_0.UfsAccess();
+    var failures = [];
+    var ledger = [];
+
+    for (var i = 0; i &lt; USERS.length; i++) {
+        var u = USERS[i];
+        var usr = new GlideRecord('sys_user');
+        if (!usr.get(u.id)) {
+            failures.push(u.label + ': sys_user ' + u.id + ' NOT FOUND');
+            ledger.push(u.label + ' -&gt; USER NOT FOUND (' + u.id + ')');
+            continue;
+        }
+
+        var role = '' + access.getHighestRole(u.id);
+        var cats = access.getAllowedCategories(u.id) || [];
+        var catStr = [].concat(cats).sort().join(',');
+        var outage = !!access.canReportOutage(u.id);
+        var any = !!access.hasAnyCategory(u.id);
+
+        var bad = [];
+        if (role !== u.role) bad.push('getHighestRole expected[' + u.role + '] actual[' + role + ']');
+        if (catStr !== u.cats) bad.push('getAllowedCategories expected[' + u.cats + '] actual[' + catStr + ']');
+        if (outage !== u.outage) bad.push('canReportOutage expected[' + u.outage + '] actual[' + outage + ']');
+        if (any !== u.any) bad.push('hasAnyCategory expected[' + u.any + '] actual[' + any + ']');
+
+        if (bad.length) {
+            failures.push(u.label + ': ' + bad.join('; '));
+            ledger.push(u.label + ' -&gt; FAIL: ' + bad.join('; '));
+        } else {
+            ledger.push(u.label + ' -&gt; PASS role=' + role + ' cats=[' + catStr + '] canReportOutage=' + outage + ' hasAnyCategory=' + any);
+        }
+    }
+
+    stepResult.setOutputMessage('ACCESS MATRIX (' + USERS.length + ' users)' + NL + ledger.join(NL));
+    assertEqual({
+        name: 'FSNOC access matrix mismatches',
+        shouldbe: 'none',
+        value: failures.length ? failures.join(' || ') : 'none'
+    });
+})(outputs, steps, params, stepResult, assertEqual);</value>
+        <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>d8d4e61cfeb243c6bd4cdf104837c032</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:36:47</sys_created_on>
+        <sys_id>f6548005ec8248d8926c45fa2f9d895a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:47</sys_updated_on>
+        <value>3.1</value>
+        <variable display_value="Jasmine version">42f2564b73031300440211d8faf6a777</variable>
+    </sys_variable_value>
+</record_update>

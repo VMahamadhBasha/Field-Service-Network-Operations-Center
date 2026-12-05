@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2335532_field_0_ufs_outage</collection>
+        <condition/>
+        <description>Rejects interactive self-service outage inserts by users who are not eligible requesters or who reference a Service Connection they do not own, and rejects any insert with an invalid Outage Scope.</description>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>UFS Outage Submission Guard</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[/**
+ * UFS Outage Submission Guard - before insert on x_2335532_field_0_ufs_outage
+ *
+ * Mirrors the request guard.
+ *
+ * 1. DATA INTEGRITY (all paths, always)
+ *    Outage Scope, when supplied, must be one of the approved choice values.
+ *
+ * 2. AUTHORIZATION (self-service reports by a real user)
+ *    Skipped when there is no real user session (outage correlation and other
+ *    server-side processing), and skipped when `reported_by` names somebody
+ *    other than the inserting user (staff logging a report on a customer's
+ *    behalf). Otherwise the reporter must be eligible and must own the
+ *    referenced Service Connection.
+ */
+;(function executeRule(current, previous /*null when async*/) {
+    var access = new x_2335532_field_0.UfsAccess()
+    var SCOPES = { individual: true, line_general: true }
+
+    // ---- 1. Data integrity ------------------------------------------------ //
+    var scope = current.getValue('outage_scope') || ''
+    if (scope && !SCOPES[scope]) {
+        gs.addErrorMessage(gs.getMessage('The Outage Scope is not valid. The outage report was not saved.'))
+        current.setAbortAction(true)
+        return
+    }
+
+    // ---- 2. Authorization ------------------------------------------------- //
+    var userId = gs.getUserID()
+    if (!userId || userId === 'system') return // platform / system processing
+
+    var reportedBy = current.getValue('reported_by') || ''
+    if (reportedBy && reportedBy !== userId) return // staff acting on behalf of a customer
+
+    if (!access.canReportOutage(userId)) {
+        gs.addErrorMessage(gs.getMessage('You are not permitted to report a power outage.'))
+        current.setAbortAction(true)
+        return
+    }
+
+    var connId = current.getValue('service_connection') || ''
+    if (connId && !access.loadOwnedConnection(connId, userId)) {
+        gs.addErrorMessage(gs.getMessage('The selected Service Connection is not available to you.'))
+        current.setAbortAction(true)
+    }
+})(current, typeof previous === 'undefined' ? null : previous)
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 03:35:49</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>c81f8c60a278408bb73c8910dc69db28</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>UFS Outage Submission Guard</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_script_c81f8c60a278408bb73c8910dc69db28</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 03:35:49</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=c81f8c60a278408bb73c8910dc69db28"/>
+</record_update>

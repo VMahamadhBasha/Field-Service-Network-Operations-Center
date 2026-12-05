@@ -2,12 +2,12 @@
     <catalog_ui_policy_action action="INSERT_OR_UPDATE">
         <catalog_item display_value="FSNOC - Utility Service Request">173d3a867343439191beb2a7dc5ab99f</catalog_item>
         <catalog_variable>IO:9c80b6ad074d4d7fb1c8d04a929971fd</catalog_variable>
-        <cleared>true</cleared>
+        <cleared>false</cleared>
         <disabled>ignore</disabled>
         <field/>
         <field_message/>
         <field_message_type>none</field_message_type>
-        <mandatory>false</mandatory>
+        <mandatory>true</mandatory>
         <order>100</order>
         <sys_class_name>catalog_ui_policy_action</sys_class_name>
         <sys_created_by>admin</sys_created_by>
@@ -22,12 +22,12 @@
         <sys_updated_by>admin</sys_updated_by>
         <sys_updated_on>2026-12-04 02:46:58</sys_updated_on>
         <table/>
-        <ui_policy display_value="FSNOC USR - Meter Fault: only Service Connection and Description are captured">e37784ed6966441eb1c876b3f4ce4fab</ui_policy>
+        <ui_policy display_value="FSNOC USR - Meter Fault: Service Connection and subtype mandatory">e37784ed6966441eb1c876b3f4ce4fab</ui_policy>
         <value/>
         <value_action>ignore</value_action>
         <variable>9c80b6ad074d4d7fb1c8d04a929971fd</variable>
         <variable_set/>
-        <visible>false</visible>
+        <visible>true</visible>
     </catalog_ui_policy_action>
     <sys_translated_text action="delete_multiple" query="documentkey=b71980c5ed4a46f69b927f3514cf7cbc"/>
 </record_update>

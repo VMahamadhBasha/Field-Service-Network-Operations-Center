@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description/>
+        <display_name>Run Server Side Script</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>1</order>
+        <step_config display_value="Run Server Side Script">41de4a935332120028bc29cac2dc349a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:07:13</sys_created_on>
+        <sys_id>262225fa4a7e4da28ae7018853287257</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Run Server Side Script</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_atf_step_262225fa4a7e4da28ae7018853287257</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:07:13</sys_updated_on>
+        <table/>
+        <test display_value="FSNOC ATF - Subtype validation">ba0a08127c354787a4d6a5c49fee097a</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=262225fa4a7e4da28ae7018853287257"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>262225fa4a7e4da28ae7018853287257</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:36:46</sys_created_on>
+        <sys_id>a492127e3ba14d0c9e328d68ea21f84a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:46</sys_updated_on>
+        <value>(function(outputs, steps, params, stepResult, assertEqual) {
+    var NL = String.fromCharCode(10);
+    var access = new x_2335532_field_0.UfsAccess();
+    var failures = [];
+    var ledger = [];
+
+    function chk(name, expected, actual) {
+        var e = String(expected);
+        var a = String(actual);
+        if (e !== a) {
+            failures.push(name + ' expected[' + e + '] actual[' + a + ']');
+            ledger.push(name + ' -&gt; FAIL expected[' + e + '] actual[' + a + ']');
+        } else {
+            ledger.push(name + ' -&gt; PASS [' + a + ']');
+        }
+    }
+
+    function subtypeValues(category) {
+        var list = access.getSubtypes(category) || [];
+        var out = [];
+        for (var i = 0; i &lt; list.length; i++) out.push(list[i].value);
+        return out;
+    }
+
+    var nc = subtypeValues('new_connection');
+    var mf = subtypeValues('meter_fault');
+    var um = subtypeValues('utility_maintenance');
+
+    ledger.push('new_connection subtypes = [' + nc.join(',') + ']');
+    ledger.push('meter_fault subtypes = [' + mf.join(',') + ']');
+    ledger.push('utility_maintenance subtypes = [' + um.join(',') + ']');
+
+    chk('getSubtypes(new_connection).length', 4, nc.length);
+    chk('getSubtypes(meter_fault).length', 6, mf.length);
+    chk('getSubtypes(utility_maintenance).length', 8, um.length);
+
+    chk('isValidSubtype(new_connection, domestic_connection)', true, !!access.isValidSubtype('new_connection', 'domestic_connection'));
+    chk('isValidSubtype(new_connection, meter_not_working)', false, !!access.isValidSubtype('new_connection', 'meter_not_working'));
+    chk('isValidSubtype(meter_fault, domestic_connection)', false, !!access.isValidSubtype('meter_fault', 'domestic_connection'));
+    chk('isValidSubtype(utility_maintenance, transformer_maintenance)', true, !!access.isValidSubtype('utility_maintenance', 'transformer_maintenance'));
+
+    stepResult.setOutputMessage('SUBTYPE VALIDATION' + NL + ledger.join(NL));
+    assertEqual({
+        name: 'FSNOC subtype validation mismatches',
+        shouldbe: 'none',
+        value: failures.length ? failures.join(' || ') : 'none'
+    });
+})(outputs, steps, params, stepResult, assertEqual);</value>
+        <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>262225fa4a7e4da28ae7018853287257</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:36:46</sys_created_on>
+        <sys_id>d25cc00cf6a841c4be686921be4c5627</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:46</sys_updated_on>
+        <value>3.1</value>
+        <variable display_value="Jasmine version">42f2564b73031300440211d8faf6a777</variable>
+    </sys_variable_value>
+</record_update>

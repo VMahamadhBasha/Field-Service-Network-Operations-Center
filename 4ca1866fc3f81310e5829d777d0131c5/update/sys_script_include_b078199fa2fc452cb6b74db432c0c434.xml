@@ -1,77 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
     <sys_script_include action="INSERT_OR_UPDATE">
         <access>package_private</access>
-        <active>true</active>
+        <active>false</active>
         <api_name>x_2335532_field_0.UfsRequestEligibility</api_name>
         <caller_access/>
-        <client_callable>true</client_callable>
-        <description>Returns the Utility Service Request categories the logged in user is eligible for, based on their actual Service Connection relationship and the existing ufs_requester role.</description>
+        <client_callable>false</client_callable>
+        <description>RETIRED - superseded by UfsAccess, which implements the full role-precedence matrix. Kept inactive for auditability.</description>
         <mobile_callable>false</mobile_callable>
         <name>UfsRequestEligibility</name>
         <sandbox_callable>false</sandbox_callable>
-        <script><![CDATA[/**
- * UfsRequestEligibility
- *
- * Client callable helper that reports which Utility Service Request categories
- * the logged in user may submit. Eligibility is derived from the user's ACTUAL
- * Service Connection / customer relationship
- * (x_2335532_field_0_ufs_svc_conn.customer -> sys_user) and from the existing
- * x_2335532_field_0.ufs_requester role. Holding the role alone is never treated
- * as proof that a connection exists.
- */
-var UfsRequestEligibility = Class.create()
-UfsRequestEligibility.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
-    SVC_CONN_TABLE: 'x_2335532_field_0_ufs_svc_conn',
-    REQUESTER_ROLE: 'x_2335532_field_0.ufs_requester',
-
-    /** GlideAjax entry point. Returns a JSON string. */
-    getEligibility: function () {
-        return JSON.stringify(this.evaluate(gs.getUserID()))
-    },
-
-    /**
-     * @param {string} userId sys_user sys_id
-     * @returns {{hasServiceConnection:boolean, isRequester:boolean, categories:Array}}
-     */
-    evaluate: function (userId) {
-        var hasServiceConnection = this.hasServiceConnection(userId)
-        var isRequester = gs.hasRole(this.REQUESTER_ROLE)
-        var categories = []
-
-        // New Connection - open to all intended users, including users who have
-        // no Service Connection yet.
-        categories.push({ value: 'new_connection', label: 'New Connection' })
-
-        // Meter Fault - requires BOTH a verified existing Service Connection
-        // AND the ufs_requester role.
-        if (hasServiceConnection && isRequester) {
-            categories.push({ value: 'meter_fault', label: 'Meter Fault' })
-        }
-
-        // Utility Maintenance - no role / eligibility restriction is configured
-        // at this stage by design; access will be configured later.
-        categories.push({ value: 'utility_maintenance', label: 'Utility Maintenance' })
-
-        return {
-            hasServiceConnection: hasServiceConnection,
-            isRequester: isRequester,
-            categories: categories,
-        }
-    },
-
-    /** True only when an active Service Connection is registered to the user. */
-    hasServiceConnection: function (userId) {
-        if (!userId) return false
-        var gr = new GlideRecord(this.SVC_CONN_TABLE)
-        gr.addQuery('customer', userId)
-        gr.addQuery('active', true)
-        gr.setLimit(1)
-        gr.query()
-        return gr.hasNext()
-    },
-
-    type: 'UfsRequestEligibility',
-})
+        <script><![CDATA[var UfsRequestEligibility = Class.create();
+// Retired. See UfsAccess.
 ]]></script>
         <sys_class_name>sys_script_include</sys_class_name>
         <sys_created_by>admin</sys_created_by>

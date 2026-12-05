@@ -2,7 +2,6 @@
     <sc_cat_item_producer action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
         <active>true</active>
-        <additional_review>false</additional_review>
         <allow_edit>false</allow_edit>
         <availability>on_both</availability>
         <billable>false</billable>
@@ -11,12 +10,11 @@
         <cc_render_type>system</cc_render_type>
         <checked_out/>
         <cost>0</cost>
-        <create_universal_request>false</create_universal_request>
         <custom_cart/>
         <delivery_plan/>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description><![CDATA[<p>Submit a utility service request. The available request categories depend on whether you already have a Service Connection registered to you.</p>]]></description>
+        <description><![CDATA[Submit a utility service request. The categories offered depend on your FSNOC role and, where relevant, on the Service Connections registered to you.]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -80,183 +78,246 @@
         <script><![CDATA[/**
  * FSNOC - Utility Service Request : pre-insert Record Producer script.
  *
- * Responsibilities
- *  - Populate the system managed fields that are deliberately NOT exposed as
- *    variables (active, opened_by, request_source, state, classification_status).
- *  - Server side verification of the submitted Service Connection. Client side
- *    visibility is never treated as security, so ownership of the connection is
- *    re-checked here before it is written to the request.
- *  - Derive location / asset details from the selected Service Connection so the
- *    user is never asked for duplicate location information.
+ * Authoritative server-side validation and population. Nothing submitted by
+ * the client is trusted: the category is re-authorized against the role
+ * matrix, the subtype is re-checked against the dictionary choice list, and
+ * every reference is re-loaded and re-verified before it is stored.
  *
- * Never calls current.update(), current.insert() or current.setAbortAction().
+ * On failure the record is NOT created: the error is surfaced and
+ * current.setAbortAction(true) cancels the insert. A before-insert guard
+ * business rule (UfsRequestSubmissionGuard) independently blocks any insert
+ * that bypasses this producer.
+ *
+ * Field authority: this script owns area, street, door_number, transformer,
+ * feeder, substation, service_connection, active, opened_by, state,
+ * classification_status and request_source. request_category, request_subtype
+ * and description arrive via mapToField.
  */
 ;(function executeProducerScript(current, producer) {
-    var SVC_CONN = 'x_2335532_field_0_ufs_svc_conn'
-    var XFRMR = 'x_2335532_field_0_ufs_xfrmr'
-    var FEEDER = 'x_2335532_field_0_ufs_feeder'
-
-    var REQUESTER_ROLE = 'x_2335532_field_0.ufs_requester'
-    var STAFF_ROLES = [
-        'x_2335532_field_0.ufs_admin',
-        'x_2335532_field_0.ufs_head_officer',
-        'x_2335532_field_0.ufs_request_agent',
-        'x_2335532_field_0.ufs_crew_head',
-        'x_2335532_field_0.ufs_crew_member',
-    ]
-
+    var access = new x_2335532_field_0.UfsAccess()
     var userId = gs.getUserID()
-    var category = val(producer.u_request_category)
+    var errors = []
 
+    var category = str(producer.u_request_category)
+    var subtype = str(producer.u_request_subtype)
+    var description = str(producer.u_description)
+
+    // ------------------------------------------------------------------ //
+    // 1. Authorization - role precedence matrix
+    // ------------------------------------------------------------------ //
+    if (!category) {
+        errors.push(gs.getMessage('A Request Category is required.'))
+    } else if (!access.canSubmitCategory(userId, category)) {
+        // Deliberately non-specific: do not disclose the matrix or role names.
+        errors.push(gs.getMessage('You are not permitted to submit this type of request.'))
+    }
+
+    // ------------------------------------------------------------------ //
+    // 2. Common field validation
+    // ------------------------------------------------------------------ //
+    if (!description) {
+        errors.push(gs.getMessage('Description is required.'))
+    }
+
+    if (category && subtype && !access.isValidSubtype(category, subtype)) {
+        errors.push(gs.getMessage('The selected Request Subtype is not valid for the selected Request Category.'))
+    }
+    if (category && !subtype) {
+        errors.push(gs.getMessage('A Request Subtype is required.'))
+    }
+
+    // Abort before touching any field if authorization or common checks failed.
+    if (errors.length) return reject()
+
+    // ------------------------------------------------------------------ //
+    // 3. Category-specific validation and population
+    // ------------------------------------------------------------------ //
+    if (category === 'new_connection') {
+        populateNewConnection()
+    } else if (category === 'meter_fault') {
+        populateMeterFault()
+    } else if (category === 'utility_maintenance') {
+        populateUtilityMaintenance()
+    }
+
+    if (errors.length) return reject()
+
+    // ------------------------------------------------------------------ //
+    // 4. System-managed fields (never exposed as variables)
+    // ------------------------------------------------------------------ //
     current.active = true
     current.opened_by = userId
     current.state = 1 // Submitted
-    current.classification_status = 'pending' // Pending
-    current.request_source = isStaff() ? 'utility_staff' : 'customer'
+    current.classification_status = 'pending'
+    // A no-role applicant and a requester are both customers; crew submitting
+    // maintenance is utility staff.
+    current.request_source = category === 'utility_maintenance' ? 'utility_staff' : 'customer'
+    current.short_description = buildShortDescription()
+    // `number` is generated by the platform (ufs_request auto-number) - untouched.
 
-    var submittedConnId = val(producer.u_service_connection)
-    var conn = null
+    // ================================================================== //
+    // New Connection
+    // ================================================================== //
+    function populateNewConnection() {
+        var areaId = str(producer.u_area)
+        var xfrmrId = str(producer.u_transformer)
+        var doorNumber = str(producer.u_door_number)
 
-    if (submittedConnId) {
-        var candidate = new GlideRecord(SVC_CONN)
-        if (candidate.get(submittedConnId) && candidate.getValue('customer') === userId) {
-            conn = candidate
+        if (!areaId) errors.push(gs.getMessage('Area is required for a New Connection.'))
+        else if (!access.isActiveArea(areaId)) errors.push(gs.getMessage('The selected Area is not valid.'))
+
+        if (!doorNumber) errors.push(gs.getMessage('Door Number is required for a New Connection.'))
+
+        var xfrmr = null
+        if (!xfrmrId) {
+            errors.push(gs.getMessage('Transformer is required for a New Connection.'))
+        } else {
+            xfrmr = access.loadActiveAsset('transformer', xfrmrId)
+            if (!xfrmr) errors.push(gs.getMessage('The selected Transformer is not valid or is not in service.'))
         }
+
+        // Area / Transformer consistency - ufs_xfrmr.area exists, so the
+        // relationship is verifiable and the reference qualifier already
+        // enforces it in the UI. Reject a manipulated mismatch.
+        if (xfrmr && areaId && xfrmr.getValue('area') && xfrmr.getValue('area') !== areaId) {
+            errors.push(gs.getMessage('The selected Transformer does not serve the selected Area.'))
+        }
+
+        if (errors.length) return
+
+        current.area = areaId
+        current.door_number = doorNumber.substring(0, 40)
+        current.transformer = xfrmrId
+
+        // Derive the rest of the network hierarchy from the transformer.
+        var h = access.deriveHierarchy('transformer', xfrmrId)
+        current.feeder = h.feeder
+        current.substation = h.substation
+
+        // A new-connection applicant has no Service Connection yet, and no
+        // street-level Area record is collected, so both stay empty rather
+        // than being invented.
+        current.service_connection = ''
+        current.street = ''
     }
 
-    if (submittedConnId && !conn) {
-     
-        flag(
-            'The selected Service Connection is not registered to you, so it was not saved. The request was flagged for manual review.'
-        )
-        submittedConnId = ''
-    }
-
-    current.service_connection = conn ? conn.getUniqueValue() : ''
-
-
-    if (category === 'new_connection') {
-        
-        current.area = val(producer.u_area);
-        current.transformer = val(producer.u_transformer);
-        current.door_number = val(producer.u_door_number);
-		current.description = val(producer.u_description);
-        current.feeder = '';
-        current.substation = '';
-        current.service_connection = '';
-		current.request_subtype= val(producer.u_request_subtype);
-
-        if (!val(producer.u_area) || !val(producer.u_transformer)) {
-            flag('Both Area and Transformer are required for a New Connection request.');
+    // ================================================================== //
+    // Meter Fault
+    // ================================================================== //
+    function populateMeterFault() {
+        // canSubmitCategory already proved: highest role is requester AND the
+        // user owns an active connection. Now verify THIS connection.
+        var connId = str(producer.u_service_connection)
+        if (!connId) {
+            errors.push(gs.getMessage('Service Connection is required to report a Meter Fault.'))
+            return
         }
-    } else if (category === 'meter_fault') {
-        
+
+        var conn = access.loadOwnedConnection(connId, userId)
         if (!conn) {
-            flag('A Service Connection registered to you is required to report a Meter Fault.');
-        } else if (!gs.hasRole(REQUESTER_ROLE)) {
-            flag('The ' + REQUESTER_ROLE + ' role is required to report a Meter Fault.');
+            // Covers: not found, not owned, inactive, non-active status.
+            errors.push(gs.getMessage('The selected Service Connection is not available to you.'))
+            return
         }
 
-        applyConnectionLocation(conn);
-        applyConnectionAssets(conn);
-     
-    } else if (category === 'utility_maintenance') {
-        applyConnectionLocation(conn);
-
-
-        var assetType = val(producer.u_maint_asset_type);
-        current.transformer = assetType === 'transformer' ? val(producer.u_transformer) : ''
-        current.feeder = assetType === 'feeder' ? val(producer.u_feeder) : ''
-        current.substation = assetType === 'substation' ? val(producer.u_substation) : ''
-
-        if (!conn) {
-            flag('A Service Connection registered to you is required for a Utility Maintenance request.')
+        var loc = access.connectionLocation(conn)
+        if (!loc.area) {
+            errors.push(
+                gs.getMessage(
+                    'The Area could not be determined from the selected Service Connection. Please contact the utility office.'
+                )
+            )
+            return
         }
-        if (!assetType) {
-            flag('A Maintenance Asset Type is required for a Utility Maintenance request.')
+
+        current.service_connection = conn.getUniqueValue()
+        current.area = loc.area // from svc_conn.village (ufs_area ref)
+        current.street = loc.street // from svc_conn.street  (ufs_area ref)
+        current.door_number = loc.doorNumber.substring(0, 40)
+        current.transformer = loc.transformer
+        current.feeder = loc.feeder
+        current.substation = loc.substation
+    }
+
+    // ================================================================== //
+    // Utility Maintenance
+    // ================================================================== //
+    function populateUtilityMaintenance() {
+        var assetType = str(producer.u_maint_asset_type)
+        if (!assetType || !access.MAINT_ASSETS[assetType]) {
+            errors.push(gs.getMessage('A valid Maintenance Asset Type is required.'))
+            return
         }
+
+        // Read ONLY the selector belonging to the declared asset type. The
+        // other two are ignored entirely, so a stale or manipulated value in
+        // them can never reach the record.
+        var selectors = {
+            substation: str(producer.u_substation),
+            feeder: str(producer.u_feeder),
+            transformer: str(producer.u_maint_transformer),
+        }
+        var assetId = selectors[assetType]
+
+        if (!assetId) {
+            errors.push(gs.getMessage('Select the ' + assetType + ' requiring maintenance.'))
+            return
+        }
+
+        var asset = access.loadActiveAsset(assetType, assetId)
+        if (!asset) {
+            errors.push(gs.getMessage('The selected asset is not valid or is not in service.'))
+            return
+        }
+
+        var h = access.deriveHierarchy(assetType, assetId)
+        if (!h.area) {
+            errors.push(
+                gs.getMessage('The Area could not be determined for the selected asset. Please contact the utility office.')
+            )
+            return
+        }
+
+        // Store exactly the correct reference field, and the genuine parents.
+        //   substation  -> substation            (+ area)
+        //   feeder      -> feeder, substation    (+ area via substation)
+        //   transformer -> transformer, feeder, substation (+ area)
+        current.substation = h.substation
+        current.feeder = h.feeder
+        current.transformer = h.transformer
+        current.area = h.area
+
+        // Maintenance is not tied to a customer premises.
+        current.service_connection = ''
+        current.door_number = ''
+        current.street = ''
     }
 
- 
-    if (!val(current.getValue('area'))) {
-        flag(
-            'The Area could not be determined from your Service Connection. The request was flagged for manual review.'
-        )
-    }
-
-
-    if (!current.getValue('short_description')) {
-        var summary = val(producer.u_description).replace(/\s+/g, ' ')
-        if (summary.length > 100) summary = summary.substring(0, 100) + '...'
-        current.short_description = summary ? categoryLabel(category) + ': ' + summary : categoryLabel(category)
-    }
-
-
-    function val(v) {
+    // ================================================================== //
+    // helpers
+    // ================================================================== //
+    function str(v) {
         return v === null || v === undefined ? '' : ('' + v).trim()
     }
 
-    function isStaff() {
-        for (var i = 0; i < STAFF_ROLES.length; i++) {
-            if (gs.hasRole(STAFF_ROLES[i])) return true
+    /** Surface all problems and cancel the insert so no record is created. */
+    function reject() {
+        for (var i = 0; i < errors.length; i++) gs.addErrorMessage(errors[i])
+        gs.addErrorMessage(gs.getMessage('Your request was not submitted.'))
+        current.setAbortAction(true)
+    }
+
+    /** short_description is inherited from task and capped at 160 chars. */
+    function buildShortDescription() {
+        var labels = {
+            new_connection: 'New Connection',
+            meter_fault: 'Meter Fault',
+            utility_maintenance: 'Utility Maintenance',
         }
-        return false
-    }
-
-    function flag(message) {
-        current.classification_status = 'human_review'
-        gs.addErrorMessage(gs.getMessage(message))
-    }
-
-    function categoryLabel(value) {
-        if (value === 'new_connection') return 'New Connection'
-        if (value === 'meter_fault') return 'Meter Fault'
-        if (value === 'utility_maintenance') return 'Utility Maintenance'
-        return 'Utility Service Request'
-    }
-
- 
-    function applyConnectionLocation(connection) {
-        if (!connection) return
-        current.door_number = connection.getValue('door_number') || ''
-        current.street = connection.getValue('street') || ''
-        current.area = deriveArea(connection)
-    }
-   
-    function applyConnectionAssets(connection) {
-        if (!connection) return
-
-        var xfrmrId = connection.getValue('transformer') || ''
-        var feederId = ''
-        var substationId = ''
-
-        if (xfrmrId) {
-            var xfrmr = new GlideRecord(XFRMR)
-            if (xfrmr.get(xfrmrId)) {
-                feederId = xfrmr.getValue('feeder') || ''
-            }
-        }
-        if (feederId) {
-            var feeder = new GlideRecord(FEEDER);
-            if (feeder.get(feederId)) {
-                substationId = feeder.getValue('substation') || ''
-            }
-        }
-
-        current.transformer = xfrmrId;
-        current.feeder = feederId;
-        current.substation = substationId;
-		current.description = val(producer.u_description);
-    }
-    function deriveArea(connection) {
-        var xfrmrId = connection.getValue('transformer') || ''
-        if (xfrmrId) {
-            var xfrmr = new GlideRecord(XFRMR);
-            if (xfrmr.get(xfrmrId) && xfrmr.getValue('area')) {
-                return xfrmr.getValue('area');
-            }
-        }
-        return connection.getValue('village') || connection.getValue('street') || ''
+        var prefix = labels[category] || 'Utility Service Request'
+        var summary = description.replace(/\s+/g, ' ')
+        var text = summary ? prefix + ': ' + summary : prefix
+        return text.length > 160 ? text.substring(0, 157) + '...' : text
     }
 })(current, producer)
 ]]></script>
@@ -269,23 +330,22 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-04 02:47:01</sys_created_on>
         <sys_id>173d3a867343439191beb2a7dc5ab99f</sys_id>
-        <sys_mod_count>5</sys_mod_count>
+        <sys_mod_count>274</sys_mod_count>
         <sys_name>FSNOC - Utility Service Request</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sc_cat_item_producer_173d3a867343439191beb2a7dc5ab99f</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-04 06:03:01</sys_updated_on>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:45</sys_updated_on>
         <table_name>x_2335532_field_0_ufs_request</table_name>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
-        <turn_off_nowassist_conversation>false</turn_off_nowassist_conversation>
         <type>item</type>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>6</version>
+        <version>1</version>
         <view/>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>

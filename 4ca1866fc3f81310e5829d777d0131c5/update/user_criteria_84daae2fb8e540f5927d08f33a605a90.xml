@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="user_criteria">
     <user_criteria action="INSERT_OR_UPDATE">
-        <active>true</active>
+        <active>false</active>
         <advanced>false</advanced>
         <company/>
         <department/>
         <group/>
         <location/>
         <match_all>false</match_all>
-        <name>FSNOC Requesters</name>
+        <name>FSNOC Requesters (retired)</name>
         <role name="x_2335532_field_0.ufs_requester">c3d36d4ab79e492d8210c3ac9a5bf98c</role>
         <script/>
         <script_result_type/>
-        <short_description>Users holding the existing x_2335532_field_0.ufs_requester role.</short_description>
+        <short_description>RETIRED - superseded by "FSNOC - Outage Reporters", which also verifies role precedence and Service Connection ownership.</short_description>
         <sys_class_name>user_criteria</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-04 02:47:02</sys_created_on>

@@ -2,7 +2,6 @@
     <sc_cat_item_producer action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
         <active>true</active>
-        <additional_review>false</additional_review>
         <allow_edit>false</allow_edit>
         <availability>on_both</availability>
         <billable>false</billable>
@@ -11,12 +10,11 @@
         <cc_render_type>system</cc_render_type>
         <checked_out/>
         <cost>0</cost>
-        <create_universal_request>false</create_universal_request>
         <custom_cart/>
         <delivery_plan/>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description><![CDATA[<p>Report a power outage. Location details are taken automatically from the Service Connection you select.</p>]]></description>
+        <description><![CDATA[Report a power outage. Location details are taken automatically from the Service Connection you select.]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -80,92 +78,111 @@
         <script><![CDATA[/**
  * FSNOC - Report Power Outage : pre-insert Record Producer script.
  *
- * Populates the outage record from the selected Service Connection so the
- * reporter never has to re-enter location information, and re-verifies server
- * side that the connection really belongs to the submitting user.
+ * Authoritative server-side validation and population. Nothing from the client
+ * is trusted: requester eligibility is re-checked, the Service Connection is
+ * re-loaded and verified as owned + active, and Outage Scope is checked
+ * against the allowed choice values.
  *
- * Consolidated Request is deliberately left empty - it is populated later by
- * outage correlation processing.
+ * On failure the record is NOT created (current.setAbortAction(true)), and the
+ * UfsOutageSubmissionGuard before-insert business rule independently blocks
+ * any insert that bypasses this producer.
+ *
+ * Field authority: this script owns service_connection, reported_by, area,
+ * door_number and street. description and outage_scope arrive via mapToField.
+ * consolidated_request is deliberately never touched here.
  */
 ;(function executeProducerScript(current, producer) {
-    var SVC_CONN = 'x_2335532_field_0_ufs_svc_conn'
-    var XFRMR = 'x_2335532_field_0_ufs_xfrmr'
+    var access = new x_2335532_field_0.UfsAccess()
+    var userId = gs.getUserID()
+    var errors = []
 
-    var userId = gs.getUserID();
+    var SCOPES = { individual: true, line_general: true }
 
-    // Reported By is always the logged in user - never a form variable.
-    current.reported_by = userId;
+    var connId = str(producer.u_service_connection)
+    var scope = str(producer.u_outage_scope)
+    var description = str(producer.u_description)
 
-    // Left empty on purpose for later outage correlation processing.
-    current.consolidated_request = '';
-
-    var connId = val(producer.u_service_connection);
-    var conn = null;
-
-   if (connId) {
-    var candidate = new GlideRecord(SVC_CONN);
-
-    if (
-        candidate.get(connId) &&
-        (
-            candidate.getValue('customer') === userId ||
-            gs.hasRole('admin')
-        )
-    ) {
-        conn = candidate;
+    // ------------------------------------------------------------------ //
+    // 1. Authorization: highest role must be requester AND own an active
+    //    connection.
+    // ------------------------------------------------------------------ //
+    if (!access.canReportOutage(userId)) {
+        errors.push(gs.getMessage('You are not permitted to report a power outage.'))
     }
-}
 
+    // ------------------------------------------------------------------ //
+    // 2. Field validation
+    // ------------------------------------------------------------------ //
+    if (!description) {
+        errors.push(gs.getMessage('Description is required.'))
+    }
+
+    if (!scope) {
+        errors.push(gs.getMessage('Outage Scope is required.'))
+    } else if (!SCOPES[scope]) {
+        errors.push(gs.getMessage('The selected Outage Scope is not valid.'))
+    }
+
+    if (!connId) {
+        errors.push(gs.getMessage('Service Connection is required.'))
+    }
+
+    if (errors.length) return reject()
+
+    // ------------------------------------------------------------------ //
+    // 3. Verify the Service Connection really belongs to this user
+    // ------------------------------------------------------------------ //
+    var conn = access.loadOwnedConnection(connId, userId)
     if (!conn) {
-        current.service_connection = '';
-        gs.addErrorMessage(
-            gs.getMessage(
-                'An active Service Connection registered to you is required to report a power outage. The selected connection could not be verified.'
-            )
-        )
-        return
+        // Covers: not found, owned by someone else, inactive, non-active status.
+        errors.push(gs.getMessage('The selected Service Connection is not available to you.'))
+        return reject()
     }
 
-    current.service_connection = conn.getUniqueValue();
-
-    // Door Number: direct string -> string copy.
-    current.door_number = conn.getValue('door_number') || ''
-
-    // Street: the outage table stores Street as a 100 char string while the
-    // Service Connection stores it as an Area reference, so the Area display
-    // name is carried across.
-    current.street = (conn.getDisplayValue('street') || '').substring(0, 100)
-
-    // Area: the Service Connection has no direct Area reference, so Area is
-    // resolved through its transformer, falling back to village / street
-    // (both are Area references on the connection).
-    // Area is mandatory on the outage table, so an unresolvable Area is
-    // reported explicitly rather than failing on a bare mandatory-field error.
-    current.area = deriveArea(conn)
-    if (!val(current.getValue('area'))) {
-        gs.addErrorMessage(
+    var loc = access.connectionLocation(conn)
+    if (!loc.area) {
+        errors.push(
             gs.getMessage(
-                'The Area could not be determined from the selected Service Connection. Please contact the utility office so your connection record can be completed.'
+                'The Area could not be determined from the selected Service Connection. Please contact the utility office.'
             )
         )
+        return reject()
     }
+
+    // ------------------------------------------------------------------ //
+    // 4. Populate
+    // ------------------------------------------------------------------ //
+    current.service_connection = conn.getUniqueValue()
+    current.reported_by = userId
+
+    // area is a reference to ufs_area -> store the sys_id (from svc_conn.village)
+    current.area = loc.area
+
+    // door_number is string(40) -> string copy
+    current.door_number = loc.doorNumber.substring(0, 40)
+
+    // street on ufs_outage is a STRING(100) while svc_conn.street is an
+    // ufs_area REFERENCE. Store the area NAME, never a sys_id.
+    current.street = loc.streetName.substring(0, 100)
+
+    // outage_scope / description arrive via mapToField. Re-assert the validated
+    // scope so a tampered value can never be the one that lands.
+    current.outage_scope = scope
+
+    // consolidated_request is intentionally left untouched - reserved for
+    // later outage correlation/consolidation processing.
 
     // ------------------------------------------------------------------ //
     // helpers
     // ------------------------------------------------------------------ //
-    function val(v) {
+    function str(v) {
         return v === null || v === undefined ? '' : ('' + v).trim()
     }
 
-    function deriveArea(connection) {
-        var xfrmrId = connection.getValue('transformer') || ''
-        if (xfrmrId) {
-            var xfrmr = new GlideRecord(XFRMR)
-            if (xfrmr.get(xfrmrId) && xfrmr.getValue('area')) {
-                return xfrmr.getValue('area')
-            }
-        }
-        return connection.getValue('village') || connection.getValue('street') || ''
+    function reject() {
+        for (var i = 0; i < errors.length; i++) gs.addErrorMessage(errors[i])
+        gs.addErrorMessage(gs.getMessage('Your outage report was not submitted.'))
+        current.setAbortAction(true)
     }
 })(current, producer)
 ]]></script>
@@ -178,23 +195,22 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-04 02:47:02</sys_created_on>
         <sys_id>9a35c011929e4f528ff16bb7531c8086</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>16</sys_mod_count>
         <sys_name>FSNOC - Report Power Outage</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sc_cat_item_producer_9a35c011929e4f528ff16bb7531c8086</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-04 06:09:33</sys_updated_on>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:43</sys_updated_on>
         <table_name>x_2335532_field_0_ufs_outage</table_name>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
-        <turn_off_nowassist_conversation>false</turn_off_nowassist_conversation>
         <type>item</type>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>3</version>
+        <version>1</version>
         <view/>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>

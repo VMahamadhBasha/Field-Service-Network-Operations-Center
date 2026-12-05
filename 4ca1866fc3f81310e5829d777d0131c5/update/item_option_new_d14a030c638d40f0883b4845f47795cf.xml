@@ -50,7 +50,7 @@
         <name>u_substation</name>
         <no_auto_populate_also_request_for>false</no_auto_populate_also_request_for>
         <not_available_conversation>false</not_available_conversation>
-        <order>800</order>
+        <order>700</order>
         <post_insert_script/>
         <price_if_checked>0</price_if_checked>
         <pricing_implications>false</pricing_implications>
@@ -65,7 +65,8 @@
         <record_producer_table>x_2335532_field_0_ufs_request</record_producer_table>
         <reference>x_2335532_field_0_ufs_substn</reference>
         <reference_qual/>
-        <reference_qual_condition table="x_2335532_field_0_ufs_substn">active=true<item endquery="false" field="active" goto="false" newquery="false" operator="=" or="false" value="true"/>
+        <reference_qual_condition table="x_2335532_field_0_ufs_substn">active=true^status=active<item endquery="false" field="active" goto="false" newquery="false" operator="=" or="false" value="true"/>
+            <item display_value="Active" endquery="false" field="status" goto="false" newquery="false" operator="=" or="false" value="active"/>
         </reference_qual_condition>
         <rich_text/>
         <roles_to_use_also_request_for/>

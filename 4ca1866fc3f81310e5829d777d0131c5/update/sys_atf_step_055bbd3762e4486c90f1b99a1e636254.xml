@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description/>
+        <display_name>Run Server Side Script</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>1</order>
+        <step_config display_value="Run Server Side Script">41de4a935332120028bc29cac2dc349a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:07:12</sys_created_on>
+        <sys_id>055bbd3762e4486c90f1b99a1e636254</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Run Server Side Script</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_atf_step_055bbd3762e4486c90f1b99a1e636254</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:07:12</sys_updated_on>
+        <table/>
+        <test display_value="FSNOC ATF - Hierarchy derivation">132258a09b2e40af952d88b32cf40b9f</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=055bbd3762e4486c90f1b99a1e636254"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>055bbd3762e4486c90f1b99a1e636254</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:36:45</sys_created_on>
+        <sys_id>4a4fdec11b94434fbe70aba4161cf669</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:45</sys_updated_on>
+        <value>(function(outputs, steps, params, stepResult, assertEqual) {
+    var NL = String.fromCharCode(10);
+    var access = new x_2335532_field_0.UfsAccess();
+    var failures = [];
+    var ledger = [];
+
+    var AREA_MARKET_STREET = '85deb9ab163745a6b5ce72deab4c69c4';
+    var AREA_GANDHI_NAGAR = 'a8f8423fe7e14fa2848a4bdafed535a3';
+    var AREA_RAMAPURAM_VILLAGE = '30c418fe444b46a4871bee02e0842f84';
+    var AREA_PRODDATUR_CITY = '1f92aa98c551426490fd4b39a8a6e44c';
+    var XFRMR_MARKET_DTR1 = '1814c05437e144e69a1cb616ec728a3b';
+    var FEEDER_PRODDATUR_TOWN = '75fc9b698d7a4a23bd219c0c59bc09eb';
+    var FEEDER_RAMAPURAM_RURAL = '3366db6daa3d4abf81298d414ddecc53';
+    var SUBSTN_PRODDATUR = '415cadd1122d49d487eaa293749eaa5f';
+    var SUBSTN_RAMAPURAM = '44da1ecf78cc439aa28038b07e108101';
+    var SC_PRD_0003 = '5be471ed81f54d8b94bc1fc704cac641';
+    var SVC_CONN_TABLE = 'x_2335532_field_0_ufs_svc_conn';
+
+    function chk(name, expected, actual) {
+        var e = String(expected === null || expected === undefined ? '' : expected);
+        var a = String(actual === null || actual === undefined ? '' : actual);
+        if (e !== a) {
+            failures.push(name + ' expected[' + e + '] actual[' + a + ']');
+            ledger.push(name + ' -&gt; FAIL expected[' + e + '] actual[' + a + ']');
+        } else {
+            ledger.push(name + ' -&gt; PASS [' + a + ']');
+        }
+    }
+
+    // ---- C1: deriveHierarchy from a transformer (Market Street DTR 1) ----
+    var h1 = access.deriveHierarchy('transformer', XFRMR_MARKET_DTR1);
+    chk('deriveHierarchy(transformer, Market Street DTR 1).transformer', XFRMR_MARKET_DTR1, h1.transformer);
+    chk('deriveHierarchy(transformer, Market Street DTR 1).feeder = Proddatur Town', FEEDER_PRODDATUR_TOWN, h1.feeder);
+    chk('deriveHierarchy(transformer, Market Street DTR 1).substation = Proddatur', SUBSTN_PRODDATUR, h1.substation);
+    chk('deriveHierarchy(transformer, Market Street DTR 1).area = Market Street', AREA_MARKET_STREET, h1.area);
+
+    // ---- C2: deriveHierarchy from a feeder (Ramapuram Rural) ----
+    var h2 = access.deriveHierarchy('feeder', FEEDER_RAMAPURAM_RURAL);
+    chk('deriveHierarchy(feeder, Ramapuram Rural).feeder', FEEDER_RAMAPURAM_RURAL, h2.feeder);
+    chk('deriveHierarchy(feeder, Ramapuram Rural).substation = Ramapuram', SUBSTN_RAMAPURAM, h2.substation);
+    chk('deriveHierarchy(feeder, Ramapuram Rural).area = Ramapuram Village (via substation)', AREA_RAMAPURAM_VILLAGE, h2.area);
+    chk('deriveHierarchy(feeder, Ramapuram Rural).transformer EMPTY', '', h2.transformer);
+
+    // ---- C3: deriveHierarchy from a substation (Proddatur 33/11kV) ----
+    var h3 = access.deriveHierarchy('substation', SUBSTN_PRODDATUR);
+    chk('deriveHierarchy(substation, Proddatur).substation', SUBSTN_PRODDATUR, h3.substation);
+    chk('deriveHierarchy(substation, Proddatur).area = Proddatur City', AREA_PRODDATUR_CITY, h3.area);
+    chk('deriveHierarchy(substation, Proddatur).feeder EMPTY', '', h3.feeder);
+    chk('deriveHierarchy(substation, Proddatur).transformer EMPTY', '', h3.transformer);
+
+    // ---- C4: connectionLocation for SC-PRD-0003 ----
+    var conn = new GlideRecord(SVC_CONN_TABLE);
+    if (!conn.get(SC_PRD_0003)) {
+        failures.push('connectionLocation: SC-PRD-0003 (' + SC_PRD_0003 + ') NOT FOUND');
+        ledger.push('connectionLocation -&gt; SKIPPED, SC-PRD-0003 not found');
+    } else {
+        var loc = access.connectionLocation(conn);
+        chk('connectionLocation(SC-PRD-0003).area = Gandhi Nagar Village (from village)', AREA_GANDHI_NAGAR, loc.area);
+        chk('connectionLocation(SC-PRD-0003).street = Market Street (ref)', AREA_MARKET_STREET, loc.street);
+        chk('connectionLocation(SC-PRD-0003).streetName', 'Market Street', loc.streetName);
+        chk('connectionLocation(SC-PRD-0003).doorNumber', '45-B', loc.doorNumber);
+        chk('connectionLocation(SC-PRD-0003).transformer = Market Street DTR 1', XFRMR_MARKET_DTR1, loc.transformer);
+        chk('connectionLocation(SC-PRD-0003).feeder = Proddatur Town', FEEDER_PRODDATUR_TOWN, loc.feeder);
+        chk('connectionLocation(SC-PRD-0003).substation = Proddatur', SUBSTN_PRODDATUR, loc.substation);
+    }
+
+    stepResult.setOutputMessage('HIERARCHY DERIVATION' + NL + ledger.join(NL));
+    assertEqual({
+        name: 'FSNOC hierarchy derivation mismatches',
+        shouldbe: 'none',
+        value: failures.length ? failures.join(' || ') : 'none'
+    });
+})(outputs, steps, params, stepResult, assertEqual);</value>
+        <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>055bbd3762e4486c90f1b99a1e636254</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:36:45</sys_created_on>
+        <sys_id>9c16a0a52e2741b9b70586d60588f242</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:45</sys_updated_on>
+        <value>3.1</value>
+        <variable display_value="Jasmine version">42f2564b73031300440211d8faf6a777</variable>
+    </sys_variable_value>
+</record_update>

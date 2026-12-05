@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test">
+    <sys_atf_test action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <copied_from/>
+        <description>Validates the data-driven request_subtype choice list read by UfsAccess: one Run Server Side Script step asserts getSubtypes() returns 4 / 6 / 8 active choices for new_connection / meter_fault / utility_maintenance, and asserts isValidSubtype() accepts only same-category pairs (domestic_connection under new_connection, transformer_maintenance under utility_maintenance) while rejecting cross-category pairs.</description>
+        <enable_parameterized_testing>false</enable_parameterized_testing>
+        <fail_on_server_error>true</fail_on_server_error>
+        <name>FSNOC ATF - Subtype validation</name>
+        <parameters/>
+        <remember/>
+        <sn_atf_tg_generated>false</sn_atf_tg_generated>
+        <sys_class_name>sys_atf_test</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:07:14</sys_created_on>
+        <sys_id>ba0a08127c354787a4d6a5c49fee097a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC ATF - Subtype validation</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_atf_test_ba0a08127c354787a4d6a5c49fee097a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:07:14</sys_updated_on>
+        <test_origin>manual</test_origin>
+    </sys_atf_test>
+    <sys_variable_value action="delete_multiple" query="document_key=ba0a08127c354787a4d6a5c49fee097a"/>
+</record_update>

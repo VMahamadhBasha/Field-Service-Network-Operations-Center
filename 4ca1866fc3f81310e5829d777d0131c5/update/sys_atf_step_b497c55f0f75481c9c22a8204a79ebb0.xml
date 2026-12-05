@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description/>
+        <display_name>Run Server Side Script</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>6</order>
+        <step_config display_value="Run Server Side Script">41de4a935332120028bc29cac2dc349a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:07:14</sys_created_on>
+        <sys_id>b497c55f0f75481c9c22a8204a79ebb0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Run Server Side Script</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_atf_step_b497c55f0f75481c9c22a8204a79ebb0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:07:14</sys_updated_on>
+        <table/>
+        <test display_value="FSNOC ATF - Utility Service Request submissions">08ad911ac29348fd9137b34fe5115581</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=b497c55f0f75481c9c22a8204a79ebb0"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>b497c55f0f75481c9c22a8204a79ebb0</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:36:47</sys_created_on>
+        <sys_id>87a457fd811e43a2b0e9dd963f358ab0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:47</sys_updated_on>
+        <value>3.1</value>
+        <variable display_value="Jasmine version">42f2564b73031300440211d8faf6a777</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>b497c55f0f75481c9c22a8204a79ebb0</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:36:47</sys_created_on>
+        <sys_id>cd6e2e83bbec493185032670a6a24d09</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:47</sys_updated_on>
+        <value>var CASES_BY_USER = {
+    '176a99d0c30d5710e5829d777d01310e': [
+        {
+            id: '1',
+            desc: 'no-role, new_connection + domestic_connection, valid area/transformer/door',
+            expect: 'CREATED',
+            vars: {
+                u_request_category: 'new_connection',
+                u_request_subtype: 'domestic_connection',
+                u_area: '85deb9ab163745a6b5ce72deab4c69c4',
+                u_transformer: '1814c05437e144e69a1cb616ec728a3b',
+                u_door_number: '12-99',
+                u_description: 'ATF case 1 - new domestic connection required at 12-99 Market Street'
+            },
+            verify: {
+                request_category: 'new_connection',
+                request_subtype: 'domestic_connection',
+                area: '85deb9ab163745a6b5ce72deab4c69c4',
+                transformer: '1814c05437e144e69a1cb616ec728a3b',
+                feeder: '75fc9b698d7a4a23bd219c0c59bc09eb',
+                substation: '415cadd1122d49d487eaa293749eaa5f',
+                service_connection: '',
+                street: '',
+                door_number: '12-99',
+                state: '1',
+                classification_status: 'pending',
+                request_source: 'customer',
+                opened_by: '176a99d0c30d5710e5829d777d01310e',
+                active: '1'
+            },
+            startsWithField: 'short_description',
+            startsWithValue: 'New Connection:'
+        },
+        {
+            id: '2',
+            desc: 'no-role, new_connection, door_number EMPTY',
+            expect: 'REJECTED',
+            vars: {
+                u_request_category: 'new_connection',
+                u_request_subtype: 'domestic_connection',
+                u_area: '85deb9ab163745a6b5ce72deab4c69c4',
+                u_transformer: '1814c05437e144e69a1cb616ec728a3b',
+                u_door_number: '',
+                u_description: 'ATF case 2 - missing door number'
+            }
+        },
+        {
+            id: '3',
+            desc: 'no-role, new_connection, area Main Street but transformer Market Street DTR 1 (mismatch)',
+            expect: 'REJECTED',
+            vars: {
+                u_request_category: 'new_connection',
+                u_request_subtype: 'domestic_connection',
+                u_area: 'c2ec296d3ff94c26b6dae84967afafad',
+                u_transformer: '1814c05437e144e69a1cb616ec728a3b',
+                u_door_number: '13-01',
+                u_description: 'ATF case 3 - area and transformer do not match'
+            }
+        },
+        {
+            id: '4',
+            desc: 'no-role, new_connection with cross-category subtype meter_not_working',
+            expect: 'REJECTED',
+            vars: {
+                u_request_category: 'new_connection',
+                u_request_subtype: 'meter_not_working',
+                u_area: '85deb9ab163745a6b5ce72deab4c69c4',
+                u_transformer: '1814c05437e144e69a1cb616ec728a3b',
+                u_door_number: '14-01',
+                u_description: 'ATF case 4 - invalid subtype for category'
+            }
+        },
+        {
+            id: '5',
+            desc: 'no-role, new_connection, description EMPTY',
+            expect: 'REJECTED',
+            vars: {
+                u_request_category: 'new_connection',
+                u_request_subtype: 'domestic_connection',
+                u_area: '85deb9ab163745a6b5ce72deab4c69c4',
+                u_transformer: '1814c05437e144e69a1cb616ec728a3b',
+                u_door_number: '15-01',
+                u_description: ''
+            }
+        },
+        {
+            id: '6',
+            desc: 'no-role, new_connection, non-existent transformer sys_id',
+            expect: 'REJECTED',
+            vars: {
+                u_request_category: 'new_connection',
+                u_request_subtype: 'domestic_connection',
+                u_area: '85deb9ab163745a6b5ce72deab4c69c4',
+                u_transformer: 'deadbeefdeadbeefdeadbeefdeadbeef',
+                u_door_number: '16-01',
+                u_description: 'ATF case 6 - bogus transformer reference'
+            }
+        }
+    ],
+    'c702a8bde3e54b509b64883180723b72': [
+        {
+            id: '7',
+            desc: 'Demo Customer One, meter_fault + meter_not_working on own SC-PRD-0003',
+            expect: 'CREATED',
+            vars: {
+                u_request_category: 'meter_fault',
+                u_request_subtype: 'meter_not_working',
+                u_service_connection: '5be471ed81f54d8b94bc1fc704cac641',
+                u_description: 'ATF case 7 - meter is not working at SC-PRD-0003'
+            },
+            verify: {
+                request_category: 'meter_fault',
+                request_subtype: 'meter_not_working',
+                service_connection: '5be471ed81f54d8b94bc1fc704cac641',
+                area: 'a8f8423fe7e14fa2848a4bdafed535a3',
+                street: '85deb9ab163745a6b5ce72deab4c69c4',
+                door_number: '45-B',
+                transformer: '1814c05437e144e69a1cb616ec728a3b',
+                feeder: '75fc9b698d7a4a23bd219c0c59bc09eb',
+                substation: '415cadd1122d49d487eaa293749eaa5f',
+                request_source: 'customer',
+                state: '1',
+                classification_status: 'pending',
+                opened_by: 'c702a8bde3e54b509b64883180723b72'
+            },
+            startsWithField: 'short_description',
+            startsWithValue: 'Meter Fault:'
+        },
+        {
+            id: '8',
+            desc: "Demo Customer One, meter_fault against Abel Tuter's SC-PRD-0001",
+            expect: 'REJECTED',
+            vars: {
+                u_request_category: 'meter_fault',
+                u_request_subtype: 'meter_not_working',
+                u_service_connection: '4855821a8ecf43c6becd366254dd4d9c',
+                u_description: 'ATF case 8 - connection owned by another customer'
+            }
+        },
+        {
+            id: '9',
+            desc: 'Demo Customer One, meter_fault with non-existent service connection sys_id',
+            expect: 'REJECTED',
+            vars: {
+                u_request_category: 'meter_fault',
+                u_request_subtype: 'meter_not_working',
+                u_service_connection: 'deadbeefdeadbeefdeadbeefdeadbeef',
+                u_description: 'ATF case 9 - bogus service connection'
+            }
+        },
+        {
+            id: '10',
+            desc: 'Demo Customer One, meter_fault with cross-category subtype domestic_connection',
+            expect: 'REJECTED',
+            vars: {
+                u_request_category: 'meter_fault',
+                u_request_subtype: 'domestic_connection',
+                u_service_connection: '5be471ed81f54d8b94bc1fc704cac641',
+                u_description: 'ATF case 10 - invalid subtype for category'
+            }
+        },
+        {
+            id: '18',
+            desc: 'UNAUTHORIZED: Demo Customer One (requester) submits utility_maintenance',
+            expect: 'REJECTED',
+            vars: {
+                u_request_category: 'utility_maintenance',
+                u_request_subtype: 'substation_maintenance',
+                u_maint_asset_type: 'substation',
+                u_substation: '415cadd1122d49d487eaa293749eaa5f',
+                u_description: 'ATF case 18 - requester attempting maintenance'
+            }
+        }
+    ],
+    '18f97efa42fc4843a34aa26058cb8c24': [
+        {
+            id: '11',
+            desc: 'crew_head, utility_maintenance + substation_maintenance on Proddatur substation',
+            expect: 'CREATED',
+            vars: {
+                u_request_category: 'utility_maintenance',
+                u_request_subtype: 'substation_maintenance',
+                u_maint_asset_type: 'substation',
+                u_substation: '415cadd1122d49d487eaa293749eaa5f',
+                u_description: 'ATF case 11 - substation maintenance at Proddatur 33/11kV'
+            },
+            verify: {
+                substation: '415cadd1122d49d487eaa293749eaa5f',
+                area: '1f92aa98c551426490fd4b39a8a6e44c',
+                feeder: '',
+                transformer: '',
+                service_connection: '',
+                door_number: '',
+                request_source: 'utility_staff',
+                state: '1',
+                classification_status: 'pending',
+                opened_by: '18f97efa42fc4843a34aa26058cb8c24'
+            }
+        },
+        {
+            id: '12',
+            desc: 'crew_head, utility_maintenance + feeder_inspection on Ramapuram Rural feeder',
+            expect: 'CREATED',
+            vars: {
+                u_request_category: 'utility_maintenance',
+                u_request_subtype: 'feeder_inspection',
+                u_maint_asset_type: 'feeder',
+                u_feeder: '3366db6daa3d4abf81298d414ddecc53',
+                u_description: 'ATF case 12 - feeder inspection on Ramapuram Rural'
+            },
+            verify: {
+                feeder: '3366db6daa3d4abf81298d414ddecc53',
+                substation: '44da1ecf78cc439aa28038b07e108101',
+                area: '30c418fe444b46a4871bee02e0842f84',
+                transformer: '',
+                request_source: 'utility_staff'
+            }
+        },
+        {
+            id: '13',
+            desc: 'crew_head, utility_maintenance + transformer_maintenance on Main Street Rural DTR',
+            expect: 'CREATED',
+            vars: {
+                u_request_category: 'utility_maintenance',
+                u_request_subtype: 'transformer_maintenance',
+                u_maint_asset_type: 'transformer',
+                u_maint_transformer: '7854ab790f12411190dfd0c1f2c07889',
+                u_description: 'ATF case 13 - transformer maintenance on Main Street Rural DTR'
+            },
+            verify: {
+                transformer: '7854ab790f12411190dfd0c1f2c07889',
+                feeder: '3366db6daa3d4abf81298d414ddecc53',
+                substation: '44da1ecf78cc439aa28038b07e108101',
+                area: 'c2ec296d3ff94c26b6dae84967afafad',
+                request_source: 'utility_staff'
+            }
+        },
+        {
+            id: '14',
+            desc: 'CROSS-CONTAMINATION: crew_head feeder_inspection declared on feeder, with stray substation and transformer values also populated',
+            expect: 'CREATED',
+            vars: {
+                u_request_category: 'utility_maintenance',
+                u_request_subtype: 'feeder_inspection',
+                u_maint_asset_type: 'feeder',
+                u_feeder: '3366db6daa3d4abf81298d414ddecc53',
+                u_substation: '415cadd1122d49d487eaa293749eaa5f',
+                u_maint_transformer: '7854ab790f12411190dfd0c1f2c07889',
+                u_description: 'ATF case 14 - stray selector values must be ignored'
+            },
+            verify: {
+                feeder: '3366db6daa3d4abf81298d414ddecc53',
+                substation: '44da1ecf78cc439aa28038b07e108101',
+                transformer: '',
+                area: '30c418fe444b46a4871bee02e0842f84'
+            }
+        },
+        {
+            id: '15',
+            desc: 'MISMATCH: crew_head declares asset type substation but only u_feeder is populated',
+            expect: 'REJECTED',
+            vars: {
+                u_request_category: 'utility_maintenance',
+                u_request_subtype: 'substation_maintenance',
+                u_maint_asset_type: 'substation',
+                u_feeder: '3366db6daa3d4abf81298d414ddecc53',
+                u_description: 'ATF case 15 - declared asset type has no selector value'
+            }
+        },
+        {
+            id: '19',
+            desc: 'UNAUTHORIZED: crew_head submits meter_fault',
+            expect: 'REJECTED',
+            vars: {
+                u_request_category: 'meter_fault',
+                u_request_subtype: 'meter_not_working',
+                u_service_connection: '5302cb0468a54778a677f11e7c0c7c58',
+                u_description: 'ATF case 19 - crew head attempting meter fault'
+            }
+        }
+    ],
+    '600d880390a147e9bdbd90eb86445ae3': [
+        {
+            id: '16',
+            desc: 'UNAUTHORIZED: head_officer submits new_connection',
+            expect: 'REJECTED',
+            vars: {
+                u_request_category: 'new_connection',
+                u_request_subtype: 'domestic_connection',
+                u_area: '85deb9ab163745a6b5ce72deab4c69c4',
+                u_transformer: '1814c05437e144e69a1cb616ec728a3b',
+                u_door_number: '16-99',
+                u_description: 'ATF case 16 - head officer attempting new connection'
+            }
+        }
+    ],
+    '176a1114c30d5710e5829d777d013137': [
+        {
+            id: '17',
+            desc: 'UNAUTHORIZED: admin+requester precedence user submits meter_fault',
+            expect: 'REJECTED',
+            vars: {
+                u_request_category: 'meter_fault',
+                u_request_subtype: 'meter_not_working',
+                u_service_connection: '5be471ed81f54d8b94bc1fc704cac641',
+                u_description: 'ATF case 17 - admin precedence beats requester'
+            }
+        }
+    ]
+};
+(function(outputs, steps, params, stepResult, assertEqual) {
+    var NL = String.fromCharCode(10);
+    var REQ_TABLE = 'x_2335532_field_0_ufs_request';
+    var PRODUCER_ID = '173d3a867343439191beb2a7dc5ab99f';
+    var failures = [];
+    var ledger = [];
+
+    var userId = '' + gs.getUserID();
+    var CASES = CASES_BY_USER[userId] || [];
+    ledger.push('impersonated user: ' + gs.getUserName() + ' (' + userId + '), cases: ' + CASES.length);
+
+    if (!CASES.length) {
+        stepResult.setOutputMessage('NO CASES for impersonated user ' + userId + ' - impersonation step did not take effect');
+        assertEqual({ name: 'cases found for impersonated user', shouldbe: 'at least 1', value: '0 (user ' + userId + ')' });
+        return;
+    }
+
+    var item = new GlideRecord('sc_cat_item_producer');
+    if (!item.get(PRODUCER_ID)) {
+        stepResult.setOutputMessage('FATAL: record producer ' + PRODUCER_ID + ' not found');
+        assertEqual({ name: 'record producer loaded', shouldbe: PRODUCER_ID, value: 'NOT FOUND' });
+        return;
+    }
+
+    for (var i = 0; i &lt; CASES.length; i++) {
+        var c = CASES[i];
+        var tag = 'CASE ' + c.id + ' [' + c.desc + ']';
+
+        var current = new GlideRecord(REQ_TABLE);
+        current.initialize();
+        current.setValue('request_category', c.vars.u_request_category || '');
+        current.setValue('request_subtype', c.vars.u_request_subtype || '');
+        current.setValue('description', c.vars.u_description || '');
+
+        var threw = '';
+        try {
+            var ev = new GlideScopedEvaluator();
+            ev.putVariable('current', current);
+            ev.putVariable('producer', c.vars);
+            ev.evaluateScript(item, 'script', null);
+        } catch (e) {
+            threw = '' + e;
+        }
+
+        if (threw) {
+            failures.push(tag + ' producer script THREW: ' + threw);
+            ledger.push(tag + ' expected=' + c.expect + ' actual=ERROR (' + threw + ')');
+            continue;
+        }
+
+        var abortedByProducer = !!current.isActionAborted();
+        var sysId = '';
+        if (!abortedByProducer) {
+            sysId = current.insert();
+            sysId = sysId ? '' + sysId : '';
+        }
+        var actual = sysId ? 'CREATED' : 'REJECTED';
+        var how = abortedByProducer ? 'rejected by producer script' : (sysId ? 'inserted' : 'rejected by guard business rule');
+        var line = tag + ' expected=' + c.expect + ' actual=' + actual + ' (' + how + ')';
+
+        if (actual !== c.expect) {
+            failures.push(line);
+            ledger.push(line + '  &lt;&lt;&lt; OUTCOME MISMATCH');
+            continue;
+        }
+        if (actual === 'REJECTED' || !c.verify) {
+            ledger.push(line + '  PASS');
+            continue;
+        }
+
+        var gr = new GlideRecord(REQ_TABLE);
+        if (!gr.get(sysId)) {
+            failures.push(tag + ' inserted record ' + sysId + ' could not be re-read');
+            ledger.push(line + '  &lt;&lt;&lt; INSERTED RECORD NOT READABLE');
+            continue;
+        }
+
+        var bad = [];
+        var verified = 0;
+        for (var f in c.verify) {
+            var exp = String(c.verify[f]);
+            var act = gr.getValue(f);
+            act = (act === null || act === undefined) ? '' : String(act);
+            verified++;
+            if (act !== exp) bad.push(f + ' expected[' + (exp === '' ? 'EMPTY' : exp) + '] actual[' + (act === '' ? 'EMPTY' : act) + ']');
+        }
+        if (c.startsWithField) {
+            verified++;
+            var sv = gr.getValue(c.startsWithField);
+            sv = (sv === null || sv === undefined) ? '' : String(sv);
+            if (sv.indexOf(c.startsWithValue) !== 0) {
+                bad.push(c.startsWithField + ' expected to start with [' + c.startsWithValue + '] actual[' + sv + ']');
+            }
+        }
+
+        if (bad.length) {
+            failures.push(tag + ' field mismatches: ' + bad.join('; '));
+            ledger.push(line + '  &lt;&lt;&lt; FIELD MISMATCH: ' + bad.join('; '));
+        } else {
+            ledger.push(line + '  PASS, ' + verified + ' field assertions OK, number=' + gr.getValue('number'));
+        }
+    }
+
+    stepResult.setOutputMessage('UTILITY SERVICE REQUEST CASES' + NL + ledger.join(NL));
+    assertEqual({
+        name: 'FSNOC utility service request case failures',
+        shouldbe: 'none',
+        value: failures.length ? failures.join(' || ') : 'none'
+    });
+})(outputs, steps, params, stepResult, assertEqual);</value>
+        <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
+    </sys_variable_value>
+</record_update>

@@ -6,7 +6,7 @@
         <applies_sc_task>false</applies_sc_task>
         <applies_target_record>false</applies_target_record>
         <applies_to>item</applies_to>
-        <catalog_conditions>IO:41172ff5e5fc42b493a05ce38ed29e4f=utility_maintenance^IO:IO:9afe88dfd3f445799a292008a98196fc=feeder^EQ</catalog_conditions>
+        <catalog_conditions>IO:41172ff5e5fc42b493a05ce38ed29e4f=utility_maintenance^IO:9afe88dfd3f445799a292008a98196fc=feeder^EQ</catalog_conditions>
         <catalog_item display_value="FSNOC - Utility Service Request">173d3a867343439191beb2a7dc5ab99f</catalog_item>
         <conditions/>
         <description/>

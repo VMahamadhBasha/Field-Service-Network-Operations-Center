@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2335532_field_0_ufs_request</collection>
+        <condition/>
+        <description>Rejects interactive self-service request inserts whose category is not permitted for the submitting user, and rejects any insert whose Request Subtype does not belong to its Request Category.</description>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>UFS Request Submission Guard</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[/**
+ * UFS Request Submission Guard - before insert on x_2335532_field_0_ufs_request
+ *
+ * Defence in depth. The Record Producer script validates submissions made
+ * through the catalog, but a record can also be inserted directly (list form,
+ * REST, background script, manipulated POST). This rule makes the decision
+ * true for every path, which is what "an unauthorized submission must not
+ * create a record" requires.
+ *
+ * Two independent checks:
+ *
+ * 1. DATA INTEGRITY (all paths, always)
+ *    A Request Subtype must belong to its Request Category. Enforced whenever
+ *    both values are present, regardless of who or what is inserting.
+ *
+ * 2. AUTHORIZATION (self-service submissions by a real user)
+ *    Skipped when there is no real user session, i.e. platform/system
+ *    processing such as the request lifecycle, the AI agents or outage
+ *    consolidation.
+ *    Also skipped when `opened_by` names somebody other than the inserting
+ *    user: that is staff recording a request on behalf of a customer, an
+ *    administrative act rather than a self-service submission. A self-service
+ *    submission always has opened_by empty or equal to the submitter.
+ *
+ *    Deliberately NOT gated on gs.getSession().isInteractive(): a REST or
+ *    background submission by a real but unauthorized user must be rejected
+ *    just as a browser submission is.
+ */
+;(function executeRule(current, previous /*null when async*/) {
+    var access = new x_2335532_field_0.UfsAccess()
+
+    var category = current.getValue('request_category') || ''
+    var subtype = current.getValue('request_subtype') || ''
+
+    // ---- 1. Data integrity ------------------------------------------------ //
+    if (category && subtype && !access.isValidSubtype(category, subtype)) {
+        gs.addErrorMessage(
+            gs.getMessage('The Request Subtype is not valid for the Request Category. The request was not saved.')
+        )
+        current.setAbortAction(true)
+        return
+    }
+
+    // ---- 2. Authorization ------------------------------------------------- //
+    var userId = gs.getUserID()
+    if (!userId || userId === 'system') return // platform / system processing
+
+    var openedBy = current.getValue('opened_by') || ''
+    if (openedBy && openedBy !== userId) return // staff acting on behalf of a customer
+
+    if (!access.canSubmitCategory(userId, category)) {
+        // Deliberately non-specific: do not disclose the matrix or role names.
+        gs.addErrorMessage(gs.getMessage('You are not permitted to submit this type of request.'))
+        current.setAbortAction(true)
+    }
+})(current, typeof previous === 'undefined' ? null : previous)
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 03:35:49</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>355a7f58ce9b486e982851a7d866f1e1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>UFS Request Submission Guard</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_script_355a7f58ce9b486e982851a7d866f1e1</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 03:35:49</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=355a7f58ce9b486e982851a7d866f1e1"/>
+</record_update>

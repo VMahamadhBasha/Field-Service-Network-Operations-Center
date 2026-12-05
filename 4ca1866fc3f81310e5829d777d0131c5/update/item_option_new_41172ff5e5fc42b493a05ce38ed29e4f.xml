@@ -26,7 +26,7 @@
         <field>request_category</field>
         <global>false</global>
         <help_tag>More information</help_tag>
-        <help_text/>
+        <help_text>Only the categories you are eligible to submit are listed.</help_text>
         <hidden>false</hidden>
         <hide_on_grid>false</hide_on_grid>
         <include_none>true</include_none>

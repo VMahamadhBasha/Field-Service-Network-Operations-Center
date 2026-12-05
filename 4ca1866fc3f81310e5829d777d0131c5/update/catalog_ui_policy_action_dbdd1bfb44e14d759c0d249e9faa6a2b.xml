@@ -2,12 +2,12 @@
     <catalog_ui_policy_action action="INSERT_OR_UPDATE">
         <catalog_item display_value="FSNOC - Utility Service Request">173d3a867343439191beb2a7dc5ab99f</catalog_item>
         <catalog_variable>IO:9c80b6ad074d4d7fb1c8d04a929971fd</catalog_variable>
-        <cleared>true</cleared>
+        <cleared>false</cleared>
         <disabled>ignore</disabled>
         <field/>
         <field_message/>
         <field_message_type>none</field_message_type>
-        <mandatory>false</mandatory>
+        <mandatory>true</mandatory>
         <order>100</order>
         <sys_class_name>catalog_ui_policy_action</sys_class_name>
         <sys_created_by>admin</sys_created_by>
@@ -22,12 +22,12 @@
         <sys_updated_by>admin</sys_updated_by>
         <sys_updated_on>2026-12-04 02:46:59</sys_updated_on>
         <table/>
-        <ui_policy display_value="FSNOC USR - Utility Maintenance: Service Connection and Maintenance Asset Type mandatory">1170629c397a4f128a2529e8a93cfe18</ui_policy>
+        <ui_policy display_value="FSNOC USR - Utility Maintenance: asset type and subtype mandatory">1170629c397a4f128a2529e8a93cfe18</ui_policy>
         <value/>
         <value_action>ignore</value_action>
         <variable>9c80b6ad074d4d7fb1c8d04a929971fd</variable>
         <variable_set/>
-        <visible>false</visible>
+        <visible>true</visible>
     </catalog_ui_policy_action>
     <sys_translated_text action="delete_multiple" query="documentkey=dbdd1bfb44e14d759c0d249e9faa6a2b"/>
 </record_update>

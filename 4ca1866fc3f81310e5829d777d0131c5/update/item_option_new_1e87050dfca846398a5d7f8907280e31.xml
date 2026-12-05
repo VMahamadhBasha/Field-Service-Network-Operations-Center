@@ -26,7 +26,7 @@
         <field/>
         <global>false</global>
         <help_tag>More information</help_tag>
-        <help_text>Only Service Connections registered to you are available.</help_text>
+        <help_text>Only active Service Connections registered to you are listed.</help_text>
         <hidden>false</hidden>
         <hide_on_grid>false</hide_on_grid>
         <include_none>false</include_none>
@@ -65,7 +65,8 @@
         <record_producer_table>x_2335532_field_0_ufs_outage</record_producer_table>
         <reference>x_2335532_field_0_ufs_svc_conn</reference>
         <reference_qual/>
-        <reference_qual_condition table="x_2335532_field_0_ufs_svc_conn">active=true^customer=javascript:gs.getUserID()<item endquery="false" field="active" goto="false" newquery="false" operator="=" or="false" value="true"/>
+        <reference_qual_condition table="x_2335532_field_0_ufs_svc_conn">active=true^connection_status=active^customer=javascript:gs.getUserID()<item endquery="false" field="active" goto="false" newquery="false" operator="=" or="false" value="true"/>
+            <item display_value="Active" endquery="false" field="connection_status" goto="false" newquery="false" operator="=" or="false" value="active"/>
             <item endquery="false" field="customer" goto="false" newquery="false" operator="=" or="false" value="javascript:gs.getUserID()"/>
         </reference_qual_condition>
         <rich_text/>

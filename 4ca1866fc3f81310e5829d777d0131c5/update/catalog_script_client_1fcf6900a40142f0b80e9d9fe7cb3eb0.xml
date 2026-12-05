@@ -21,52 +21,58 @@
         <script><![CDATA[/**
  * FSNOC - Utility Service Request : onLoad
  *
- * Narrows the Request Category choice list to the categories the logged in user
- * is actually eligible for. Eligibility cannot be expressed as a UI Policy
- * condition because it depends on a server side lookup of the user's Service
- * Connection / customer relationship, so GlideAjax is used.
+ * Narrows the Request Category list to the categories the user is actually
+ * eligible for under the role-precedence matrix. A UI Policy condition cannot
+ * do this: the decision needs the user's roles AND a Service Connection
+ * ownership query, so GlideAjax is used.
  *
- * This is a usability filter only - the pre-insert Record Producer script
- * re-validates everything server side.
+ * Usability only - the producer script and the before-insert guard are the
+ * authoritative controls.
  */
 function onLoad() {
     var FIELD = 'u_request_category'
 
-    var ga = new GlideAjax('x_2335532_field_0.UfsRequestEligibility')
-    ga.addParam('sysparm_name', 'getEligibility')
+    var ga = new GlideAjax('x_2335532_field_0.UfsAccess')
+    ga.addParam('sysparm_name', 'ajaxGetEligibility')
     ga.getXMLAnswer(function (answer) {
         var data = null
         try {
             data = JSON.parse(answer)
         } catch (e) {
-            return // leave the full choice list in place rather than blocking the form
+            return // leave the declared list in place rather than breaking the form
         }
-        if (!data || !data.categories || !data.categories.length) return
+        if (!data) return
+
+        var cats = data.categories || []
+
+        if (!cats.length) {
+            // Should be unreachable: the user criteria hides the item entirely.
+            g_form.clearOptions(FIELD)
+            g_form.addOption(FIELD, '', '-- None --', 0)
+            g_form.addErrorMessage(
+                'You are not currently eligible to submit any utility service request category.'
+            )
+            return
+        }
 
         var previous = g_form.getValue(FIELD)
         var allowed = []
-        var i
 
         g_form.clearOptions(FIELD)
         g_form.addOption(FIELD, '', '-- None --', 0)
-        for (i = 0; i < data.categories.length; i++) {
-            g_form.addOption(FIELD, data.categories[i].value, data.categories[i].label, i + 1)
-            allowed.push(data.categories[i].value)
+        for (var i = 0; i < cats.length; i++) {
+            g_form.addOption(FIELD, cats[i].value, cats[i].label, i + 1)
+            allowed.push(cats[i].value)
         }
 
-        if (data.categories.length === 1) {
-            // Only one eligible category - preselect it.
-            g_form.setValue(FIELD, data.categories[0].value)
+        if (cats.length === 1) {
+            // Exactly one eligible category - preselect it so the relevant
+            // variables reveal themselves immediately.
+            g_form.setValue(FIELD, cats[0].value)
         } else if (previous && allowed.indexOf(previous) > -1) {
             g_form.setValue(FIELD, previous)
         } else {
             g_form.setValue(FIELD, '')
-        }
-
-        if (!data.hasServiceConnection) {
-            g_form.addInfoMessage(
-                'No active Service Connection is registered to you, so categories that require an existing connection are not available.'
-            )
         }
     })
 }

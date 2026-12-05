@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description/>
+        <display_name>Run Server Side Script</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>2</order>
+        <step_config display_value="Run Server Side Script">41de4a935332120028bc29cac2dc349a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:07:13</sys_created_on>
+        <sys_id>58bdf02ab18e432faf3e6c23df68161a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Run Server Side Script</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_atf_step_58bdf02ab18e432faf3e6c23df68161a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:07:13</sys_updated_on>
+        <table/>
+        <test display_value="FSNOC ATF - Guard blocks direct insert">97a69199f8e44703a951bfa67c9d7e1e</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=58bdf02ab18e432faf3e6c23df68161a"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>58bdf02ab18e432faf3e6c23df68161a</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:36:46</sys_created_on>
+        <sys_id>735c47ab53ec4d8f9510fd06166803d6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:46</sys_updated_on>
+        <value>3.1</value>
+        <variable display_value="Jasmine version">42f2564b73031300440211d8faf6a777</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>58bdf02ab18e432faf3e6c23df68161a</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:36:46</sys_created_on>
+        <sys_id>f1335630fbb648658f625e21957cbe16</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:36:46</sys_updated_on>
+        <value>var CASES_BY_USER = {
+    '600d880390a147e9bdbd90eb86445ae3': [
+        {
+            id: 'F1',
+            desc: 'head_officer direct insert into ufs_request (new_connection, area set, opened_by EMPTY)',
+            table: 'x_2335532_field_0_ufs_request',
+            marker: 'ATF-F1-direct-insert-head-officer',
+            fields: {
+                request_category: 'new_connection',
+                request_subtype: 'domestic_connection',
+                area: '85deb9ab163745a6b5ce72deab4c69c4',
+                door_number: 'F1-01'
+            }
+        }
+    ],
+    '176a99d0c30d5710e5829d777d01310e': [
+        {
+            id: 'F2',
+            desc: 'no-role direct insert into ufs_request with new_connection + meter_not_working (subtype integrity)',
+            table: 'x_2335532_field_0_ufs_request',
+            marker: 'ATF-F2-direct-insert-bad-subtype',
+            fields: {
+                request_category: 'new_connection',
+                request_subtype: 'meter_not_working',
+                area: '85deb9ab163745a6b5ce72deab4c69c4',
+                door_number: 'F2-01'
+            }
+        }
+    ],
+    '18f97efa42fc4843a34aa26058cb8c24': [
+        {
+            id: 'F3',
+            desc: 'crew_head direct insert into ufs_outage (outage_scope individual)',
+            table: 'x_2335532_field_0_ufs_outage',
+            marker: 'ATF-F3-direct-insert-outage-crew-head',
+            fields: {
+                area: '1f92aa98c551426490fd4b39a8a6e44c',
+                outage_scope: 'individual',
+                service_connection: '5302cb0468a54778a677f11e7c0c7c58'
+            }
+        }
+    ]
+};
+(function(outputs, steps, params, stepResult, assertEqual) {
+    var NL = String.fromCharCode(10);
+    var failures = [];
+    var ledger = [];
+
+    var userId = '' + gs.getUserID();
+    var CASES = CASES_BY_USER[userId] || [];
+    ledger.push('impersonated user: ' + gs.getUserName() + ' (' + userId + '), cases: ' + CASES.length);
+
+    if (!CASES.length) {
+        stepResult.setOutputMessage('NO CASES for impersonated user ' + userId + ' - impersonation step did not take effect');
+        assertEqual({ name: 'cases found for impersonated user', shouldbe: 'at least 1', value: '0 (user ' + userId + ')' });
+        return;
+    }
+
+    for (var i = 0; i &lt; CASES.length; i++) {
+        var c = CASES[i];
+        var tag = 'CASE ' + c.id + ' [' + c.desc + ']';
+        var marker = c.marker + '-' + new GlideDateTime().getNumericValue();
+
+        var gr = new GlideRecord(c.table);
+        gr.initialize();
+        for (var f in c.fields) {
+            gr.setValue(f, c.fields[f]);
+        }
+        gr.setValue('description', marker);
+
+        var threw = '';
+        var sysId = '';
+        try {
+            sysId = gr.insert();
+            sysId = sysId ? '' + sysId : '';
+        } catch (e) {
+            threw = '' + e;
+        }
+
+        var leftover = 0;
+        var check = new GlideRecord(c.table);
+        check.addQuery('description', marker);
+        check.query();
+        while (check.next()) {
+            leftover++;
+        }
+
+        var blocked = (!sysId) &amp;&amp; leftover === 0;
+        var actual = blocked ? 'BLOCKED' : 'CREATED';
+        var detail = 'insert() returned [' + (sysId ? sysId : 'falsy') + '], rows matching marker = ' + leftover + (threw ? ', threw: ' + threw : '');
+        var line = tag + ' expected=BLOCKED actual=' + actual + ' (' + detail + ')';
+
+        if (!blocked) {
+            failures.push(line);
+            ledger.push(line + '  &lt;&lt;&lt; GUARD DID NOT BLOCK');
+        } else {
+            ledger.push(line + '  PASS');
+        }
+    }
+
+    stepResult.setOutputMessage('DIRECT INSERT GUARD CASES' + NL + ledger.join(NL));
+    assertEqual({
+        name: 'FSNOC direct insert guard failures',
+        shouldbe: 'none',
+        value: failures.length ? failures.join(' || ') : 'none'
+    });
+})(outputs, steps, params, stepResult, assertEqual);</value>
+        <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
+    </sys_variable_value>
+</record_update>

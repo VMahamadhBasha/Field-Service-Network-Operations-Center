@@ -26,7 +26,7 @@
         <field/>
         <global>false</global>
         <help_tag>More information</help_tag>
-        <help_text/>
+        <help_text>Locality of the premises needing a new connection.</help_text>
         <hidden>false</hidden>
         <hide_on_grid>false</hide_on_grid>
         <include_none>false</include_none>
@@ -50,7 +50,7 @@
         <name>u_area</name>
         <no_auto_populate_also_request_for>false</no_auto_populate_also_request_for>
         <not_available_conversation>false</not_available_conversation>
-        <order>500</order>
+        <order>300</order>
         <post_insert_script/>
         <price_if_checked>0</price_if_checked>
         <pricing_implications>false</pricing_implications>

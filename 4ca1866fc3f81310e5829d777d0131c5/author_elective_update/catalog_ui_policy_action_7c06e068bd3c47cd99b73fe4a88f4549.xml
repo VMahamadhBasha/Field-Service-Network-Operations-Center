@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="catalog_ui_policy_action">
+    <catalog_ui_policy_action action="DELETE">
+        <catalog_item display_value="">173d3a867343439191beb2a7dc5ab99f</catalog_item>
+        <catalog_variable>IO:f01c4d00efe3468ebee2f9a244572878</catalog_variable>
+        <cleared>true</cleared>
+        <disabled>ignore</disabled>
+        <field/>
+        <field_message/>
+        <field_message_type>none</field_message_type>
+        <mandatory>false</mandatory>
+        <order>100</order>
+        <sys_class_name>catalog_ui_policy_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 02:46:58</sys_created_on>
+        <sys_id>7c06e068bd3c47cd99b73fe4a88f4549</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>f01c4d00efe3468ebee2f9a244572878</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>catalog_ui_policy_action_7c06e068bd3c47cd99b73fe4a88f4549</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 02:46:58</sys_updated_on>
+        <table/>
+        <ui_policy display_value="FSNOC USR - Utility Maintenance on a Feeder: Feeder mandatory">0f005724526444c1acff989c97c53c0b</ui_policy>
+        <value/>
+        <value_action>ignore</value_action>
+        <variable>f01c4d00efe3468ebee2f9a244572878</variable>
+        <variable_set/>
+        <visible>false</visible>
+    </catalog_ui_policy_action>
+    <sys_translated_text action="DELETE" query="documentkey=7c06e068bd3c47cd99b73fe4a88f4549"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>21f51c2b3bf81754a36804e0b5e45a31</instance_id>
+        <instance_name>dev503226</instance_name>
+        <name>catalog_ui_policy_action_7c06e068bd3c47cd99b73fe4a88f4549</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="catalog_ui_policy_action"><catalog_ui_policy_action action="INSERT_OR_UPDATE"><catalog_item display_value="">173d3a867343439191beb2a7dc5ab99f</catalog_item><catalog_variable>IO:f01c4d00efe3468ebee2f9a244572878</catalog_variable><cleared>true</cleared><disabled>ignore</disabled><field/><field_message/><field_message_type>none</field_message_type><mandatory>false</mandatory><order>100</order><sys_class_name>catalog_ui_policy_action</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-04 02:46:58</sys_created_on><sys_id>7c06e068bd3c47cd99b73fe4a88f4549</sys_id><sys_mod_count>0</sys_mod_count><sys_name>f01c4d00efe3468ebee2f9a244572878</sys_name><sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package><sys_policy/><sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope><sys_update_name>catalog_ui_policy_action_7c06e068bd3c47cd99b73fe4a88f4549</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-04 02:46:58</sys_updated_on><table/><ui_policy display_value="FSNOC USR - Utility Maintenance on a Feeder: Feeder mandatory">0f005724526444c1acff989c97c53c0b</ui_policy><value/><value_action>ignore</value_action><variable>f01c4d00efe3468ebee2f9a244572878</variable><variable_set/><visible>false</visible></catalog_ui_policy_action><sys_translated_text action="delete_multiple" query="documentkey=7c06e068bd3c47cd99b73fe4a88f4549"/></record_update>]]></payload>
+        <payload_hash>983702069</payload_hash>
+        <record_name>f01c4d00efe3468ebee2f9a244572878</record_name>
+        <reverted_from/>
+        <source>393fd84cc349d310e5829d777d0131c1</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 04:42:39</sys_created_on>
+        <sys_id>5a3f5c4cc349d310e5829d777d013110</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a23f5c8c460000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 04:42:39</sys_updated_on>
+        <type>Catalog UI Policy Action</type>
+        <update_guid>37b4cc8cef85d310da781f331051a8ff</update_guid>
+        <update_guid_history>37b4cc8cef85d310da781f331051a8ff:983702069,b1de140ca649d310817bfcfa0f2ab711:288637297,37b4cc8cef85d310da781f331051a8ff:983702069</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="f01c4d00efe3468ebee2f9a244572878">793a59d0c30d5710e5829d777d013124</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 03:38:52</sys_created_on>
+        <sys_db_object display_value="" name="catalog_ui_policy_action">catalog_ui_policy_action</sys_db_object>
+        <sys_id>9491714ed09e494e9f3d0025cec47444</sys_id>
+        <sys_metadata>7c06e068bd3c47cd99b73fe4a88f4549</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>f01c4d00efe3468ebee2f9a244572878</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>catalog_ui_policy_action_7c06e068bd3c47cd99b73fe4a88f4549</sys_update_name>
+        <sys_update_version display_value="catalog_ui_policy_action_7c06e068bd3c47cd99b73fe4a88f4549">5a3f5c4cc349d310e5829d777d013110</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 03:38:52</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

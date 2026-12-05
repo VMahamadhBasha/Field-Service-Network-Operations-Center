@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="question_choice">
     <question_choice action="INSERT_OR_UPDATE">
         <inactive>false</inactive>
-        <order>1</order>
+        <order>3</order>
         <published_ref/>
         <question display_value="Maintenance Asset Type">9afe88dfd3f445799a292008a98196fc</question>
         <sys_class_name>question_choice</sys_class_name>

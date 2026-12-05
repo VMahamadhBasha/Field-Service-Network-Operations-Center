@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element audit="true" db_object_id="adef5a4587234bf1a10301aec59f1819" label="Outage" name="x_2335532_field_0_ufs_outage" type="collection">
-        <element label="Service Connection" name="service_connection" reference="x_2335532_field_0_ufs_svc_conn" type="reference"/>
+        <element label="Service Connection" max_length="0" name="service_connection" reference="x_2335532_field_0_ufs_svc_conn" type="reference"/>
         <element label="Door Number" max_length="40" name="door_number" type="string"/>
         <element default="javascript:global.getNextObjNumberPadded();" display="true" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
         <element label="Street" max_length="100" name="street" type="string"/>
-        <element label="Consolidated Request" name="consolidated_request" reference="x_2335532_field_0_ufs_request" type="reference"/>
-        <element label="Reported By" name="reported_by" reference="sys_user" type="reference"/>
+        <element label="Consolidated Request" max_length="0" name="consolidated_request" reference="x_2335532_field_0_ufs_request" type="reference"/>
+        <element label="Reported By" max_length="0" name="reported_by" reference="sys_user" type="reference"/>
         <element label="Description" mandatory="true" max_length="4000" name="description" type="multi_two_lines"/>
-        <element label="Area" mandatory="true" name="area" reference="x_2335532_field_0_ufs_area" type="reference"/>
+        <element label="Outage Scope" max_length="40" name="outage_scope" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Individual" sequence="1" value="individual"/>
+                <element inactive_on_update="false" label="Line-General" sequence="2" value="line_general"/>
+            </choice>
+        </element>
+        <element label="Area" mandatory="true" max_length="0" name="area" reference="x_2335532_field_0_ufs_area" type="reference"/>
         <index name="index">
             <element name="area"/>
         </index>

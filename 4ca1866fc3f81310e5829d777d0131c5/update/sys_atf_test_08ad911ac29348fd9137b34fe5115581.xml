@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test">
+    <sys_atf_test action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <copied_from/>
+        <description>Drives the real FSNOC - Utility Service Request record producer script headlessly via GlideScopedEvaluator for 19 submission cases, grouped by impersonated persona. Asserts the CREATED / REJECTED outcome of each case (authorization matrix, mandatory door number, area/transformer mismatch, cross-category subtype, bogus references, declared-asset-type cross contamination) and, for every created record, the exact stored area / street / door_number / transformer / feeder / substation / service_connection / state / classification_status / request_source / opened_by / active / short_description values.</description>
+        <enable_parameterized_testing>false</enable_parameterized_testing>
+        <fail_on_server_error>false</fail_on_server_error>
+        <name>FSNOC ATF - Utility Service Request submissions</name>
+        <parameters/>
+        <remember/>
+        <sn_atf_tg_generated>false</sn_atf_tg_generated>
+        <sys_class_name>sys_atf_test</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 04:07:14</sys_created_on>
+        <sys_id>08ad911ac29348fd9137b34fe5115581</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC ATF - Utility Service Request submissions</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_atf_test_08ad911ac29348fd9137b34fe5115581</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 04:07:14</sys_updated_on>
+        <test_origin>manual</test_origin>
+    </sys_atf_test>
+    <sys_variable_value action="delete_multiple" query="document_key=08ad911ac29348fd9137b34fe5115581"/>
+</record_update>

@@ -26,7 +26,7 @@
         <field/>
         <global>false</global>
         <help_tag>More information</help_tag>
-        <help_text/>
+        <help_text>Transformers in the selected Area.</help_text>
         <hidden>false</hidden>
         <hide_on_grid>false</hide_on_grid>
         <include_none>false</include_none>
@@ -50,7 +50,7 @@
         <name>u_transformer</name>
         <no_auto_populate_also_request_for>false</no_auto_populate_also_request_for>
         <not_available_conversation>false</not_available_conversation>
-        <order>600</order>
+        <order>500</order>
         <post_insert_script/>
         <price_if_checked>0</price_if_checked>
         <pricing_implications>false</pricing_implications>
@@ -64,9 +64,8 @@
         <record/>
         <record_producer_table>x_2335532_field_0_ufs_request</record_producer_table>
         <reference>x_2335532_field_0_ufs_xfrmr</reference>
-        <reference_qual/>
-        <reference_qual_condition table="x_2335532_field_0_ufs_xfrmr">active=true<item endquery="false" field="active" goto="false" newquery="false" operator="=" or="false" value="true"/>
-        </reference_qual_condition>
+        <reference_qual>javascript:'active=true^status=active' + (current.variables.u_area ? '^area=' + current.variables.u_area : '')</reference_qual>
+        <reference_qual_condition/>
         <rich_text/>
         <roles_to_use_also_request_for/>
         <save_script><![CDATA[/** This script is executed before the Record is generated
@@ -101,7 +100,7 @@
         <ui_page/>
         <unique>false</unique>
         <use_dynamic_default>false</use_dynamic_default>
-        <use_reference_qualifier>simple</use_reference_qualifier>
+        <use_reference_qualifier>advanced</use_reference_qualifier>
         <validate_regex/>
         <variable_name/>
         <variable_set/>

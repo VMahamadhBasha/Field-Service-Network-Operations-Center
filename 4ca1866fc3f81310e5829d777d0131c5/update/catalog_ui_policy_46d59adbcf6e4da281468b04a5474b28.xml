@@ -27,7 +27,7 @@
 
 }]]></script_true>
         <set_values/>
-        <short_description>FSNOC USR - New Connection: subtype, area, transformer and door number mandatory</short_description>
+        <short_description>FSNOC USR - New Connection: subtype, area, door number and transformer mandatory</short_description>
         <sys_class_name>catalog_ui_policy</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-04 02:46:57</sys_created_on>
