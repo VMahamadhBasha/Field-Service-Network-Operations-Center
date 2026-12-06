@@ -24,11 +24,12 @@
         <element choice="1" dependent="request_category" dependent_on_field="request_category" label="Request Subtype" max_length="40" name="request_subtype" type="choice" use_dependent_field="true">
             <choice>
                 <element dependent_value="power_outage" inactive_on_update="false" label="Partial Power Interruption" sequence="13" value="partial_power_interruption"/>
-                <element dependent_value="meter_fault" inactive_on_update="false" label="Other" sequence="10" value="other"/>
+                <element dependent_value="meter_fault" inactive_on_update="false" label="Other" sequence="10" value="other_meter_fault"/>
                 <element dependent_value="meter_fault" inactive_on_update="false" label="Meter Damaged" sequence="7" value="meter_damaged"/>
                 <element dependent_value="power_outage" inactive_on_update="false" label="Other" sequence="16" value="other"/>
                 <element dependent_value="utility_maintenance" inactive_on_update="false" label="Distribution Line Repair" sequence="22" value="distribution_line_repair"/>
                 <element dependent_value="utility_maintenance" inactive_on_update="false" label="Emergency Equipment Maintenance" sequence="24" value="emergency_equipment_maintenance"/>
+                <element dependent_value="utility_maintenance" inactive_on_update="false" label="other" value="other_utility_maintainence"/>
                 <element dependent_value="new_connection" inactive_on_update="false" label="Agricultural Connection" sequence="3" value="agricultural_connection"/>
                 <element dependent_value="meter_fault" inactive_on_update="false" label="Meter Display Failure" sequence="6" value="meter_display_failure"/>
                 <element dependent_value="meter_fault" inactive_on_update="false" label="Meter Replacement" sequence="9" value="meter_replacement"/>
