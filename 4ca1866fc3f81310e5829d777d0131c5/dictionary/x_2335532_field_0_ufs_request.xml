@@ -20,6 +20,7 @@
                 <element inactive_on_update="false" label="Required" value="required"/>
             </choice>
         </element>
+        <element label="UserId" max_length="32" name="userid" reference="x_2335532_field_0_fsnoc_demo_users" type="reference"/>
         <element choice="1" dependent="request_category" dependent_on_field="request_category" label="Request Subtype" max_length="40" name="request_subtype" type="choice" use_dependent_field="true">
             <choice>
                 <element dependent_value="power_outage" inactive_on_update="false" label="Partial Power Interruption" sequence="13" value="partial_power_interruption"/>

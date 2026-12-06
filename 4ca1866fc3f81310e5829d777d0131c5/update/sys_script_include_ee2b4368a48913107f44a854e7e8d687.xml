@@ -1,0 +1,826 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2335532_field_0.FSNOCActiveDemoUser</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>FSNOCActiveDemoUser</description>
+        <mobile_callable>false</mobile_callable>
+        <name>FSNOCActiveDemoUser</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var FSNOCActiveDemoUser = Class.create();
+
+FSNOCActiveDemoUser.prototype = {
+
+    initialize: function() {
+    },
+
+    // ==========================================
+    // 1. GET ACTIVE DEMO USER
+    // ==========================================
+
+    getActiveDemoUser: function() {
+
+        var result = {
+            success: false,
+            message: '',
+            data: null
+        };
+
+        var demo = new GlideRecord(
+            'x_2335532_field_0_fsnoc_demo_users'
+        );
+
+        demo.addQuery('active', true);
+        demo.setLimit(2);
+        demo.query();
+
+        if (!demo.next()) {
+            result.message = 'No active Demo User found.';
+            return result;
+        }
+
+        var user = {
+            sys_id: demo.getUniqueValue(),
+            user_id: demo.getValue('user_id'),
+            full_name: demo.isValidField('full_name') ?
+                demo.getValue('full_name') : '',
+            role: demo.getValue('role'),
+            service_connection_id:
+                demo.getValue('service_connection')
+        };
+
+        if (demo.next()) {
+            result.message =
+                'Multiple active Demo Users found.';
+            return result;
+        }
+
+        result.success = true;
+        result.message = 'Active Demo User found.';
+        result.data = user;
+
+        return result;
+    },
+
+
+    // ==========================================
+    // 2. MAP DEMO USER ROLE TO REQUEST CATEGORY
+    // ==========================================
+
+    getRequestCategory: function(role) {
+
+        var categories = {
+            public_user: 'new_connection',
+            requester: 'meter_fault',
+            crew_head: 'utility_maintenance',
+            crew_member: 'utility_maintenance'
+        };
+
+        return categories[role] || '';
+    },
+
+
+    // ==========================================
+    // 3. GET RECORD PRODUCER FIELD CONFIGURATION
+    // ==========================================
+
+    getRecordProducerConfiguration: function() {
+
+        return {
+
+            utility_service_request: {
+                name: 'FSNOC - Role Based Utility Service Request',
+                target_table:
+                    'x_2335532_field_0_ufs_request',
+
+                variables: [
+                    {
+                        name: 'u_request_category',
+                        visible: true,
+                        auto_populated: true
+                    },
+                    {
+                        name: 'u_request_subtype',
+                        visible: true
+                    },
+                    {
+                        name: 'u_street',
+                        visible_for: ['public_user']
+                    },
+                    {
+                        name: 'u_door_number',
+                        visible_for: ['public_user']
+                    },
+                    {
+                        name: 'u_service_connection',
+                        visible_for: ['requester'],
+                        auto_populated: true
+                    },
+                    {
+                        name: 'u_asset_type',
+                        visible_for: [
+                            'crew_head',
+                            'crew_member'
+                        ]
+                    },
+                    {
+                        name: 'u_transformer',
+                        visible_for: [
+                            'crew_head',
+                            'crew_member'
+                        ],
+                        condition: 'asset_type=transformer'
+                    },
+                    {
+                        name: 'u_feeder',
+                        visible_for: [
+                            'crew_head',
+                            'crew_member'
+                        ],
+                        condition: 'asset_type=feeder'
+                    },
+                    {
+                        name: 'u_substation',
+                        visible_for: [
+                            'crew_head',
+                            'crew_member'
+                        ],
+                        condition: 'asset_type=substation'
+                    },
+                    {
+                        name: 'u_description',
+                        visible: true
+                    }
+                ],
+
+                backend_fields: [
+                    'userid',
+                    'area',
+                    'street',
+                    'door_number',
+                    'service_connection',
+                    'transformer',
+                    'feeder',
+                    'substation'
+                ]
+            },
+
+            power_outage_report: {
+                name: 'FSNOC - Role Based Power Outage Report',
+                target_table:
+                    'x_2335532_field_0_ufs_outage',
+
+                variables: [
+                    {
+                        name: 'u_request_type',
+                        auto_populated: true
+                    },
+                    {
+                        name: 'u_request_subtype'
+                    },
+                    {
+                        name: 'u_outage_scope'
+                    },
+                    {
+                        name: 'u_service_connection'
+                    },
+                    {
+                        name: 'u_description'
+                    }
+                ],
+
+                backend_fields: [
+                    'reported_by',
+                    'area',
+                    'street',
+                    'door_number',
+                    'consolidated_request'
+                ]
+            }
+        };
+    },
+
+
+    // ==========================================
+    // 4. GET REFERENCE DETAILS
+    // REUSABLE FUNCTION
+    // ==========================================
+
+    getReferenceDetails: function(tableName, sysId) {
+
+        var result = {
+            success: false,
+            message: '',
+            data: null
+        };
+
+        if (!tableName || !sysId) {
+            result.message =
+                'Table name or record ID is missing.';
+            return result;
+        }
+
+        var allowedTables = [
+            'x_2335532_field_0_ufs_svc_conn',
+            'x_2335532_field_0_ufs_xfrmr',
+            'x_2335532_field_0_ufs_feeder',
+            'x_2335532_field_0_ufs_substn',
+            'x_2335532_field_0_ufs_area'
+        ];
+
+        if (allowedTables.indexOf(tableName) === -1) {
+            result.message = 'Table is not allowed.';
+            return result;
+        }
+
+        var record = new GlideRecord(tableName);
+
+        if (!record.get(sysId)) {
+            result.message = 'Record not found.';
+            return result;
+        }
+
+        result.success = true;
+        result.data = {
+            sys_id: record.getUniqueValue(),
+            display_value: record.getDisplayValue()
+        };
+
+        return result;
+    },
+
+
+    // ==========================================
+    // 5. GET SERVICE CONNECTION DETAILS
+    // ==========================================
+
+    getServiceConnectionDetails: function(serviceConnectionId) {
+
+        var result = {
+            success: false,
+            message: '',
+            data: null
+        };
+
+        if (!serviceConnectionId) {
+            result.message =
+                'Service Connection ID is missing.';
+            return result;
+        }
+
+        var sc = new GlideRecord(
+            'x_2335532_field_0_ufs_svc_conn'
+        );
+
+        if (!sc.get(serviceConnectionId)) {
+            result.message = 'Service Connection not found.';
+            return result;
+        }
+
+        var street = this.getReferenceDetails(
+            'x_2335532_field_0_ufs_area',
+            sc.getValue('street')
+        );
+
+        var village = this.getReferenceDetails(
+            'x_2335532_field_0_ufs_area',
+            sc.getValue('village')
+        );
+
+        var transformer = this.getReferenceDetails(
+            'x_2335532_field_0_ufs_xfrmr',
+            sc.getValue('transformer')
+        );
+
+        result.success = true;
+        result.message =
+            'Service Connection details retrieved.';
+
+        result.data = {
+            sys_id: sc.getUniqueValue(),
+            number: sc.getDisplayValue(),
+            street: street.success ? street.data : null,
+            door_number: sc.getValue('door_number'),
+            village: village.success ? village.data : null,
+            transformer: transformer.success ?
+                transformer.data : null
+        };
+
+        return result;
+    },
+
+
+    // ==========================================
+    // 6. GET NETWORK DETAILS
+    // Transformer -> Feeder -> Substation -> Area
+    // ==========================================
+
+    getNetworkDetails: function(transformerId) {
+
+        var result = {
+            success: false,
+            message: '',
+            data: null
+        };
+
+        if (!transformerId) {
+            result.message = 'Transformer ID is missing.';
+            return result;
+        }
+
+        var transformer = new GlideRecord(
+            'x_2335532_field_0_ufs_xfrmr'
+        );
+
+        if (!transformer.get(transformerId)) {
+            result.message = 'Transformer not found.';
+            return result;
+        }
+
+        var feeder = new GlideRecord(
+            'x_2335532_field_0_ufs_feeder'
+        );
+
+        var feederId = transformer.getValue('feeder');
+
+        if (!feederId || !feeder.get(feederId)) {
+            result.message = 'Feeder not found.';
+            return result;
+        }
+
+        var substation = new GlideRecord(
+            'x_2335532_field_0_ufs_substn'
+        );
+
+        var substationId = feeder.getValue('substation');
+
+        if (!substationId || !substation.get(substationId)) {
+            result.message = 'Substation not found.';
+            return result;
+        }
+
+        var area = new GlideRecord(
+            'x_2335532_field_0_ufs_area'
+        );
+
+        var areaId = substation.getValue('area');
+
+        if (!areaId || !area.get(areaId)) {
+            result.message = 'Area not found.';
+            return result;
+        }
+
+        result.success = true;
+        result.message = 'Network details retrieved.';
+
+        result.data = {
+            transformer: {
+                sys_id: transformer.getUniqueValue(),
+                display_value: transformer.getDisplayValue()
+            },
+            feeder: {
+                sys_id: feeder.getUniqueValue(),
+                display_value: feeder.getDisplayValue()
+            },
+            substation: {
+                sys_id: substation.getUniqueValue(),
+                display_value: substation.getDisplayValue()
+            },
+            area: {
+                sys_id: area.getUniqueValue(),
+                display_value: area.getDisplayValue()
+            }
+        };
+
+        return result;
+    },
+
+
+    // ==========================================
+    // 7. GET COMPLETE ACTIVE DEMO USER DETAILS
+    // MAIN FUNCTION
+    // ==========================================
+
+    getActiveDemoUserDetails: function() {
+
+        var result = {
+            success: false,
+            message: '',
+            user: null,
+            request_category: '',
+            record_producers: null
+        };
+
+        // Get active Demo User
+        var userResult = this.getActiveDemoUser();
+
+        if (!userResult.success) {
+            result.message = userResult.message;
+            return result;
+        }
+
+        var user = userResult.data;
+
+        // Get category based on actual role
+        var category = this.getRequestCategory(user.role);
+
+        if (!category) {
+            result.message =
+                'Demo User role is not configured.';
+            return result;
+        }
+
+        result.request_category = category;
+
+        // Get both Record Producer configurations
+        result.record_producers =
+            this.getRecordProducerConfiguration();
+
+        // Requester-specific details
+        if (user.role === 'requester') {
+
+            var scResult = this.getServiceConnectionDetails(
+                user.service_connection_id
+            );
+
+            if (!scResult.success) {
+                result.message = scResult.message;
+                return result;
+            }
+
+            user.service_connection = scResult.data;
+
+            var transformerId =
+                scResult.data.transformer ?
+                scResult.data.transformer.sys_id : '';
+
+            if (!transformerId) {
+                result.message =
+                    'Transformer not linked to Service Connection.';
+                return result;
+            }
+
+            var networkResult =
+                this.getNetworkDetails(transformerId);
+
+            if (!networkResult.success) {
+                result.message = networkResult.message;
+                return result;
+            }
+
+            user.network = networkResult.data;
+        }
+
+        result.success = true;
+        result.message =
+            'Active Demo User and Record Producer details retrieved.';
+
+        result.user = user;
+
+        return result;
+    },
+
+    type: 'FSNOCActiveDemoUser'
+};
+
+// var FSNOCActiveDemoUser = Class.create();
+
+// FSNOCActiveDemoUser.prototype = {
+
+//     initialize: function() {
+//     },
+
+//     // ==========================================
+//     // FUNCTION 1: GET ACTIVE DEMO USER
+//     // ==========================================
+
+//     getActiveDemoUser: function() {
+
+//         var result = {
+//             success: false,
+//             message: '',
+//             data: null
+//         };
+
+//         var demo = new GlideRecord(
+//             'x_2335532_field_0_fsnoc_demo_users'
+//         );
+
+//         demo.addQuery('active', true);
+//         demo.setLimit(2);
+//         demo.query();
+
+//         if (!demo.next()) {
+//             result.message = 'No active Demo User found.';
+//             return result;
+//         }
+
+//         var user = {
+//             sys_id: demo.getUniqueValue(),
+//             user_id: demo.getValue('user_id'),
+//             role: demo.getValue('role'),
+//             full_name: demo.isValidField('full_name') ?
+//                 demo.getValue('full_name') : '',
+//             service_connection_id:
+//                 demo.getValue('service_connection')
+//         };
+
+//         if (demo.next()) {
+//             result.message =
+//                 'Multiple active Demo Users found.';
+//             return result;
+//         }
+
+//         result.success = true;
+//         result.message = 'Active Demo User found.';
+//         result.data = user;
+
+//         return result;
+//     },
+
+
+//     // ==========================================
+//     // FUNCTION 2: GET REFERENCE DETAILS
+//     // REUSABLE FOR OTHER TABLE LOGICS
+//     // ==========================================
+
+//     getReferenceDetails: function(tableName, sysId) {
+
+//         var result = {
+//             success: false,
+//             message: '',
+//             data: null
+//         };
+
+//         if (!tableName || !sysId) {
+//             result.message =
+//                 'Table name or record ID is missing.';
+//             return result;
+//         }
+
+//         // Allow only known FSNOC tables
+//         var allowedTables = [
+//             'x_2335532_field_0_ufs_svc_conn',
+//             'x_2335532_field_0_ufs_xfrmr',
+//             'x_2335532_field_0_ufs_feeder',
+//             'x_2335532_field_0_ufs_substn',
+//             'x_2335532_field_0_ufs_area'
+//         ];
+
+//         if (allowedTables.indexOf(tableName) === -1) {
+//             result.message = 'Table is not allowed.';
+//             return result;
+//         }
+
+//         var record = new GlideRecord(tableName);
+
+//         if (!record.get(sysId)) {
+//             result.message = 'Referenced record not found.';
+//             return result;
+//         }
+
+//         result.success = true;
+//         result.data = {
+//             sys_id: record.getUniqueValue(),
+//             display_value: record.getDisplayValue()
+//         };
+
+//         return result;
+//     },
+
+
+//     // ==========================================
+//     // FUNCTION 3: GET SERVICE CONNECTION DETAILS
+//     // ==========================================
+
+//     getServiceConnectionDetails: function(serviceConnectionId) {
+
+//         var result = {
+//             success: false,
+//             message: '',
+//             data: null
+//         };
+
+//         var sc = new GlideRecord(
+//             'x_2335532_field_0_ufs_svc_conn'
+//         );
+
+//         if (!sc.get(serviceConnectionId)) {
+//             result.message = 'Service Connection not found.';
+//             return result;
+//         }
+
+//         var street = this.getReferenceDetails(
+//             'x_2335532_field_0_ufs_area',
+//             sc.getValue('street')
+//         );
+
+//         var village = this.getReferenceDetails(
+//             'x_2335532_field_0_ufs_area',
+//             sc.getValue('village')
+//         );
+
+//         var transformer = this.getReferenceDetails(
+//             'x_2335532_field_0_ufs_xfrmr',
+//             sc.getValue('transformer')
+//         );
+
+//         result.success = true;
+//         result.message =
+//             'Service Connection details retrieved.';
+
+//         result.data = {
+//             sys_id: sc.getUniqueValue(),
+//             number: sc.getDisplayValue(),
+//             street: street.success ? street.data : null,
+//             door_number: sc.getValue('door_number'),
+//             village: village.success ? village.data : null,
+//             transformer: transformer.success ?
+//                 transformer.data : null
+//         };
+
+//         return result;
+//     },
+
+
+//     // ==========================================
+//     // FUNCTION 4: GET NETWORK DETAILS
+//     // Transformer -> Feeder -> Substation -> Area
+//     // ==========================================
+
+//     getNetworkDetails: function(transformerId) {
+
+//         var result = {
+//             success: false,
+//             message: '',
+//             data: null
+//         };
+
+//         // Get Transformer
+//         var transformer = new GlideRecord(
+//             'x_2335532_field_0_ufs_xfrmr'
+//         );
+
+//         if (!transformer.get(transformerId)) {
+//             result.message = 'Transformer not found.';
+//             return result;
+//         }
+
+//         // Get Feeder
+//         var feederId = transformer.getValue('feeder');
+
+//         var feeder = new GlideRecord(
+//             'x_2335532_field_0_ufs_feeder'
+//         );
+
+//         if (!feederId || !feeder.get(feederId)) {
+//             result.message = 'Feeder not found.';
+//             return result;
+//         }
+
+//         // Get Substation
+//         var substationId = feeder.getValue('substation');
+
+//         var substation = new GlideRecord(
+//             'x_2335532_field_0_ufs_substn'
+//         );
+
+//         if (!substationId || !substation.get(substationId)) {
+//             result.message = 'Substation not found.';
+//             return result;
+//         }
+
+//         // Get Area
+//         var areaId = substation.getValue('area');
+
+//         var area = new GlideRecord(
+//             'x_2335532_field_0_ufs_area'
+//         );
+
+//         if (!areaId || !area.get(areaId)) {
+//             result.message = 'Area not found.';
+//             return result;
+//         }
+
+//         result.success = true;
+//         result.message = 'Network details retrieved.';
+
+//         result.data = {
+//             transformer: {
+//                 sys_id: transformer.getUniqueValue(),
+//                 display_value: transformer.getDisplayValue()
+//             },
+//             feeder: {
+//                 sys_id: feeder.getUniqueValue(),
+//                 display_value: feeder.getDisplayValue()
+//             },
+//             substation: {
+//                 sys_id: substation.getUniqueValue(),
+//                 display_value: substation.getDisplayValue()
+//             },
+//             area: {
+//                 sys_id: area.getUniqueValue(),
+//                 display_value: area.getDisplayValue()
+//             }
+//         };
+
+//         return result;
+//     },
+
+
+//     // ==========================================
+//     // FUNCTION 5: COMBINE USER DETAILS
+//     // MAIN FUNCTION FOR FRONTEND
+//     // ==========================================
+
+//     getActiveDemoUserDetails: function() {
+
+//         var result = {
+//             success: false,
+//             message: '',
+//             user: null
+//         };
+
+//         // Get active Demo User
+//         var userResult = this.getActiveDemoUser();
+
+//         if (!userResult.success) {
+//             result.message = userResult.message;
+//             return result;
+//         }
+
+//         var user = userResult.data;
+
+//         result.user = user;
+
+//         // Additional details only for requester
+//         if (user.role !== 'requester') {
+
+//             result.success = true;
+//             result.message =
+//                 'Demo User details retrieved successfully.';
+
+//             return result;
+//         }
+
+//         // Get Service Connection
+//         var scResult = this.getServiceConnectionDetails(
+//             user.service_connection_id
+//         );
+
+//         if (!scResult.success) {
+//             result.message = scResult.message;
+//             return result;
+//         }
+
+//         user.service_connection = scResult.data;
+
+//         // Get network details using Transformer
+//         var transformerId =
+//             scResult.data.transformer ?
+//             scResult.data.transformer.sys_id : '';
+
+//         if (!transformerId) {
+//             result.message =
+//                 'Transformer not linked to Service Connection.';
+//             return result;
+//         }
+
+//         var networkResult = this.getNetworkDetails(
+//             transformerId
+//         );
+
+//         if (!networkResult.success) {
+//             result.message = networkResult.message;
+//             return result;
+//         }
+
+//         user.network = networkResult.data;
+
+//         result.success = true;
+//         result.message =
+//             'Requester details retrieved successfully.';
+
+//         return result;
+//     },
+
+//     type: 'FSNOCActiveDemoUser'
+// };
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 06:31:22</sys_created_on>
+        <sys_id>ee2b4368a48913107f44a854e7e8d687</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>FSNOCActiveDemoUser</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_script_include_ee2b4368a48913107f44a854e7e8d687</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 06:35:42</sys_updated_on>
+    </sys_script_include>
+</record_update>
