@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="question_choice">
+    <question_choice action="INSERT_OR_UPDATE">
+        <inactive>false</inactive>
+        <order>2</order>
+        <published_ref/>
+        <question display_value="Outage Scope">d9a016ace98e492b8a81b833f4140260</question>
+        <sys_class_name>question_choice</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 07:01:27</sys_created_on>
+        <sys_id>05e266443c5a4b84bb7ee011122d5a6b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Line General</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>question_choice_05e266443c5a4b84bb7ee011122d5a6b</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 07:01:27</sys_updated_on>
+        <text>Line General</text>
+        <value>line_general</value>
+    </question_choice>
+    <fx_price action="delete_multiple" query="id=05e266443c5a4b84bb7ee011122d5a6b"/>
+</record_update>

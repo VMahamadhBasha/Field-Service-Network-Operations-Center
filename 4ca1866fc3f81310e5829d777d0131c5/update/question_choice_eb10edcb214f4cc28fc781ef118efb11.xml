@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="question_choice">
+    <question_choice action="INSERT_OR_UPDATE">
+        <inactive>false</inactive>
+        <order>1</order>
+        <published_ref/>
+        <question display_value="Request Category">7b49e4bbf4d84db7919c2b64eed63e6f</question>
+        <sys_class_name>question_choice</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 07:01:27</sys_created_on>
+        <sys_id>eb10edcb214f4cc28fc781ef118efb11</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>New Connection</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>question_choice_eb10edcb214f4cc28fc781ef118efb11</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 07:01:27</sys_updated_on>
+        <text>New Connection</text>
+        <value>new_connection</value>
+    </question_choice>
+    <fx_price action="delete_multiple" query="id=eb10edcb214f4cc28fc781ef118efb11"/>
+</record_update>
