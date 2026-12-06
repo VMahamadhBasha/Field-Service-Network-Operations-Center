@@ -57,6 +57,13 @@
                 <element inactive_on_update="false" label="Power Outage" sequence="3" value="power_outage"/>
             </choice>
         </element>
+        <element choice="1" label="Asset type" max_length="40" name="asset_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Substation" value="substation"/>
+                <element inactive_on_update="false" label="Transformer" value="transformer"/>
+                <element inactive_on_update="false" label="Feeder" value="feeder"/>
+            </choice>
+        </element>
         <element choice="1" label="Request Source" max_length="40" name="request_source" type="choice">
             <choice>
                 <element inactive_on_update="false" label="Customer" sequence="1" value="customer"/>
