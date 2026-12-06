@@ -8,11 +8,17 @@
         </element>
         <element label="Street" max_length="100" name="street" type="string"/>
         <element label="Description" mandatory="true" max_length="4000" name="description" type="multi_two_lines"/>
+        <element choice="1" choice_field="request_subtype" choice_table="x_2335532_field_0_ufs_request" label="Request Subtype" max_length="40" name="request_subtype" type="choice">
+            <choice/>
+        </element>
         <element label="Affected Substation" max_length="32" name="affected_substation" reference="x_2335532_field_0_ufs_substn" type="reference"/>
         <element default="javascript:global.getNextObjNumberPadded();" display="true" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
         <element label="Reported By" max_length="32" name="reported_by" reference="sys_user" type="reference"/>
         <element label="Door Number" max_length="40" name="door_number" type="string"/>
         <element label="Affected Feeder" max_length="32" name="affected_feeder" reference="x_2335532_field_0_ufs_feeder" type="reference"/>
+        <element choice="3" choice_field="request_category" choice_table="x_2335532_field_0_ufs_request" label="Request Type" max_length="40" name="request_type" type="choice">
+            <choice/>
+        </element>
         <element choice="1" label="Affected Asset Type" max_length="40" name="affected_asset_type" type="choice">
             <choice>
                 <element inactive_on_update="false" label="substation" value="substation"/>
