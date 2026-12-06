@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category">
+    <sc_cat_item_category action="DELETE">
+        <sc_cat_item display_value="ufs request">5d796438a4cd53107f44a854e7e8d613</sc_cat_item>
+        <sc_category display_value="FSNOC Utility Services">5c5b1ebe262340e29d9ca66df2dcd82b</sc_category>
+        <sys_class_name>sc_cat_item_category</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 13:28:21</sys_created_on>
+        <sys_id>2ebaa4f8a4cd53107f44a854e7e8d601</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC Utility Services.ufs request</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sc_cat_item_category_2ebaa4f8a4cd53107f44a854e7e8d601</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 13:28:21</sys_updated_on>
+    </sc_cat_item_category>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>e105706197b0175007d2fd81c153af81</instance_id>
+        <instance_name>sya-nov-3729-0016</instance_name>
+        <name>sc_cat_item_category_2ebaa4f8a4cd53107f44a854e7e8d601</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category"><sc_cat_item_category action="INSERT_OR_UPDATE"><sc_cat_item display_value="ufs request">5d796438a4cd53107f44a854e7e8d613</sc_cat_item><sc_category display_value="FSNOC Utility Services">5c5b1ebe262340e29d9ca66df2dcd82b</sc_category><sys_class_name>sc_cat_item_category</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 13:28:21</sys_created_on><sys_id>2ebaa4f8a4cd53107f44a854e7e8d601</sys_id><sys_mod_count>0</sys_mod_count><sys_name>FSNOC Utility Services.ufs request</sys_name><sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package><sys_policy/><sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope><sys_update_name>sc_cat_item_category_2ebaa4f8a4cd53107f44a854e7e8d601</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 13:28:21</sys_updated_on></sc_cat_item_category></record_update>]]></payload>
+        <payload_hash>-1000148662</payload_hash>
+        <record_name>FSNOC Utility Services.ufs request</record_name>
+        <reverted_from/>
+        <source>673eca2f787013107f4444fcee1adc39</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 13:28:21</sys_created_on>
+        <sys_id>2ebaa4f8a4cd53107f44a854e7e8d606</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a24b8a8f240000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 13:28:21</sys_updated_on>
+        <type>Catalog Item Category</type>
+        <update_guid>2ebaa4f822cd5310c0d9fc2b2cda5c05</update_guid>
+        <update_guid_history>2ebaa4f822cd5310c0d9fc2b2cda5c05:-1000148662</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="FSNOC Utility Services.ufs request">ca094178a4c193107f44a854e7e8d61e</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 15:40:46</sys_created_on>
+        <sys_db_object display_value="" name="sc_cat_item_category">sc_cat_item_category</sys_db_object>
+        <sys_id>25beaafa3a6543869487120ab9987724</sys_id>
+        <sys_metadata>2ebaa4f8a4cd53107f44a854e7e8d601</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC Utility Services.ufs request</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>sc_cat_item_category_2ebaa4f8a4cd53107f44a854e7e8d601</sys_update_name>
+        <sys_update_version display_value="sc_cat_item_category_2ebaa4f8a4cd53107f44a854e7e8d601">2ebaa4f8a4cd53107f44a854e7e8d606</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 15:40:46</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

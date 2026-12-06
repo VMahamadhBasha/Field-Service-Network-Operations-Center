@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="3cb0f61c04c153107f44d443ee80f5a5" label="FSNOC Demo Users" max_length="40" name="x_2335532_field_0_fsnoc_demo_users" type="collection">
+        <element label="User" max_length="32" name="user" reference="sys_user" type="reference"/>
         <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
         <element label="Active" max_length="40" name="active" type="boolean"/>
         <element label="Full Name" max_length="255" name="full_name" type="string_full_utf8"/>
@@ -22,6 +23,9 @@
             <element name="sys_class_name"/>
         </index>
         <index name="index2">
+            <element name="user"/>
+        </index>
+        <index name="index3">
             <element name="service_connection"/>
         </index>
     </element>

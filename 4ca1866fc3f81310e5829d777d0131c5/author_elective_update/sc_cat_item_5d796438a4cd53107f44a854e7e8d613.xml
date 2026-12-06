@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
+    <sc_cat_item action="DELETE">
+        <access_type>restricted</access_type>
+        <active>true</active>
+        <additional_review>false</additional_review>
+        <availability>on_desktop</availability>
+        <billable>false</billable>
+        <category/>
+        <cc_render_type>system</cc_render_type>
+        <checked_out/>
+        <cost>0</cost>
+        <create_universal_request>false</create_universal_request>
+        <custom_cart/>
+        <delivery_plan/>
+        <delivery_plan_script/>
+        <delivery_time>1970-01-03 00:00:00</delivery_time>
+        <description/>
+        <display_price_property>non_zero</display_price_property>
+        <entitlement_script/>
+        <flow_designer_flow display_value="catalog_item">fbebe0bca4cd53107f44a854e7e8d6c5</flow_designer_flow>
+        <fulfillment_automation_level>fully_automated</fulfillment_automation_level>
+        <group/>
+        <hide_sp>false</hide_sp>
+        <icon/>
+        <ignore_price>true</ignore_price>
+        <image/>
+        <location/>
+        <make_item_non_conversational>false</make_item_non_conversational>
+        <mandatory_attachment>false</mandatory_attachment>
+        <meta/>
+        <mobile_hide_price>false</mobile_hide_price>
+        <mobile_picture/>
+        <mobile_picture_type>use_desktop_picture</mobile_picture_type>
+        <model/>
+        <name>ufs request</name>
+        <no_attachment_v2>false</no_attachment_v2>
+        <no_cart>false</no_cart>
+        <no_cart_v2>false</no_cart_v2>
+        <no_delivery_time_v2>false</no_delivery_time_v2>
+        <no_order>false</no_order>
+        <no_order_now>false</no_order_now>
+        <no_proceed_checkout>false</no_proceed_checkout>
+        <no_quantity>false</no_quantity>
+        <no_quantity_v2>false</no_quantity_v2>
+        <no_save_as_draft>false</no_save_as_draft>
+        <no_search>false</no_search>
+        <no_wishlist_v2>false</no_wishlist_v2>
+        <omit_price>false</omit_price>
+        <order>0</order>
+        <ordered_item_link/>
+        <owner display_value="System Administrator">6816f79cc0a8016401c5a33be04be441</owner>
+        <picture/>
+        <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=5d796438a4cd53107f44a854e7e8d613&amp;sysparm_preview=true", "summary");</preview>
+        <price>0</price>
+        <published_ref/>
+        <recurring_frequency/>
+        <recurring_price>0</recurring_price>
+        <request_method/>
+        <roles/>
+        <sc_catalogs/>
+        <sc_ic_item_staging/>
+        <sc_ic_version/>
+        <sc_template/>
+        <secondary_owners/>
+        <short_description/>
+        <show_variable_help_on_load>false</show_variable_help_on_load>
+        <start_closed>false</start_closed>
+        <state/>
+        <sys_class_name>sc_cat_item</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 13:28:21</sys_created_on>
+        <sys_id>5d796438a4cd53107f44a854e7e8d613</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_name>ufs request</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sc_cat_item_5d796438a4cd53107f44a854e7e8d613</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 15:40:46</sys_updated_on>
+        <taxonomy_topic/>
+        <template/>
+        <template_manager_roles/>
+        <turn_off_nowassist_conversation>false</turn_off_nowassist_conversation>
+        <type>item</type>
+        <use_sc_layout>true</use_sc_layout>
+        <vendor/>
+        <version>11</version>
+        <visible_bundle>true</visible_bundle>
+        <visible_guide>true</visible_guide>
+        <visible_standalone>true</visible_standalone>
+        <workflow/>
+    </sc_cat_item>
+    <sys_translated_text action="DELETE" query="documentkey=5d796438a4cd53107f44a854e7e8d613"/>
+    <fx_price action="DELETE" query="id=5d796438a4cd53107f44a854e7e8d613"/>
+    <fx_price action="DELETE">
+        <amount>0</amount>
+        <currency display_value="USD">USD</currency>
+        <field>price</field>
+        <id>5d796438a4cd53107f44a854e7e8d613</id>
+        <parent/>
+        <reference_amount>0</reference_amount>
+        <reference_currency display_value="USD">USD</reference_currency>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 13:28:21</sys_created_on>
+        <sys_id>5eba64f8a4cd53107f44a854e7e8d6eb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 13:28:21</sys_updated_on>
+        <table>sc_cat_item</table>
+        <type>calculated</type>
+    </fx_price>
+    <fx_price action="DELETE">
+        <amount>0</amount>
+        <currency display_value="USD">USD</currency>
+        <field>recurring_price</field>
+        <id>5d796438a4cd53107f44a854e7e8d613</id>
+        <parent/>
+        <reference_amount>0</reference_amount>
+        <reference_currency display_value="USD">USD</reference_currency>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 13:28:21</sys_created_on>
+        <sys_id>92ba64f8a4cd53107f44a854e7e8d6ed</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 13:28:21</sys_updated_on>
+        <table>sc_cat_item</table>
+        <type>calculated</type>
+    </fx_price>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>e105706197b0175007d2fd81c153af81</instance_id>
+        <instance_name>sya-nov-3729-0016</instance_name>
+        <name>sc_cat_item_5d796438a4cd53107f44a854e7e8d613</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item"><sc_cat_item action="INSERT_OR_UPDATE"><access_type>restricted</access_type><active>true</active><additional_review>false</additional_review><availability>on_desktop</availability><billable>false</billable><category/><cc_render_type>system</cc_render_type><checked_out/><cost>0</cost><create_universal_request>false</create_universal_request><custom_cart/><delivery_plan/><delivery_plan_script/><delivery_time>1970-01-03 00:00:00</delivery_time><description/><display_price_property>non_zero</display_price_property><entitlement_script/><flow_designer_flow display_value="catalog_item">fbebe0bca4cd53107f44a854e7e8d6c5</flow_designer_flow><fulfillment_automation_level>fully_automated</fulfillment_automation_level><group/><hide_sp>false</hide_sp><icon/><ignore_price>true</ignore_price><image/><location/><make_item_non_conversational>false</make_item_non_conversational><mandatory_attachment>false</mandatory_attachment><meta/><mobile_hide_price>false</mobile_hide_price><mobile_picture/><mobile_picture_type>use_desktop_picture</mobile_picture_type><model/><name>ufs request</name><no_attachment_v2>false</no_attachment_v2><no_cart>false</no_cart><no_cart_v2>false</no_cart_v2><no_delivery_time_v2>false</no_delivery_time_v2><no_order>false</no_order><no_order_now>false</no_order_now><no_proceed_checkout>false</no_proceed_checkout><no_quantity>false</no_quantity><no_quantity_v2>false</no_quantity_v2><no_save_as_draft>false</no_save_as_draft><no_search>false</no_search><no_wishlist_v2>false</no_wishlist_v2><omit_price>false</omit_price><order>0</order><ordered_item_link/><owner display_value="System Administrator">6816f79cc0a8016401c5a33be04be441</owner><picture/><preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=5d796438a4cd53107f44a854e7e8d613&amp;sysparm_preview=true", "summary");</preview><price>0</price><published_ref/><recurring_frequency/><recurring_price>0</recurring_price><request_method/><roles/><sc_catalogs/><sc_ic_item_staging/><sc_ic_version/><sc_template/><secondary_owners/><short_description/><show_variable_help_on_load>false</show_variable_help_on_load><start_closed>false</start_closed><state/><sys_class_name>sc_cat_item</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 13:28:21</sys_created_on><sys_id>5d796438a4cd53107f44a854e7e8d613</sys_id><sys_mod_count>11</sys_mod_count><sys_name>ufs request</sys_name><sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package><sys_policy/><sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope><sys_update_name>sc_cat_item_5d796438a4cd53107f44a854e7e8d613</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 15:40:46</sys_updated_on><taxonomy_topic/><template/><template_manager_roles/><turn_off_nowassist_conversation>false</turn_off_nowassist_conversation><type>item</type><use_sc_layout>true</use_sc_layout><vendor/><version>11</version><visible_bundle>true</visible_bundle><visible_guide>true</visible_guide><visible_standalone>true</visible_standalone><workflow/></sc_cat_item><sys_translated_text action="delete_multiple" query="documentkey=5d796438a4cd53107f44a854e7e8d613"/><fx_price action="delete_multiple" query="id=5d796438a4cd53107f44a854e7e8d613"/><fx_price action="INSERT_OR_UPDATE"><amount>0</amount><currency display_value="USD">USD</currency><field>price</field><id>5d796438a4cd53107f44a854e7e8d613</id><parent/><reference_amount>0</reference_amount><reference_currency display_value="USD">USD</reference_currency><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 13:28:21</sys_created_on><sys_id>5eba64f8a4cd53107f44a854e7e8d6eb</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 13:28:21</sys_updated_on><table>sc_cat_item</table><type>calculated</type></fx_price><fx_price action="INSERT_OR_UPDATE"><amount>0</amount><currency display_value="USD">USD</currency><field>recurring_price</field><id>5d796438a4cd53107f44a854e7e8d613</id><parent/><reference_amount>0</reference_amount><reference_currency display_value="USD">USD</reference_currency><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 13:28:21</sys_created_on><sys_id>92ba64f8a4cd53107f44a854e7e8d6ed</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 13:28:21</sys_updated_on><table>sc_cat_item</table><type>calculated</type></fx_price></record_update>]]></payload>
+        <payload_hash>39333474</payload_hash>
+        <record_name>ufs request</record_name>
+        <reverted_from/>
+        <source>673eca2f787013107f4444fcee1adc39</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 15:40:46</sys_created_on>
+        <sys_id>da094178a4c193107f44a854e7e8d634</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a24c03cbdb0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 15:40:46</sys_updated_on>
+        <type>Catalog Item</type>
+        <update_guid>1209417821c19310c753652902c1b934</update_guid>
+        <update_guid_history>1209417821c19310c753652902c1b934:39333474,6d753c709a4193103d53827fe49737d5:-9530027,f0753c7019419310beb1f3d230a263c4:-2008310141,7ac3fc7c7b019310c7855ab6f893163b:375278402,a4507cb40d0193107a802c2dba3d7787:-1536100351,77bc603043019310b008a9c21c949661:847488192,8f8b247c32cd531045b2a2d5a3318e57:1162037661,e48ba07ccdcd5310e5c93edaa68c2325:-749341092,ff6bec3cabcd5310e1cca6563fd183ca:1634247451,e8fa603ccccd5310e5e744683add1d55:-277131302,4bbaa4f8aacd53101b927297f1af3c19:2106457241,62baa4f860cd5310f7ac052bca37de0e:-544540651</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="ufs request">da094178a4c193107f44a854e7e8d639</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2026-12-06 15:40:47</sys_created_on>
+        <sys_db_object display_value="" name="sc_cat_item">sc_cat_item</sys_db_object>
+        <sys_id>0c3ecb83375542149534ab60decb2851</sys_id>
+        <sys_metadata>5d796438a4cd53107f44a854e7e8d613</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ufs request</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>sc_cat_item_5d796438a4cd53107f44a854e7e8d613</sys_update_name>
+        <sys_update_version display_value="sc_cat_item_5d796438a4cd53107f44a854e7e8d613">da094178a4c193107f44a854e7e8d634</sys_update_version>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-06 15:40:47</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

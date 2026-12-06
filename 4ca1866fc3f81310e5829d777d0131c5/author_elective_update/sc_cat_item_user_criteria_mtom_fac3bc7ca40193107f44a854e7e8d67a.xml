@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_user_criteria_mtom">
+    <sc_cat_item_user_criteria_mtom action="DELETE">
+        <sc_cat_item display_value="ufs request">5d796438a4cd53107f44a854e7e8d613</sc_cat_item>
+        <sys_class_name>sc_cat_item_user_criteria_mtom</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 14:07:58</sys_created_on>
+        <sys_id>fac3bc7ca40193107f44a854e7e8d67a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ufs request.FSNOC - Outage Reporters</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sc_cat_item_user_criteria_mtom_fac3bc7ca40193107f44a854e7e8d67a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 14:07:58</sys_updated_on>
+        <user_criteria display_value="FSNOC - Outage Reporters">48ecd3158f9949e196343494bb6a19a0</user_criteria>
+    </sc_cat_item_user_criteria_mtom>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>e105706197b0175007d2fd81c153af81</instance_id>
+        <instance_name>sya-nov-3729-0016</instance_name>
+        <name>sc_cat_item_user_criteria_mtom_fac3bc7ca40193107f44a854e7e8d67a</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_user_criteria_mtom"><sc_cat_item_user_criteria_mtom action="INSERT_OR_UPDATE"><sc_cat_item display_value="ufs request">5d796438a4cd53107f44a854e7e8d613</sc_cat_item><sys_class_name>sc_cat_item_user_criteria_mtom</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 14:07:58</sys_created_on><sys_id>fac3bc7ca40193107f44a854e7e8d67a</sys_id><sys_mod_count>0</sys_mod_count><sys_name>ufs request.FSNOC - Outage Reporters</sys_name><sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package><sys_policy/><sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope><sys_update_name>sc_cat_item_user_criteria_mtom_fac3bc7ca40193107f44a854e7e8d67a</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 14:07:58</sys_updated_on><user_criteria display_value="FSNOC - Outage Reporters">48ecd3158f9949e196343494bb6a19a0</user_criteria></sc_cat_item_user_criteria_mtom></record_update>]]></payload>
+        <payload_hash>-799264107</payload_hash>
+        <record_name>ufs request.FSNOC - Outage Reporters</record_name>
+        <reverted_from/>
+        <source>673eca2f787013107f4444fcee1adc39</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 14:07:58</sys_created_on>
+        <sys_id>b6c3fc7ca40193107f44a854e7e8d62f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a24baed31d0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 14:07:58</sys_updated_on>
+        <type>Catalog Item Available for</type>
+        <update_guid>36c3bc7c35019310aa3a39df6c080980</update_guid>
+        <update_guid_history>36c3bc7c35019310aa3a39df6c080980:-799264107</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="ufs request.FSNOC - Outage Reporters">1e094178a4c193107f44a854e7e8d6a6</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 15:40:47</sys_created_on>
+        <sys_db_object display_value="" name="sc_cat_item_user_criteria_mtom">sc_cat_item_user_criteria_mtom</sys_db_object>
+        <sys_id>8294a8f4fcb54620970cef4d19e86900</sys_id>
+        <sys_metadata>fac3bc7ca40193107f44a854e7e8d67a</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ufs request.FSNOC - Outage Reporters</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>sc_cat_item_user_criteria_mtom_fac3bc7ca40193107f44a854e7e8d67a</sys_update_name>
+        <sys_update_version display_value="sc_cat_item_user_criteria_mtom_fac3bc7ca40193107f44a854e7e8d67a">b6c3fc7ca40193107f44a854e7e8d62f</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 15:40:47</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

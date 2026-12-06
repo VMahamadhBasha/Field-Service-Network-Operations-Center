@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_user_criteria_no_mtom">
+    <sc_cat_item_user_criteria_no_mtom action="DELETE">
+        <sc_cat_item display_value="">5d796438a4cd53107f44a854e7e8d613</sc_cat_item>
+        <sys_class_name>sc_cat_item_user_criteria_no_mtom</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 13:28:21</sys_created_on>
+        <sys_id>1eba64f8a4cd53107f44a854e7e8d6e9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ufs request.SNC External</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sc_cat_item_user_criteria_no_mtom_1eba64f8a4cd53107f44a854e7e8d6e9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 13:28:21</sys_updated_on>
+        <user_criteria display_value="SNC External">66c1b50e730333009508738234f6a7c9</user_criteria>
+    </sc_cat_item_user_criteria_no_mtom>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>e105706197b0175007d2fd81c153af81</instance_id>
+        <instance_name>sya-nov-3729-0016</instance_name>
+        <name>sc_cat_item_user_criteria_no_mtom_1eba64f8a4cd53107f44a854e7e8d6e9</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_user_criteria_no_mtom"><sc_cat_item_user_criteria_no_mtom action="INSERT_OR_UPDATE"><sc_cat_item display_value="">5d796438a4cd53107f44a854e7e8d613</sc_cat_item><sys_class_name>sc_cat_item_user_criteria_no_mtom</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 13:28:21</sys_created_on><sys_id>1eba64f8a4cd53107f44a854e7e8d6e9</sys_id><sys_mod_count>0</sys_mod_count><sys_name>ufs request.SNC External</sys_name><sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package><sys_policy/><sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope><sys_update_name>sc_cat_item_user_criteria_no_mtom_1eba64f8a4cd53107f44a854e7e8d6e9</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 13:28:21</sys_updated_on><user_criteria display_value="SNC External">66c1b50e730333009508738234f6a7c9</user_criteria></sc_cat_item_user_criteria_no_mtom></record_update>]]></payload>
+        <payload_hash>-27605604</payload_hash>
+        <record_name>ufs request.SNC External</record_name>
+        <reverted_from/>
+        <source/>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 15:40:47</sys_created_on>
+        <sys_id>1a094178a4c193107f44a854e7e8d64e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a24c03ccff0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 15:40:47</sys_updated_on>
+        <type>Catalog Item Not Available for</type>
+        <update_guid>d60941780ec193104341890b736a304e</update_guid>
+        <update_guid_history>d60941780ec193104341890b736a304e:-27605604</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="ufs request.SNC External">16094178a4c193107f44a854e7e8d64f</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 15:40:47</sys_created_on>
+        <sys_db_object display_value="" name="sc_cat_item_user_criteria_no_mtom">sc_cat_item_user_criteria_no_mtom</sys_db_object>
+        <sys_id>2cbf8e6d20a545c0b0d9ec1150a6f4d9</sys_id>
+        <sys_metadata>1eba64f8a4cd53107f44a854e7e8d6e9</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ufs request.SNC External</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>sc_cat_item_user_criteria_no_mtom_1eba64f8a4cd53107f44a854e7e8d6e9</sys_update_name>
+        <sys_update_version display_value="sc_cat_item_user_criteria_no_mtom_1eba64f8a4cd53107f44a854e7e8d6e9">1a094178a4c193107f44a854e7e8d64e</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 15:40:47</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
