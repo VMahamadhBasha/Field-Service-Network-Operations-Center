@@ -6,16 +6,47 @@
                 <element inactive_on_update="false" label="Individual" sequence="1" value="individual"/>
             </choice>
         </element>
-        <element label="Street" max_length="100" name="street" type="string"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Street" max_length="32" name="street" reference="x_2335532_field_0_ufs_area" type="reference"/>
         <element label="Description" mandatory="true" max_length="4000" name="description" type="multi_two_lines"/>
         <element choice="1" choice_field="request_subtype" choice_table="x_2335532_field_0_ufs_request" label="Request Subtype" max_length="40" name="request_subtype" type="choice">
-            <choice/>
+            <choice>
+                <element inactive_on_update="false" label="Industrial Connection" sequence="4" value="industrial_connection"/>
+                <element inactive_on_update="false" label="Intermittent Power Supply" sequence="12" value="intermittent_power_supply"/>
+                <element inactive_on_update="false" label="Substation Maintenance" sequence="20" value="substation_maintenance"/>
+                <element inactive_on_update="false" label="Commercial Connection" sequence="2" value="commercial_connection"/>
+                <element inactive_on_update="false" label="Other" sequence="10" value="other_meter_fault"/>
+                <element inactive_on_update="false" label="Feeder Inspection" sequence="18" value="feeder_inspection"/>
+                <element inactive_on_update="false" label="Incorrect Meter Operation" sequence="8" value="incorrect_meter_operation"/>
+                <element inactive_on_update="false" label="Other" sequence="16" value="other"/>
+                <element inactive_on_update="false" label="Emergency Equipment Maintenance" sequence="24" value="emergency_equipment_maintenance"/>
+                <element inactive_on_update="false" label="Meter Display Failure" sequence="6" value="meter_display_failure"/>
+                <element inactive_on_update="false" label="Low Voltage" sequence="14" value="low_voltage"/>
+                <element inactive_on_update="false" label="Distribution Line Repair" sequence="22" value="distribution_line_repair"/>
+                <element inactive_on_update="false" label="other" sequence="0" value="other_utility_maintainence"/>
+                <element inactive_on_update="false" label="Meter Damaged" sequence="7" value="meter_damaged"/>
+                <element inactive_on_update="false" label="Voltage Fluctuation" sequence="15" value="voltage_fluctuation"/>
+                <element inactive_on_update="false" label="Scheduled Preventive Maintenance" sequence="23" value="scheduled_preventive_maintenance"/>
+                <element inactive_on_update="false" label="Meter Not Working" sequence="5" value="meter_not_working"/>
+                <element inactive_on_update="false" label="Partial Power Interruption" sequence="13" value="partial_power_interruption"/>
+                <element inactive_on_update="false" label="Distribution Line Inspection" sequence="21" value="distribution_line_inspection"/>
+                <element inactive_on_update="false" label="Agricultural Connection" sequence="3" value="agricultural_connection"/>
+                <element inactive_on_update="false" label="Complete Power Failure" sequence="11" value="complete_power_failure"/>
+                <element inactive_on_update="false" label="Feeder Repair" sequence="19" value="feeder_repair"/>
+                <element inactive_on_update="false" label="Domestic Connection" sequence="1" value="domestic_connection"/>
+                <element inactive_on_update="false" label="Meter Replacement" sequence="9" value="meter_replacement"/>
+                <element inactive_on_update="false" label="Transformer Maintenance" sequence="17" value="transformer_maintenance"/>
+            </choice>
         </element>
         <element default="javascript:global.getNextObjNumberPadded();" display="true" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
         <element label="Reported By" max_length="32" name="reported_by" reference="sys_user" type="reference"/>
         <element label="Door Number" max_length="40" name="door_number" type="string"/>
         <element choice="3" choice_field="request_category" choice_table="x_2335532_field_0_ufs_request" label="Request Type" max_length="40" name="request_type" type="choice">
-            <choice/>
+            <choice>
+                <element inactive_on_update="false" label="Utility Maintenance" sequence="3" value="utility_maintenance"/>
+                <element inactive_on_update="false" label="Meter Fault" sequence="1" value="meter_fault"/>
+                <element inactive_on_update="false" label="Power Outage" sequence="2" value="power_outage"/>
+                <element inactive_on_update="false" label="New Connection" sequence="0" value="new_connection"/>
+            </choice>
         </element>
         <element label="Service Connection" max_length="32" name="service_connection" reference="x_2335532_field_0_ufs_svc_conn" type="reference"/>
         <element label="Area" mandatory="true" max_length="32" name="area" reference="x_2335532_field_0_ufs_area" type="reference"/>
@@ -31,6 +62,9 @@
         </index>
         <index name="index4">
             <element name="service_connection"/>
+        </index>
+        <index name="index5">
+            <element name="street"/>
         </index>
     </element>
 </database>

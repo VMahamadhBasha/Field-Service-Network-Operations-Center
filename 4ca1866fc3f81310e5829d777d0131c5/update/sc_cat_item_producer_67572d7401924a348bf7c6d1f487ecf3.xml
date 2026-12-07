@@ -78,35 +78,162 @@
         <sc_ic_version/>
         <sc_template/>
         <script><![CDATA[
-(function() {
-
-    gs.info('========== FSNOC RP TEST: START ==========');
+(function executeProducerScript(current, producer) {
 
     try {
-        gs.info('FSNOC RP TEST: Calling FSNOCActiveDemoUser...');
+        gs.info('FSNOC: Utility Service Request submission started.');
 
-        var demoUserSI = new x_2335532_field_0.FSNOCActiveDemoUser();
+        // 1. Retrieve active Demo User details
+        var demoSI = new x_2335532_field_0.FSNOCActiveDemoUser();
+        var result = demoSI.getActiveDemoUserDetails();
 
-        var response = demoUserSI.getActiveDemoUserDetails();
-
-        gs.info('FSNOC RP TEST: Script Include called successfully.');
-
-        gs.info('FSNOC RP TEST: Response = ' + JSON.stringify(response));
-
-        if (response && response.success) {
-            gs.info('FSNOC RP TEST: Active Demo User = ' + response.user.user_id);
-            gs.info('FSNOC RP TEST: Demo User Role = ' + response.user.role);
-        } else {
-            gs.info('FSNOC RP TEST: Failed = ' + (response ? response.message : 'No response'));
+        if (!result || !result.success || !result.user) {
+            gs.addErrorMessage(
+                result ? result.message : 'Unable to retrieve active Demo User.'
+            );
+            current.setAbortAction(true);
+            return;
         }
 
+        var user = result.user;
+
+        // 2. Read submitted Record Producer variables
+        var category = producer.u_request_category.toString();
+        var subtype = producer.u_request_subtype.toString();
+        var description = producer.u_description.toString();
+
+        // 3. Common fields
+        current.setValue('userid', user.sys_id);
+        current.setValue('request_category', category);
+        current.setValue('request_subtype', subtype);
+        current.setValue('description', description);
+
+        // 4. New Connection
+        if (category === 'new_connection') {
+
+            var streetId = producer.u_street.toString();
+            var doorNumber = producer.u_door_number.toString();
+            var transformerId = producer.u_transformer.toString();
+
+            current.setValue('street', streetId);
+            current.setValue('door_number', doorNumber);
+            current.setValue('transformer', transformerId);
+            current.setValue('service_connection', '');
+
+            // Derive Area, Feeder and Substation from Transformer
+            if (transformerId) {
+                var network = demoSI.getNetworkDetails(transformerId);
+
+                if (!network.success) {
+                    gs.addErrorMessage(network.message);
+                    current.setAbortAction(true);
+                    return;
+                }
+
+                current.setValue('area', network.data.area_id);
+                current.setValue('feeder', network.data.feeder_id);
+                current.setValue('substation', network.data.substation_id);
+            }
+        }
+
+        // 5. Meter Fault
+        else if (category === 'meter_fault') {
+
+            var serviceConnectionId =
+                producer.u_service_connection.toString();
+
+            if (!serviceConnectionId) {
+                gs.addErrorMessage('Service Connection is required.');
+                current.setAbortAction(true);
+                return;
+            }
+
+            var connection =
+                demoSI.getServiceConnectionDetails(serviceConnectionId);
+
+            if (!connection.success) {
+                gs.addErrorMessage(connection.message);
+                current.setAbortAction(true);
+                return;
+            }
+
+            current.setValue('service_connection', serviceConnectionId);
+            current.setValue('street', connection.data.street_id);
+            current.setValue('door_number', connection.data.door_number);
+            current.setValue('transformer', connection.data.transformer_id);
+
+            if (connection.data.transformer_id) {
+                var networkDetails =
+                    demoSI.getNetworkDetails(connection.data.transformer_id);
+
+                if (!networkDetails.success) {
+                    gs.addErrorMessage(networkDetails.message);
+                    current.setAbortAction(true);
+                    return;
+                }
+
+                current.setValue('area', networkDetails.data.area_id);
+                current.setValue('feeder', networkDetails.data.feeder_id);
+                current.setValue('substation', networkDetails.data.substation_id);
+            }
+        }
+
+        // 6. Utility Maintenance
+        else if (category === 'utility_maintenance') {
+
+            var assetType = producer.u_asset_type.toString();
+
+            current.setValue('asset_type', assetType);
+            current.setValue('service_connection', '');
+            current.setValue('street', '');
+            current.setValue('door_number', '');
+
+            // Set only the selected asset reference
+            current.setValue('transformer', '');
+            current.setValue('feeder', '');
+            current.setValue('substation', '');
+
+            if (assetType === 'transformer') {
+                current.setValue(
+                    'transformer',
+                    producer.u_transformer.toString()
+                );
+            }
+            else if (assetType === 'feeder') {
+                current.setValue(
+                    'feeder',
+                    producer.u_feeder.toString()
+                );
+            }
+            else if (assetType === 'substation') {
+                current.setValue(
+                    'substation',
+                    producer.u_substation.toString()
+                );
+            }
+            else {
+                gs.addErrorMessage('Invalid Asset Type selected.');
+                current.setAbortAction(true);
+                return;
+            }
+        }
+
+        else {
+            gs.addErrorMessage('Invalid Request Category selected.');
+            current.setAbortAction(true);
+            return;
+        }
+
+        gs.info('FSNOC: Request fields populated successfully.');
+
     } catch (e) {
-        gs.error('FSNOC RP TEST: ERROR = ' + e.message);
+
+        gs.error('FSNOC Record Producer Error: ' + e.message);
+        gs.addErrorMessage('Unable to process your request. Please contact the administrator.');
+        current.setAbortAction(true);
     }
 
-    gs.info('========== FSNOC RP TEST: END ==========');
-
-})();
+})(current, producer);
 ]]></script>
         <secondary_owners/>
         <short_description>Submit a utility service request</short_description>
@@ -117,14 +244,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-06 07:01:28</sys_created_on>
         <sys_id>67572d7401924a348bf7c6d1f487ecf3</sys_id>
-        <sys_mod_count>24</sys_mod_count>
+        <sys_mod_count>25</sys_mod_count>
         <sys_name>FSNOC - Role Based Utility Service Request</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sc_cat_item_producer_67572d7401924a348bf7c6d1f487ecf3</sys_update_name>
-        <sys_updated_by>system</sys_updated_by>
-        <sys_updated_on>2026-12-06 17:37:54</sys_updated_on>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 17:45:47</sys_updated_on>
         <table_name>x_2335532_field_0_ufs_request</table_name>
         <taxonomy_topic/>
         <template/>
@@ -133,7 +260,7 @@
         <type>item</type>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>25</version>
+        <version>26</version>
         <view/>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
