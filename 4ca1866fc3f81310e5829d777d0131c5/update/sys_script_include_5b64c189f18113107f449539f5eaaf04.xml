@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2335532_field_0.FSNOCOutageProcessor</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>FSNOCOutageProcessor</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var FSNOCOutageProcessor = Class.create();
+
+FSNOCOutageProcessor.prototype = {
+
+    initialize: function() {},
+
+    processOutage: function(outageSysId) {
+
+        var outage = new GlideRecord('x_2335532_field_0_ufs_outage');
+
+        // Fetch the Outage record using sys_id
+        if (!outage.get(outageSysId)) {
+            gs.error('FSNOC: Outage not found: ' + outageSysId);
+            return;
+        }
+
+        // Prevent duplicate processing
+        if (outage.getValue('consolidated_request')) {
+            gs.info('FSNOC: Outage already linked to a Request.');
+            return;
+        }
+
+        var scope = outage.getValue('outage_scope');
+        var requestId = '';
+
+        // =====================================
+        // INDIVIDUAL OUTAGE
+        // =====================================
+
+        if (scope == 'individual') {
+
+            var serviceConnection = new GlideRecord(
+                'x_2335532_field_0_ufs_svc_conn'
+            );
+
+            if (!serviceConnection.get(
+                    outage.getValue('service_connection')
+                )) {
+                gs.error('FSNOC: Service Connection not found.');
+                return;
+            }
+
+            var customer = serviceConnection.getValue('customer');
+            var transformerId = serviceConnection.getValue('transformer');
+            var street = serviceConnection.getValue('street');
+            var doorNumber = serviceConnection.getValue('door_number');
+
+            var transformer = new GlideRecord(
+                'x_2335532_field_0_ufs_xfrmr'
+            );
+
+            if (!transformer.get(transformerId)) {
+                gs.error('FSNOC: Transformer not found.');
+                return;
+            }
+
+            var feederId = transformer.getValue('feeder');
+
+            var feeder = new GlideRecord(
+                'x_2335532_field_0_ufs_feeder'
+            );
+
+            if (!feeder.get(feederId)) {
+                gs.error('FSNOC: Feeder not found.');
+                return;
+            }
+
+            var substationId = feeder.getValue('substation');
+
+            var substation = new GlideRecord(
+                'x_2335532_field_0_ufs_substn'
+            );
+
+            if (!substation.get(substationId)) {
+                gs.error('FSNOC: Substation not found.');
+                return;
+            }
+
+            var areaId = substation.getValue('area');
+
+            var request = new GlideRecord(
+                'x_2335532_field_0_ufs_request'
+            );
+
+            request.initialize();
+
+            request.setValue('request_category', 'power_outage');
+            request.setValue(
+                'request_subtype',
+                outage.getValue('request_subtype')
+            );
+            request.setValue(
+                'description',
+                outage.getValue('description')
+            );
+            request.setValue('opened_by', customer);
+            request.setValue(
+                'service_connection',
+                outage.getValue('service_connection')
+            );
+            request.setValue('transformer', transformerId);
+            request.setValue('feeder', feederId);
+            request.setValue('substation', substationId);
+            request.setValue('area', areaId);
+            request.setValue('street', street);
+            request.setValue('door_number', doorNumber);
+            request.setValue('request_count', 1);
+            request.setValue('state', 1);
+
+            requestId = request.insert();
+
+            if (!requestId) {
+                gs.error('FSNOC: Individual Request creation failed.');
+                return;
+            }
+
+            gs.info(
+                'FSNOC: Individual Request created: ' +
+                request.getValue('number')
+            );
+        }
+
+        // =====================================
+        // LINE-GENERAL OUTAGE
+        // =====================================
+        else if (scope == 'line_general') {
+
+            var areaId = outage.getValue('area');
+
+            var existingRequest = new GlideRecord(
+                'x_2335532_field_0_ufs_request'
+            );
+
+            existingRequest.addQuery(
+                'request_category',
+                'power_outage'
+            );
+
+            existingRequest.addQuery('area', areaId);
+            existingRequest.addQuery('state', 'NOT IN', '9,10');
+            existingRequest.orderByDesc('sys_created_on');
+            existingRequest.setLimit(1);
+            existingRequest.query();
+
+            if (existingRequest.next()) {
+
+                var count = parseInt(
+                    existingRequest.getValue('request_count'), 10
+                ) || 0;
+
+                existingRequest.setValue('request_count', count + 1);
+                existingRequest.update();
+
+                requestId = existingRequest.getUniqueValue();
+
+                gs.info(
+                    'FSNOC: Existing Request updated: ' +
+                    existingRequest.getValue('number') +
+                    ', Count: ' + (count + 1)
+                );
+
+            } else {
+
+                var request = new GlideRecord(
+                    'x_2335532_field_0_ufs_request'
+                );
+
+                request.initialize();
+
+                request.setValue('request_category', 'power_outage');
+                request.setValue(
+                    'request_subtype',
+                    outage.getValue('request_subtype')
+                );
+                request.setValue(
+                    'description',
+                    outage.getValue('description')
+                );
+                request.setValue('area', areaId);
+                request.setValue('request_count', 1);
+                request.setValue('state', 1);
+
+                requestId = request.insert();
+
+                if (!requestId) {
+                    gs.error('FSNOC: Line-General Request creation failed.');
+                    return;
+                }
+
+                gs.info(
+                    'FSNOC: New Line-General Request created: ' +
+                    request.getValue('number')
+                );
+            }
+        } else {
+            gs.error('FSNOC: Unsupported outage scope: ' + scope);
+            return;
+        }
+
+        // =====================================
+        // LINK OUTAGE TO REQUEST
+        // =====================================
+
+        if (requestId) {
+
+            outage.setValue('consolidated_request', requestId);
+            outage.update();
+
+            gs.info(
+                'FSNOC: Outage ' +
+                outage.getValue('number') +
+                ' linked to Request successfully.'
+            );
+        }
+    },
+
+    type: 'FSNOCOutageProcessor'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 09:59:53</sys_created_on>
+        <sys_id>5b64c189f18113107f449539f5eaaf04</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>FSNOCOutageProcessor</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_script_include_5b64c189f18113107f449539f5eaaf04</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 10:29:34</sys_updated_on>
+    </sys_script_include>
+</record_update>

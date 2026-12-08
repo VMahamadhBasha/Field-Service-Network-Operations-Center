@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 05:41:17</sys_created_on>
+        <sys_id>5c031955094913107f4420f434c2fd07</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>global.x_2335532_field_0.Complaint Analysis Agent.x_2335532_field_0.ufs_crew_member</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_security_acl display_value="global.x_2335532_field_0.Complaint Analysis Agent">ca18568df1c153107f449539f5eaaffc</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_5c031955094913107f4420f434c2fd07</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 05:41:17</sys_updated_on>
+        <sys_user_role display_value="x_2335532_field_0.ufs_crew_member" name="x_2335532_field_0.ufs_crew_member">8e617d6321054d549269d18ff5dd58e5</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

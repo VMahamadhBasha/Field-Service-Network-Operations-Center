@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>&#13;
+.fsnoc-crew-dashboard {&#13;
+  min-height: 100vh;&#13;
+  padding: 30px;&#13;
+  background: #f1f5f9;&#13;
+  font-family: Arial, sans-serif;&#13;
+  color: #1e293b;&#13;
+}&#13;
+&#13;
+.crew-header {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: center;&#13;
+  flex-wrap: wrap;&#13;
+  gap: 15px;&#13;
+  padding: 25px 30px;&#13;
+  background: linear-gradient(120deg, #123456, #17618a);&#13;
+  color: #ffffff;&#13;
+  border-radius: 12px;&#13;
+  margin-bottom: 25px;&#13;
+}&#13;
+&#13;
+.crew-header h1 {&#13;
+  font-size: 28px;&#13;
+  font-weight: 700;&#13;
+  margin: 0 0 8px;&#13;
+  color: #ffffff;&#13;
+}&#13;
+&#13;
+.crew-header p {&#13;
+  margin: 0;&#13;
+  color: #dbeafe;&#13;
+  font-size: 14px;&#13;
+}&#13;
+&#13;
+.crew-badge {&#13;
+  background: #ffffff;&#13;
+  color: #17618a;&#13;
+  padding: 10px 18px;&#13;
+  border-radius: 20px;&#13;
+  font-size: 13px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.crew-welcome {&#13;
+  background: #ffffff;&#13;
+  padding: 22px 25px;&#13;
+  border-radius: 10px;&#13;
+  margin-bottom: 25px;&#13;
+  border-left: 5px solid #17618a;&#13;
+}&#13;
+&#13;
+.crew-welcome h2 {&#13;
+  margin: 0 0 10px;&#13;
+  color: #123456;&#13;
+  font-size: 21px;&#13;
+}&#13;
+&#13;
+.crew-welcome p {&#13;
+  margin: 0;&#13;
+  color: #64748b;&#13;
+  font-size: 14px;&#13;
+  line-height: 1.6;&#13;
+}&#13;
+&#13;
+.crew-stats {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(4, 1fr);&#13;
+  gap: 18px;&#13;
+  margin-bottom: 30px;&#13;
+}&#13;
+&#13;
+.crew-stat-card {&#13;
+  background: #ffffff;&#13;
+  padding: 22px;&#13;
+  border-radius: 10px;&#13;
+  border-bottom: 4px solid #17618a;&#13;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);&#13;
+}&#13;
+&#13;
+.crew-stat-card h3 {&#13;
+  margin: 0 0 15px;&#13;
+  color: #64748b;&#13;
+  font-size: 14px;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+.crew-stat-card p {&#13;
+  margin: 0;&#13;
+  color: #123456;&#13;
+  font-size: 30px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.crew-section h2 {&#13;
+  color: #123456;&#13;
+  font-size: 21px;&#13;
+  margin-bottom: 18px;&#13;
+}&#13;
+&#13;
+.crew-action-grid {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(2, 1fr);&#13;
+  gap: 18px;&#13;
+}&#13;
+&#13;
+.crew-action-card {&#13;
+  background: #ffffff;&#13;
+  padding: 22px;&#13;
+  border-radius: 10px;&#13;
+  border: 1px solid #e2e8f0;&#13;
+  transition: transform 0.2s, box-shadow 0.2s;&#13;
+}&#13;
+&#13;
+.crew-action-card:hover {&#13;
+  transform: translateY(-3px);&#13;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);&#13;
+}&#13;
+&#13;
+.crew-action-card h3 {&#13;
+  margin: 0 0 10px;&#13;
+  color: #17618a;&#13;
+  font-size: 17px;&#13;
+}&#13;
+&#13;
+.crew-action-card p {&#13;
+  margin: 0;&#13;
+  color: #64748b;&#13;
+  font-size: 14px;&#13;
+  line-height: 1.6;&#13;
+}&#13;
+&#13;
+@media (max-width: 768px) {&#13;
+  .crew-stats {&#13;
+    grid-template-columns: repeat(2, 1fr);&#13;
+  }&#13;
+&#13;
+  .crew-action-grid {&#13;
+    grid-template-columns: 1fr;&#13;
+  }&#13;
+&#13;
+  .fsnoc-crew-dashboard {&#13;
+    padding: 15px;&#13;
+  }&#13;
+}&#13;
+&#13;
+@media (max-width: 480px) {&#13;
+  .crew-stats {&#13;
+    grid-template-columns: 1fr;&#13;
+  }&#13;
+&#13;
+  .crew-header h1 {&#13;
+    font-size: 23px;&#13;
+  }&#13;
+}&#13;
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Dashboard for crew heads to monitor team tasks, assigned work orders and crew progress.</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>fsnoc_crew_dashboard_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>FSNOC Crew Dashboard Widget</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 14:28:20</sys_created_on>
+        <sys_id>6f914241f14153107f449539f5eaafe6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC Crew Dashboard Widget</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_6f914241f14153107f449539f5eaafe6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 14:28:20</sys_updated_on>
+        <template><![CDATA[
+<div class="fsnoc-crew-dashboard">
+
+  <div class="crew-header">
+    <div>
+      <h1>Crew Head Dashboard</h1>
+      <p>Field Service Network Operations Center</p>
+    </div>
+    <span class="crew-badge">Crew Head</span>
+  </div>
+
+  <div class="crew-welcome">
+    <h2>Welcome to Crew Management</h2>
+    <p>Monitor your crew members, assign work orders and track team progress.</p>
+  </div>
+
+  <div class="crew-stats">
+
+    <div class="crew-stat-card">
+      <h3>Total Crew Members</h3>
+      <p>12</p>
+    </div>
+
+    <div class="crew-stat-card">
+      <h3>Assigned Work Orders</h3>
+      <p>18</p>
+    </div>
+
+    <div class="crew-stat-card">
+      <h3>Pending Tasks</h3>
+      <p>06</p>
+    </div>
+
+    <div class="crew-stat-card">
+      <h3>Completed Tasks</h3>
+      <p>24</p>
+    </div>
+
+  </div>
+
+  <div class="crew-section">
+    <h2>Crew Operations</h2>
+
+    <div class="crew-action-grid">
+
+      <div class="crew-action-card">
+        <h3>Crew Members</h3>
+        <p>View your team members and their availability.</p>
+      </div>
+
+      <div class="crew-action-card">
+        <h3>Assign Work Orders</h3>
+        <p>Assign work orders to available crew members.</p>
+      </div>
+
+      <div class="crew-action-card">
+        <h3>Track Team Progress</h3>
+        <p>Monitor ongoing and completed field activities.</p>
+      </div>
+
+      <div class="crew-action-card">
+        <h3>Pending Approvals</h3>
+        <p>Review pending work updates and crew reports.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

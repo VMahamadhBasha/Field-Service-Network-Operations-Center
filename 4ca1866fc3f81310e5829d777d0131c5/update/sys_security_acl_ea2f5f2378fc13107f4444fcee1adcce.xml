@@ -9,7 +9,7 @@
         <decision_type>allow</decision_type>
         <description/>
         <local_or_existing>Existing</local_or_existing>
-        <name>global.x_2335532_field_0.FSNOC  Request Classification Agent</name>
+        <name>global.x_2335532_field_0.FSNOC Complaint Analysis Agent</name>
         <operation display_value="execute">execute</operation>
         <script/>
         <security_attribute/>
@@ -17,14 +17,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 05:24:18</sys_created_on>
         <sys_id>ea2f5f2378fc13107f4444fcee1adcce</sys_id>
-        <sys_mod_count>0</sys_mod_count>
-        <sys_name>global.x_2335532_field_0.FSNOC  Request Classification Agent</sys_name>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>global.x_2335532_field_0.FSNOC Complaint Analysis Agent</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sys_security_acl_ea2f5f2378fc13107f4444fcee1adcce</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 05:24:18</sys_updated_on>
+        <sys_updated_on>2026-12-07 16:00:18</sys_updated_on>
         <type display_value="gen_ai_agent">fc55e9f79f8222109570e67e8a0a1c34</type>
     </sys_security_acl>
 </record_update>

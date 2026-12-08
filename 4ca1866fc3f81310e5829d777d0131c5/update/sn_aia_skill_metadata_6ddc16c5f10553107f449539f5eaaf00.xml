@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_skill_metadata">
+    <sn_aia_skill_metadata action="INSERT_OR_UPDATE">
+        <description>Analyze FSNOC utility service requests and recommend an appropriate priority based on request category, subtype, complaint description, affected customers, infrastructure details, urgency, operational impact, and relevant historical complaints.
+
+Determine exactly one priority using the established FSNOC priority rules.
+
+The final result must be returned through the configured structured output field:
+
+priority_value
+
+The field must contain a string representing one of the following values:
+
+1 = Critical
+2 = High
+3 = Moderate
+4 = Low
+
+Return only the priority output object in the configured structured output.
+
+Required output format:
+
+{
+  "priority_value": "2"
+}
+
+Do not include additional output fields such as status, message, success, error, or explanation.
+
+Do not return the priority only in Thought, Observation, or natural-language text.</description>
+        <document_id>c5571e0df1c153107f449539f5eaaf4f</document_id>
+        <document_table>sn_aia_agent</document_table>
+        <internal_name>global.x_2335532_field_0.Complaint Analysis Agent</internal_name>
+        <name>Complaint Analysis Agent</name>
+        <sys_class_name>sn_aia_skill_metadata</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 16:25:23</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>6ddc16c5f10553107f449539f5eaaf00</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>Complaint Analysis Agent</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_skill_metadata_6ddc16c5f10553107f449539f5eaaf00</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 09:27:43</sys_updated_on>
+    </sn_aia_skill_metadata>
+</record_update>

@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>&#13;
+.fsnoc-requester-dashboard {&#13;
+  min-height: 100vh;&#13;
+  padding: 30px;&#13;
+  background: #f1f5f9;&#13;
+  font-family: Arial, sans-serif;&#13;
+  color: #1e293b;&#13;
+}&#13;
+&#13;
+.requester-header {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: center;&#13;
+  flex-wrap: wrap;&#13;
+  gap: 15px;&#13;
+  padding: 25px 30px;&#13;
+  background: linear-gradient(120deg, #102d4f, #17618a);&#13;
+  color: #ffffff;&#13;
+  border-radius: 12px;&#13;
+  margin-bottom: 25px;&#13;
+}&#13;
+&#13;
+.requester-header h1 {&#13;
+  font-size: 28px;&#13;
+  font-weight: 700;&#13;
+  margin: 0 0 8px;&#13;
+  color: #ffffff;&#13;
+}&#13;
+&#13;
+.requester-header p {&#13;
+  margin: 0;&#13;
+  color: #dbeafe;&#13;
+  font-size: 14px;&#13;
+}&#13;
+&#13;
+.requester-badge {&#13;
+  background: #ffffff;&#13;
+  color: #164e78;&#13;
+  padding: 10px 18px;&#13;
+  border-radius: 20px;&#13;
+  font-size: 13px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.requester-welcome {&#13;
+  background: #ffffff;&#13;
+  padding: 22px 25px;&#13;
+  border-radius: 10px;&#13;
+  margin-bottom: 25px;&#13;
+  border-left: 5px solid #1683b5;&#13;
+}&#13;
+&#13;
+.requester-welcome h2 {&#13;
+  margin: 0 0 10px;&#13;
+  color: #123456;&#13;
+  font-size: 21px;&#13;
+}&#13;
+&#13;
+.requester-welcome p {&#13;
+  margin: 0;&#13;
+  color: #64748b;&#13;
+  font-size: 14px;&#13;
+  line-height: 1.6;&#13;
+}&#13;
+&#13;
+.requester-stats {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(4, 1fr);&#13;
+  gap: 18px;&#13;
+  margin-bottom: 30px;&#13;
+}&#13;
+&#13;
+.requester-stat-card {&#13;
+  background: #ffffff;&#13;
+  padding: 22px;&#13;
+  border-radius: 10px;&#13;
+  border-bottom: 4px solid #1683b5;&#13;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);&#13;
+}&#13;
+&#13;
+.requester-stat-card h3 {&#13;
+  margin: 0 0 15px;&#13;
+  color: #64748b;&#13;
+  font-size: 14px;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+.requester-stat-card p {&#13;
+  margin: 0;&#13;
+  color: #123456;&#13;
+  font-size: 30px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.requester-section h2 {&#13;
+  color: #123456;&#13;
+  font-size: 21px;&#13;
+  margin-bottom: 18px;&#13;
+}&#13;
+&#13;
+.requester-action-grid {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(2, 1fr);&#13;
+  gap: 18px;&#13;
+}&#13;
+&#13;
+.requester-action-card {&#13;
+  background: #ffffff;&#13;
+  padding: 22px;&#13;
+  border-radius: 10px;&#13;
+  border: 1px solid #e2e8f0;&#13;
+  transition: transform 0.2s, box-shadow 0.2s;&#13;
+}&#13;
+&#13;
+.requester-action-card:hover {&#13;
+  transform: translateY(-3px);&#13;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);&#13;
+}&#13;
+&#13;
+.requester-action-card h3 {&#13;
+  margin: 0 0 10px;&#13;
+  color: #17618a;&#13;
+  font-size: 17px;&#13;
+}&#13;
+&#13;
+.requester-action-card p {&#13;
+  margin: 0;&#13;
+  color: #64748b;&#13;
+  font-size: 14px;&#13;
+  line-height: 1.6;&#13;
+}&#13;
+&#13;
+@media (max-width: 768px) {&#13;
+  .requester-stats {&#13;
+    grid-template-columns: repeat(2, 1fr);&#13;
+  }&#13;
+&#13;
+  .requester-action-grid {&#13;
+    grid-template-columns: 1fr;&#13;
+  }&#13;
+&#13;
+  .fsnoc-requester-dashboard {&#13;
+    padding: 15px;&#13;
+  }&#13;
+}&#13;
+&#13;
+@media (max-width: 480px) {&#13;
+  .requester-stats {&#13;
+    grid-template-columns: 1fr;&#13;
+  }&#13;
+&#13;
+  .requester-header h1 {&#13;
+    font-size: 23px;&#13;
+  }&#13;
+}&#13;
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Dashboard for requesters to submit new service requests and track their request status.</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>fsnoc_requester_dashboard_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>FSNOC Requester Dashboard Widget</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 14:38:10</sys_created_on>
+        <sys_id>93040e45f14153107f449539f5eaaf38</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC Requester Dashboard Widget</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_93040e45f14153107f449539f5eaaf38</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 14:38:10</sys_updated_on>
+        <template><![CDATA[
+<div class="fsnoc-requester-dashboard">
+
+  <div class="requester-header">
+    <div>
+      <h1>Requester Dashboard</h1>
+      <p>Field Service Network Operations Center</p>
+    </div>
+    <span class="requester-badge">Requester</span>
+  </div>
+
+  <div class="requester-welcome">
+    <h2>Welcome to FSNOC Services</h2>
+    <p>Submit electricity service requests, report power outages and track your request progress.</p>
+  </div>
+
+  <div class="requester-stats">
+
+    <div class="requester-stat-card">
+      <h3>Total Requests</h3>
+      <p>05</p>
+    </div>
+
+    <div class="requester-stat-card">
+      <h3>Pending Requests</h3>
+      <p>02</p>
+    </div>
+
+    <div class="requester-stat-card">
+      <h3>Approved Requests</h3>
+      <p>02</p>
+    </div>
+
+    <div class="requester-stat-card">
+      <h3>Completed Requests</h3>
+      <p>01</p>
+    </div>
+
+  </div>
+
+  <div class="requester-section">
+    <h2>My Services</h2>
+
+    <div class="requester-action-grid">
+
+      <div class="requester-action-card">
+        <h3>New Connection Request</h3>
+        <p>Apply for a new electricity connection for your home or business.</p>
+      </div>
+
+      <div class="requester-action-card">
+        <h3>Report Power Outage</h3>
+        <p>Report electricity interruptions in your service area.</p>
+      </div>
+
+      <div class="requester-action-card">
+        <h3>Track My Requests</h3>
+        <p>Check the current status of your submitted service requests.</p>
+      </div>
+
+      <div class="requester-action-card">
+        <h3>Service Connection Details</h3>
+        <p>View your registered electricity service connection information.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

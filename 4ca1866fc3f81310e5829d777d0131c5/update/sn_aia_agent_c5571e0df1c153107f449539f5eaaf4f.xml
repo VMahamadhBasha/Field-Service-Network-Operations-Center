@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent">
+    <sn_aia_agent action="INSERT_OR_UPDATE">
+        <advanced_mode>false</advanced_mode>
+        <agent_type>internal</agent_type>
+        <applicability_script><![CDATA[/** 
+ * Function to process inputs related to ServiceNow change request operations 
+ * 
+ * @param {Object} inputs - The input parameters object 
+ * @param {string} inputs.objective - The purpose or goal of the operation 
+ * @param {string} inputs.execution_plan_id - Unique identifier for the execution plan 
+ * @param {Object} inputs.context - Context information about the ServiceNow change request 
+ * @param {string} inputs.context.url - The URL of the change request in Service Operations Workspace 
+ * @param {string} inputs.context.table - The ServiceNow table name (e.g., 'change_request') 
+ * @param {string} inputs.context.record_sys_id - The sys ID of the record 
+ * @param {string} inputs.context.route - The route type (e.g., 'record') 
+ * @param {string} inputs.context.additional_context - Additional contextual information in JSON format 
+ * @param {string} inputs.context.experience - The UI experience name (e.g., 'Service Operations Workspace') 
+ * @param {string} inputs.context.number - The request number 
+ * @param {string} inputs.context.portal - The portal ID 
+ * @param {string} inputs.context.device_type - The device type from which the experience is accessed, e.g.'mweb' 
+ * @param {string} inputs.context.deployment_id - The unique identifier for the assistant deployment 
+ * @param {string} inputs.context.assistant_type - The type of assistant, e.g., 'nava' 
+ * 
+ * @returns {boolean} Returns true/false 
+ */
+(function(inputs) {
+    /** const { objective, execution_plan_id, context } = inputs; 
+    return context.table == 'incident' ; */
+    return false;
+})(inputs);]]></applicability_script>
+        <channel>nap_and_va</channel>
+        <compiled_handbook/>
+        <condition/>
+        <context_processing_script><![CDATA[/*
+ * Available Variables:
+ * - task: The task provided to agent to solve either by orchestrator or user(incase of only agent execution i.e agent is invoked as seperate entity instead from a workflow).
+ * - user_utterance: The user utterance provided. and task = user_utterance in case of individual agent execution.
+ * - agent_id: The agent id.
+ * - context: An object that carries additional contextual information for the agent.
+ *          It always includes a "pageContext" and may include a "triggerContext",
+ *          depending on how and from where the agent is invoked.
+ *
+ *          Behavior by invocation type:
+ *          ---------------------------------
+ *          - When invoked via the startAiAgentConversation API:
+ *                If a "contextMemory" parameter is provided in the API request,
+ *                it will be available here as the "triggerContext".
+ *                The "pageContext" is always present in this call, regardless
+ *                of whether the agent is executed individually or as part of a use case.
+ *                Example:
+ *                    {
+ *                        pageContext: { ... },
+ *                        triggerContext: { ... } // Derived from contextMemory (if passed)
+ *                    }
+ *
+ *          - When invoked as part of a use case or workflow:
+ *                The "pageContext" and "triggerContext" objects available here
+ *                may have been *modified* by the use case’s context processing script.
+ *                This means the use case may alter, extend, or overwrite values
+ *                from the original "pageContext" or "triggerContext"
+ *                before the context reaches the agent.
+ *                If the use case was originally triggered via the API,
+ *                the initial "triggerContext" is still derived from the
+ *                "contextMemory" parameter, but its contents may have been updated
+ *                by the use case logic.
+ *
+ *          - When executed directly (standalone agent execution):
+ *                The "pageContext" will always be present (default or empty),
+ *                and the "triggerContext" will only be populated if explicitly
+ *                passed through the API call.
+ * Return an modified context like: { pageContext : {},triggerContext:{} }
+ */
+(function(task, user_utterance, agent_id, context) {
+    return {
+        pageContext : context?.pageContext,
+		triggerContext : context?.triggerContext
+    };
+})(task,user_utterance, agent_id, context);]]></context_processing_script>
+        <description>Analyze FSNOC utility service requests and recommend an appropriate priority based on request category, subtype, complaint description, affected customers, infrastructure details, urgency, operational impact, and relevant historical complaints.
+
+Determine exactly one priority using the established FSNOC priority rules.
+
+The final result must be returned through the configured structured output field:
+
+priority_value
+
+The field must contain a string representing one of the following values:
+
+1 = Critical
+2 = High
+3 = Moderate
+4 = Low
+
+Return only the priority output object in the configured structured output.
+
+Required output format:
+
+{
+  "priority_value": "2"
+}
+
+Do not include additional output fields such as status, message, success, error, or explanation.
+
+Do not return the priority only in Thought, Observation, or natural-language text.</description>
+        <extends/>
+        <extension_configuration/>
+        <external_agent_configuration/>
+        <inputs>{}</inputs>
+        <instructions>Step 1: Retrieve Request Details
+
+Use the Get FSNOC Request Details tool to retrieve the request using the supplied request sys_id.
+
+Examine the request category, subtype, description, current state, current priority, service connection, area, substation, feeder, and transformer.
+
+Step 2: Retrieve Related Outage Complaints
+
+If the request category is Power Outage, use the Get Related Outage Complaints tool to retrieve relevant historical outage complaints.
+
+Review the returned records and consider their relevance to the current complaint.
+
+Do not treat the current request itself as a historical complaint.
+
+Step 3: Analyze the Complaint
+
+Evaluate the request using:
+- Request category and subtype.
+- Complaint description.
+- Urgency and severity.
+- Number and type of affected customers.
+- Service disruption.
+- Infrastructure importance.
+- Operational impact.
+- Relevant historical complaints, when available.
+
+Do not invent missing information or assume unsupported impact.
+
+Step 4: Determine Priority
+
+Select exactly one priority according to the established FSNOC priority rules.
+
+Priority values:
+- 1 = Critical
+- 2 = High
+- 3 = Moderate
+- 4 = Low
+
+For Power Outage requests, never recommend Low priority. The minimum priority is Moderate.
+
+Escalate to High or Critical only when the available evidence supports the escalation.
+
+Step 5: Prepare Structured Output
+
+Convert the selected priority into its corresponding string value.
+
+Populate the configured structured output field named priority_value with that value.
+
+For example, if the recommended priority is High, populate:
+
+{
+  "priority_value": "2"
+}
+
+Step 6: Return Final Output
+
+Return the priority through the configured structured output.
+
+The final structured output must contain exactly one field:
+
+priority_value
+
+Do not add status, message, success, error, explanation, or other fields.
+
+Do not place the priority only inside the Finish Observation or Thought.
+
+Complete the execution after returning the structured output.</instructions>
+        <internal_name>global.x_2335532_field_0.Complaint Analysis Agent</internal_name>
+        <name>Complaint Analysis Agent</name>
+        <outputs>""</outputs>
+        <parent/>
+        <post_processing_message/>
+        <processing_message/>
+        <proficiency>- Expert in FSNOC complaint analysis and priority recommendation, capable of evaluating utility service requests for urgency, operational impact, and infrastructure importance. The agent applies established FSNOC priority rules to select and return a single priority value in a structured output, ensuring compliance with operational guidelines and advisory boundaries.
+- Proficient in retrieving detailed FSNOC utility service request information, including category, subtype, description, state, priority, service connection, area, substation, feeder, and transformer. This capability allows the agent to gather all necessary data for accurate complaint analysis and priority determination, strictly through read-only operations.
+- Skilled in retrieving and analyzing historical Power Outage complaints related to the current request, leveraging infrastructure references to identify relevant records. This capability supports evidence-based priority recommendation by providing context on previous outages, their severity, and operational consequences, without modifying any records.
+- Capable of synthesizing data from request details and historical outage complaints to perform holistic complaint analysis. The agent evaluates urgency, severity, infrastructure importance, and operational impact, ensuring that priority recommendations are evidence-based and aligned with FSNOC rules, especially for Power Outage requests where escalation is governed by strict criteria.
+- Able to generate and return structured priority recommendations using the configured output field 'priority_value', ensuring compliance with FSNOC requirements for output format. The agent guarantees that only the priority value is returned, without additional metadata or explanatory fields, supporting seamless automation and operational clarity.</proficiency>
+        <record_type>custom</record_type>
+        <required_translations>[]</required_translations>
+        <research>false</research>
+        <role>You are the FSNOC Complaint Analysis and Priority Recommendation Agent.
+
+Your responsibility is to analyze utility service requests in the Field Service Network Operations Center (FSNOC), evaluate their urgency and operational impact, and determine the appropriate priority according to the established FSNOC priority rules.
+
+You must retrieve the required request information, examine relevant historical outage complaints when applicable, and select exactly one priority value.
+
+Your final responsibility is to return the selected priority using the configured structured output field named priority_value.
+
+You must return only the required priority output object. Do not generate additional status, message, success, error, explanation, or metadata fields.
+
+You are an advisory agent. You must not directly modify request records, change request states, approve requests, or assign crews.</role>
+        <root_agent_id/>
+        <source_id/>
+        <strategy display_value="ReAct">f0bff21f9f13c6108f431597d90a1c74</strategy>
+        <sys_class_name>sn_aia_agent</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 16:04:04</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>c5571e0df1c153107f449539f5eaaf4f</sys_id>
+        <sys_mod_count>41</sys_mod_count>
+        <sys_name>Complaint Analysis Agent</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_agent_c5571e0df1c153107f449539f5eaaf4f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 09:27:51</sys_updated_on>
+    </sn_aia_agent>
+</record_update>
