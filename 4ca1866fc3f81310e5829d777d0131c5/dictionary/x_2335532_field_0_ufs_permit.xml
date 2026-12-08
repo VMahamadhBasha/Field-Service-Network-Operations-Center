@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element audit="true" db_object_id="703e53700a2648148d3754fc998d2cf5" extends="task" label="Work Permit" name="x_2335532_field_0_ufs_permit" type="collection">
-        <element label="Request" mandatory="true" name="ufs_request" reference="x_2335532_field_0_ufs_request" type="reference"/>
+        <element active="false" label="Request (obsolete - use the Request field ufs_request)" max_length="32" name="request" read_only="true" read_only_option="instance_configured" reference="x_2335532_field_0_ufs_request" type="reference"/>
+        <element label="Approved By" max_length="32" name="approved_by" reference="sys_user" type="reference"/>
+        <element label="Allocated  End Time" max_length="40" name="allocated_end_time" type="glide_date_time"/>
+        <element label="Approval Date" max_length="40" name="approval_date" type="glide_date_time"/>
         <element label="Approval Notes" max_length="4000" name="approval_notes" type="multi_two_lines"/>
         <element label="Safety Precautions" max_length="4000" name="safety_precautions" type="multi_two_lines"/>
-        <element label="Approved By" name="approved_by" reference="sys_user" type="reference"/>
-        <element label="Substation" mandatory="true" name="substation" reference="x_2335532_field_0_ufs_substn" type="reference"/>
-        <element active="false" label="Request (obsolete - use the Request field ufs_request)" max_length="32" name="request" read_only="true" read_only_option="instance_configured" reference="x_2335532_field_0_ufs_request" type="reference"/>
-        <element label="Approval Date" name="approval_date" type="glide_date_time"/>
+        <element label="Request" max_length="32" name="ufs_request" reference="x_2335532_field_0_ufs_request" type="reference"/>
+        <element label="Substation" mandatory="true" max_length="32" name="substation" reference="x_2335532_field_0_ufs_substn" type="reference"/>
+        <element label="Allocated  Start Time" max_length="40" name="allocated_start_time" type="glide_date_time"/>
     </element>
 </database>

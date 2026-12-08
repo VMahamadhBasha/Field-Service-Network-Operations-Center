@@ -1,170 +1,254 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update>
     <sys_ui_section caption="New Section" section_id="d7e6f9f3787493107f4444fcee1adc27" sys_domain="global" table="x_2335532_field_0_ufs_permit" version="3" view="">
         <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>number</element>
+            <element>comments</element>
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 16:27:22</sys_created_on>
-            <sys_id>a7e6f9f3787493107f4444fcee1adcdd</sys_id>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>ffdc3b9d548513107f4445e0209fbc5c</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 16:27:22</sys_updated_on>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>priority</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>f7dc3b9d548513107f4445e0209fbc5d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>number</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>bfdc3b9d548513107f4445e0209fbc5d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>short_description</element>
-            <position>1</position>
+            <position>3</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 16:27:22</sys_created_on>
-            <sys_id>6be6f9f3787493107f4444fcee1adcde</sys_id>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>77dc3b9d548513107f4445e0209fbc5e</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 16:27:22</sys_updated_on>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>description</element>
-            <position>2</position>
+            <position>4</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 16:27:22</sys_created_on>
-            <sys_id>27e6f9f3787493107f4444fcee1adcdf</sys_id>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>3fdc3b9d548513107f4445e0209fbc5e</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 16:27:22</sys_updated_on>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>ufs_request</element>
-            <position>3</position>
+            <position>5</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 16:27:22</sys_created_on>
-            <sys_id>efe6f9f3787493107f4444fcee1adcdf</sys_id>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>f3dc3b9d548513107f4445e0209fbc5f</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 16:27:22</sys_updated_on>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>substation</element>
-            <position>4</position>
+            <position>6</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 16:27:22</sys_created_on>
-            <sys_id>abe6f9f3787493107f4444fcee1adce0</sys_id>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>bbdc3b9d548513107f4445e0209fbc5f</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 16:27:22</sys_updated_on>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>assignment_group</element>
-            <position>5</position>
+            <position>7</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 16:27:22</sys_created_on>
-            <sys_id>67e6f9f3787493107f4444fcee1adce1</sys_id>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>73dc3b9d548513107f4445e0209fbc60</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 16:27:22</sys_updated_on>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>assigned_to</element>
-            <position>6</position>
+            <position>8</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 16:27:22</sys_created_on>
-            <sys_id>23e6f9f3787493107f4444fcee1adce2</sys_id>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>3bdc3b9d548513107f4445e0209fbc60</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 16:27:22</sys_updated_on>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>state</element>
-            <position>7</position>
+            <position>9</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 16:27:22</sys_created_on>
-            <sys_id>ebe6f9f3787493107f4444fcee1adce2</sys_id>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>ffdc3b9d548513107f4445e0209fbc60</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 16:27:22</sys_updated_on>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>safety_precautions</element>
-            <position>8</position>
+            <position>10</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 16:27:22</sys_created_on>
-            <sys_id>a3e63df3787493107f4444fcee1adc15</sys_id>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>b7dc3b9d548513107f4445e0209fbc61</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 16:27:22</sys_updated_on>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>work_notes</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>7fdc3b9d548513107f4445e0209fbc61</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>approval_notes</element>
-            <position>9</position>
+            <position>12</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 16:27:22</sys_created_on>
-            <sys_id>6fe63df3787493107f4444fcee1adc15</sys_id>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>37dc3b9d548513107f4445e0209fbc62</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 16:27:22</sys_updated_on>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>approved_by</element>
-            <position>10</position>
+            <position>13</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 16:27:22</sys_created_on>
-            <sys_id>2be63df3787493107f4444fcee1adc16</sys_id>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>fbdc3b9d548513107f4445e0209fbc62</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 16:27:22</sys_updated_on>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>approval_date</element>
-            <position>11</position>
+            <position>14</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 16:27:22</sys_created_on>
-            <sys_id>e3e63df3787493107f4444fcee1adc17</sys_id>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>b3dc3b9d548513107f4445e0209fbc63</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 16:27:22</sys_updated_on>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>approval</element>
+            <position>15</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>7bdc3b9d548513107f4445e0209fbc63</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>allocated_end_time</element>
+            <position>16</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>33dc3b9d548513107f4445e0209fbc64</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>allocated_start_time</element>
+            <position>17</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-08 18:03:27</sys_created_on>
+            <sys_id>f7dc3b9d548513107f4445e0209fbc64</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="New Section" display_value="New Section" name="x_2335532_field_0_ufs_permit" sys_domain="global" view="Default view">d7e6f9f3787493107f4444fcee1adc27</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-08 18:03:27</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
