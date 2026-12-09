@@ -3,68 +3,66 @@
         <category>custom</category>
         <client_script><![CDATA[api.controller=function() {  /* widget controller */  var c = this;};]]></client_script>
         <controller_as>c</controller_as>
-        <css>.fsnoc-admin {&#13;
-  min-height: 100vh;&#13;
-  padding: 30px;&#13;
-  background: #f1f5f9;&#13;
+        <css>&#13;
+.fsnoc-admin {&#13;
+  max-width: 1250px;&#13;
+  margin: 25px auto;&#13;
+  padding: 25px;&#13;
   font-family: Arial, sans-serif;&#13;
-  color: #1e293b;&#13;
+  color: #26374a;&#13;
+  background: #f4f7fb;&#13;
 }&#13;
 &#13;
+/* Header */&#13;
 .admin-header {&#13;
   display: flex;&#13;
   justify-content: space-between;&#13;
   align-items: center;&#13;
   flex-wrap: wrap;&#13;
-  gap: 15px;&#13;
-  padding: 25px 30px;&#13;
-  background: linear-gradient(120deg, #102d4f, #17618a);&#13;
-  color: #ffffff;&#13;
+  background: #123b63;&#13;
+  color: white;&#13;
+  padding: 25px;&#13;
   border-radius: 12px;&#13;
-  margin-bottom: 25px;&#13;
+  margin-bottom: 22px;&#13;
 }&#13;
 &#13;
 .admin-header h1 {&#13;
-  font-size: 28px;&#13;
   margin: 0 0 8px;&#13;
-  font-weight: 700;&#13;
+  font-size: 28px;&#13;
+  color: white;&#13;
 }&#13;
 &#13;
 .admin-header p {&#13;
   margin: 0;&#13;
-  color: #dbeafe;&#13;
-  font-size: 14px;&#13;
+  color: #e0eaf4;&#13;
 }&#13;
 &#13;
 .admin-badge {&#13;
-  background: #ffffff;&#13;
-  color: #164e78;&#13;
-  padding: 10px 18px;&#13;
+  background: white;&#13;
+  color: #123b63;&#13;
+  padding: 9px 16px;&#13;
   border-radius: 20px;&#13;
-  font-size: 13px;&#13;
-  font-weight: 700;&#13;
+  font-weight: bold;&#13;
 }&#13;
 &#13;
+/* Welcome */&#13;
 .admin-welcome {&#13;
-  background: #ffffff;&#13;
-  padding: 22px 25px;&#13;
+  background: #e5f0fa;&#13;
+  padding: 22px;&#13;
   border-radius: 10px;&#13;
-  margin-bottom: 25px;&#13;
-  border-left: 5px solid #1683b5;&#13;
+  margin-bottom: 22px;&#13;
 }&#13;
 &#13;
 .admin-welcome h2 {&#13;
-  margin: 0 0 10px;&#13;
-  font-size: 21px;&#13;
-  color: #123456;&#13;
+  margin-top: 0;&#13;
+  color: #123b63;&#13;
 }&#13;
 &#13;
 .admin-welcome p {&#13;
-  margin: 0;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
+  margin-bottom: 0;&#13;
 }&#13;
 &#13;
+/* Summary Cards */&#13;
 .admin-stats {&#13;
   display: grid;&#13;
   grid-template-columns: repeat(4, 1fr);&#13;
@@ -73,76 +71,88 @@
 }&#13;
 &#13;
 .stat-card {&#13;
-  background: #ffffff;&#13;
+  background: white;&#13;
+  border: 1px solid #dce5ee;&#13;
+  border-left: 5px solid #1675b9;&#13;
   padding: 22px;&#13;
   border-radius: 10px;&#13;
-  border-bottom: 4px solid #1683b5;&#13;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);&#13;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);&#13;
 }&#13;
 &#13;
 .stat-card h3 {&#13;
-  margin: 0 0 15px;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
-  font-weight: 600;&#13;
+  font-size: 15px;&#13;
+  color: #536579;&#13;
+  margin: 0 0 12px;&#13;
 }&#13;
 &#13;
 .stat-card p {&#13;
-  margin: 0;&#13;
-  color: #123456;&#13;
   font-size: 30px;&#13;
-  font-weight: 700;&#13;
+  font-weight: bold;&#13;
+  color: #123b63;&#13;
+  margin: 0;&#13;
+}&#13;
+&#13;
+/* Dashboard Sections */&#13;
+.admin-section {&#13;
+  margin-top: 28px;&#13;
+  background: white;&#13;
+  padding: 22px;&#13;
+  border: 1px solid #dce5ee;&#13;
+  border-radius: 12px;&#13;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);&#13;
 }&#13;
 &#13;
 .admin-section h2 {&#13;
-  color: #123456;&#13;
+  color: #123b63;&#13;
   font-size: 21px;&#13;
-  margin-bottom: 18px;&#13;
+  margin: 0 0 15px;&#13;
 }&#13;
 &#13;
-.admin-actions {&#13;
-  display: grid;&#13;
-  grid-template-columns: repeat(2, 1fr);&#13;
-  gap: 18px;&#13;
+/* Tables */&#13;
+.monitor-table-wrapper {&#13;
+  width: 100%;&#13;
+  overflow-x: auto;&#13;
+  margin-top: 15px;&#13;
+  border-radius: 8px;&#13;
 }&#13;
 &#13;
-.action-card {&#13;
-  background: #ffffff;&#13;
-  padding: 22px;&#13;
-  border-radius: 10px;&#13;
-  border: 1px solid #e2e8f0;&#13;
-  transition: transform 0.2s, box-shadow 0.2s;&#13;
-}&#13;
-&#13;
-.action-card:hover {&#13;
-  transform: translateY(-3px);&#13;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);&#13;
-}&#13;
-&#13;
-.action-card h3 {&#13;
-  margin: 0 0 10px;&#13;
-  color: #17618a;&#13;
-  font-size: 17px;&#13;
-}&#13;
-&#13;
-.action-card p {&#13;
-  margin: 0;&#13;
-  color: #64748b;&#13;
+.monitor-table {&#13;
+  width: 100%;&#13;
+  border-collapse: collapse;&#13;
+  min-width: 650px;&#13;
   font-size: 14px;&#13;
-  line-height: 1.6;&#13;
 }&#13;
 &#13;
+.monitor-table th {&#13;
+  background: #123b63;&#13;
+  color: white;&#13;
+  padding: 14px 12px;&#13;
+  text-align: left;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+.monitor-table td {&#13;
+  padding: 13px 12px;&#13;
+  border-bottom: 1px solid #e8edf2;&#13;
+  color: #35465a;&#13;
+}&#13;
+&#13;
+.monitor-table tbody tr:nth-child(even) {&#13;
+  background: #f4f7fa;&#13;
+}&#13;
+&#13;
+.monitor-table tbody tr:hover {&#13;
+  background: #e5f0fa;&#13;
+}&#13;
+&#13;
+/* Responsive */&#13;
 @media (max-width: 768px) {&#13;
   .admin-stats {&#13;
     grid-template-columns: repeat(2, 1fr);&#13;
   }&#13;
 &#13;
-  .admin-actions {&#13;
-    grid-template-columns: 1fr;&#13;
-  }&#13;
-&#13;
   .fsnoc-admin {&#13;
-    padding: 15px;&#13;
+    padding: 12px;&#13;
   }&#13;
 }&#13;
 &#13;
@@ -150,11 +160,8 @@
   .admin-stats {&#13;
     grid-template-columns: 1fr;&#13;
   }&#13;
-&#13;
-  .admin-header h1 {&#13;
-    font-size: 23px;&#13;
-  }&#13;
-}</css>
+}&#13;
+</css>
         <data_table>sp_instance</data_table>
         <demo_data/>
         <description>Admin dashboard showing utility operations overview</description>
@@ -170,21 +177,132 @@
         <option_schema/>
         <public>false</public>
         <roles/>
-        <script><![CDATA[(function() {  /* populate the 'data' object */  /* e.g., data.table = $sp.getValue('table'); */})();]]></script>
+        <script><![CDATA[
+(function() {
+
+    // Helper: safely get a field's display value
+    function getField(gr, fields) {
+        for (var i = 0; i < fields.length; i++) {
+            if (gr.isValidField(fields[i])) {
+                return gr.getDisplayValue(fields[i]) || gr.getValue(fields[i]) || "-";
+            }
+        }
+        return "-";
+    }
+
+    // Helper: fetch records for dashboard tables
+    function getRecords(table, fields, filterField, filterValue) {
+        var result = [];
+        var gr = new GlideRecord(table);
+
+        if (filterField && filterValue) {
+            gr.addQuery(filterField, 'IN', filterValue);
+        }
+
+        gr.orderByDesc('sys_created_on');
+        gr.setLimit(10);
+        gr.query();
+
+        while (gr.next()) {
+            var record = {};
+
+            for (var key in fields) {
+                record[key] = getField(gr, fields[key]);
+            }
+
+            result.push(record);
+        }
+
+        return result;
+    }
+
+    // 1. Service Requests
+    var requestCount = new GlideRecord('x_2335532_field_0_ufs_request');
+    requestCount.query();
+    data.totalRequests = requestCount.getRowCount();
+
+    data.requests = getRecords(
+        'x_2335532_field_0_ufs_request',
+        {
+            number: ['number'],
+            category: ['request_category'],
+            priority: ['priority'],
+            area: ['area'],
+            state: ['state']
+        }
+    );
+
+    // 2. Outages
+    var outageCount = new GlideRecord('x_2335532_field_0_ufs_outage');
+    outageCount.query();
+    data.totalOutages = outageCount.getRowCount();
+
+    data.outages = getRecords(
+        'x_2335532_field_0_ufs_outage',
+        {
+            number: ['number'],
+            type: ['request_type'],
+            scope: ['outage_scope'],
+            area: ['area'],
+            request: ['consolidated_request']
+        }
+    );
+
+    // 3. Work Orders
+    var workCount = new GlideRecord('x_1966159_utilit_0_work_orders');
+    workCount.query();
+    data.totalWorkOrders = workCount.getRowCount();
+
+    data.workOrders = getRecords(
+        'x_1966159_utilit_0_work_orders',
+        {
+            number: ['number'],
+            priority: ['priority'],
+            state: ['state'],
+            assignedTo: ['assigned_to'],
+            description: ['short_description'],
+            taskType: ['task_type', 'sys_class_name']
+        }
+    );
+
+    // 4. Field Teams: Crew Members and Crew Heads only
+    var teamCount = new GlideRecord('x_2335532_field_0_fsnoc_demo_users');
+    teamCount.addQuery('role', 'IN', 'crew_member,crew_head');
+    teamCount.query();
+    data.fieldTeams = teamCount.getRowCount();
+
+    data.teams = getRecords(
+        'x_2335532_field_0_fsnoc_demo_users',
+        {
+            number: ['number'],
+            name: ['full_name'],
+            userId: ['user_id'],
+            role: ['role'],
+            active: ['active'],
+            user: ['user']
+        },
+        'role',
+        'crew_member,crew_head'
+    );
+
+})();
+]]></script>
         <servicenow>false</servicenow>
         <sys_class_name>sp_widget</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-05 11:19:27</sys_created_on>
         <sys_id>bf5fba98044953107f44d443ee80f5da</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>5</sys_mod_count>
         <sys_name>FSNOC Admin Dashboard Widget</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sp_widget_bf5fba98044953107f44d443ee80f5da</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-05 11:19:27</sys_updated_on>
-        <template><![CDATA[<div class="fsnoc-admin">
+        <sys_updated_on>2026-12-09 06:58:33</sys_updated_on>
+        <template><![CDATA[
+<div class="fsnoc-admin">
+
   <div class="admin-header">
     <div>
       <h1>Admin Dashboard</h1>
@@ -198,46 +316,166 @@
     <p>Monitor utility operations, service requests and field activities.</p>
   </div>
 
+  <!-- SUMMARY CARDS -->
   <div class="admin-stats">
+
     <div class="stat-card">
       <h3>Total Requests</h3>
-      <p>120</p>
+      <p>{{data.totalRequests}}</p>
     </div>
+
     <div class="stat-card">
-      <h3>Active Outages</h3>
-      <p>08</p>
+      <h3>Total Outages</h3>
+      <p>{{data.totalOutages}}</p>
     </div>
+
     <div class="stat-card">
       <h3>Work Orders</h3>
-      <p>35</p>
+      <p>{{data.totalWorkOrders}}</p>
     </div>
+
     <div class="stat-card">
       <h3>Field Teams</h3>
-      <p>12</p>
+      <p>{{data.fieldTeams}}</p>
+    </div>
+
+  </div>
+
+  <!-- SERVICE REQUESTS -->
+  <div class="admin-section">
+    <h2>Service Requests</h2>
+
+    <div class="monitor-table-wrapper">
+      <table class="monitor-table">
+        <thead>
+          <tr>
+            <th>Request Number</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Area</th>
+            <th>State</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr ng-repeat="r in data.requests">
+            <td>{{r.number}}</td>
+            <td>{{r.category}}</td>
+            <td>{{r.priority}}</td>
+            <td>{{r.area}}</td>
+            <td>{{r.state}}</td>
+          </tr>
+
+          <tr ng-if="!data.requests.length">
+            <td colspan="5">No service requests available.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
+  <!-- OUTAGE MANAGEMENT -->
   <div class="admin-section">
-    <h2>Administration</h2>
-    <div class="admin-actions">
-      <div class="action-card">
-        <h3>Service Requests</h3>
-        <p>Monitor and manage customer requests.</p>
-      </div>
-      <div class="action-card">
-        <h3>Outage Management</h3>
-        <p>View and monitor power outage activities.</p>
-      </div>
-      <div class="action-card">
-        <h3>Work Orders</h3>
-        <p>Track field service work orders.</p>
-      </div>
-      <div class="action-card">
-        <h3>Field Teams</h3>
-        <p>Monitor field team operations.</p>
-      </div>
+    <h2>Outage Management</h2>
+
+    <div class="monitor-table-wrapper">
+      <table class="monitor-table">
+        <thead>
+          <tr>
+            <th>Outage Number</th>
+            <th>Request Type</th>
+            <th>Outage Scope</th>
+            <th>Area</th>
+            <th>Related Request</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr ng-repeat="o in data.outages">
+            <td>{{o.number}}</td>
+            <td>{{o.type}}</td>
+            <td>{{o.scope}}</td>
+            <td>{{o.area}}</td>
+            <td>{{o.request}}</td>
+          </tr>
+
+          <tr ng-if="!data.outages.length">
+            <td colspan="5">No outage records available.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
-</div>]]></template>
+
+  <!-- WORK ORDERS -->
+  <div class="admin-section">
+    <h2>Work Orders</h2>
+
+    <div class="monitor-table-wrapper">
+      <table class="monitor-table">
+        <thead>
+          <tr>
+            <th>Number</th>
+            <th>Priority</th>
+            <th>State</th>
+            <th>Assigned To</th>
+            <th>Short Description</th>
+            <th>Task Type</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr ng-repeat="w in data.workOrders">
+            <td>{{w.number}}</td>
+            <td>{{w.priority}}</td>
+            <td>{{w.state}}</td>
+            <td>{{w.assignedTo}}</td>
+            <td>{{w.description}}</td>
+            <td>{{w.taskType}}</td>
+          </tr>
+
+          <tr ng-if="!data.workOrders.length">
+            <td colspan="6">No work orders available.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FIELD TEAMS -->
+  <div class="admin-section">
+    <h2>Field Teams</h2>
+
+    <div class="monitor-table-wrapper">
+      <table class="monitor-table">
+        <thead>
+          <tr>
+            <th>Number</th>
+            <th>Full Name</th>
+            <th>User ID</th>
+            <th>Role</th>
+            <th>Active Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr ng-repeat="t in data.teams">
+            <td>{{t.number}}</td>
+            <td>{{t.name}}</td>
+            <td>{{t.userId}}</td>
+            <td>{{t.role}}</td>
+            <td>{{t.active}}</td>
+          </tr>
+
+          <tr ng-if="!data.teams.length">
+            <td colspan="5">No field team members available.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+]]></template>
     </sp_widget>
 </record_update>

@@ -16,7 +16,7 @@
         <flow_priority>MEDIUM</flow_priority>
         <generation_source/>
         <internal_name>fsnoc__work_permit_approval</internal_name>
-        <label_cache>[{"name":"93f6f37c-763d-4cf5-9157-cb795b6c4821.Record.priority","label":"1➛Request Record➛Priority","reference":"","reference_display":"Priority","type":"choice","base_type":"choice","parent_table_name":"x_2335532_field_0_ufs_request","column_name":"priority","choices":[{"label":"-- None --","sequence":-1.0,"used":false,"reference":false,"image":"","rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"sequence":1.0,"used":false,"label":"1 - Critical","reference":false,"image":"","rawLabel":"1 - Critical","selected":false,"missing":false,"value":"1","parameters":{"name":"task","dependent_values":[""],"dependent_values_map":{"":"1 - Critical"}}},{"sequence":2.0,"used":false,"label":"2 - High","reference":false,"image":"","rawLabel":"2 - High","selected":false,"missing":false,"value":"2","parameters":{"name":"task","dependent_values":[""],"dependent_values_map":{"":"2 - High"}}},{"sequence":3.0,"used":false,"label":"3 - Moderate","reference":false,"image":"","rawLabel":"3 - Moderate","selected":false,"missing":false,"value":"3","parameters":{"name":"task","dependent_values":[""],"dependent_values_map":{"":"3 - Moderate"}}},{"sequence":4.0,"used":false,"label":"4 - Low","reference":false,"image":"","rawLabel":"4 - Low","selected":false,"missing":false,"value":"4","parameters":{"name":"task","dependent_values":[""],"dependent_values_map":{"":"4 - Low"}}},{"sequence":5.0,"used":false,"label":"5 - Planning","reference":false,"image":"","rawLabel":"5 - Planning","selected":false,"missing":false,"value":"5","parameters":{"name":"task","dependent_values":[""],"dependent_values_map":{"":"5 - Planning"}}}],"usedInstances":{"d5dbc527-cfb7-4abf-b224-7e7d4995b5cd":["priority"]}},{"name":"d5dbc527-cfb7-4abf-b224-7e7d4995b5cd.record.sys_id","label":"2 - Create Record➛Work Permit Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_2335532_field_0_ufs_permit","column_name":"sys_id","choices":[{"order":0.0}],"usedInstances":{"6eb052ec-0cf6-47af-b23f-76ad5628d632":["conditions"],"71758553-08ff-44be-a736-5e8ea4bad69c":["work_permit"]}},{"name":"ec6143f4-30bd-4881-8417-16319e4102d7.record.assigned_to","label":"6 - Update Record➛Work Permit Record➛Assigned to","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"x_2335532_field_0_ufs_permit","column_name":"assigned_to","choices":[{"order":0.0}],"usedInstances":{}},{"name":"ec6143f4-30bd-4881-8417-16319e4102d7.record","label":"6 - Update Record➛Work Permit Record","reference":"x_2335532_field_0_ufs_permit","reference_display":"Work Permit","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"subflow.request.sys_id","label":"Input➛Request➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_2335532_field_0_ufs_request","column_name":"sys_id","usedInstances":{"146145af-51fd-4123-becb-067091b65055":["conditions"],"93f6f37c-763d-4cf5-9157-cb795b6c4821":["conditions"],"1787737a-b0e0-4111-987c-5520a3d11c79":["ufs_request"]}},{"name":"subflow.request.substation","label":"Input➛Request➛Substation","reference":"x_2335532_field_0_ufs_substn","reference_display":"Substation","type":"reference","base_type":"reference","parent_table_name":"x_2335532_field_0_ufs_request","column_name":"substation","usedInstances":{"1787737a-b0e0-4111-987c-5520a3d11c79":["substation"]}},{"name":"5f74d605-bb5d-459b-829f-4c0b00603492.approval_state","label":"7 - Ask For Approval➛Approval State","reference_display":"Approval State","type":"choice","base_type":"choice","choices":[{"label":"-- None --","value":"","order":0.0},{"label":"Not Yet Requested","value":"not requested","order":1.0},{"label":"Requested","value":"requested","order":2.0},{"label":"Approved","value":"approved","order":3.0},{"label":"Rejected","value":"rejected","order":4.0},{"label":"Cancelled","value":"cancelled","order":5.0},{"label":"No Longer Required","value":"not_required","order":6.0},{"label":"Skipped","value":"skipped","order":7.0}],"usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"undefined","label":"13 - Assign Subflow Outputs","type":"ASSIGNSUBFLOWOUTPUTS","base_type":"ASSIGNSUBFLOWOUTPUTS","usedInstances":{},"attributes":{}},{"name":"93f6f37c-763d-4cf5-9157-cb795b6c4821.Record.substation.sys_id","label":"1➛Request Record➛Substation➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_2335532_field_0_ufs_substn","column_name":"sys_id","choices":[{"order":0.0}],"usedInstances":{"d40e3537-1462-453f-9c43-648d88c50ffd":[null,"conditions"]}},{"name":"93f6f37c-763d-4cf5-9157-cb795b6c4821.Record.description","label":"1➛Request Record➛Description","reference":"","reference_display":"Description","type":"string","base_type":"string","parent_table_name":"x_2335532_field_0_ufs_request","column_name":"description","choices":[{"order":0.0}],"usedInstances":{"d5dbc527-cfb7-4abf-b224-7e7d4995b5cd":["description"]}},{"name":"979239b0-d707-4f1a-a8bd-900ccce71dab.state","label":"7➛State","reference_display":"State","type":"choice","base_type":"choice","choices":[{"order":0.0}],"usedInstances":{},"attributes":{"uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"choice","uiUniqueId":"2e334039-7a20-4ead-9148-909988f1a7e4"}},{"name":"ef143c3a-dbca-4e1e-9392-921ce4af6d42.record","label":"8 - Update Record➛Work Permit Record","reference":"x_2335532_field_0_ufs_permit","reference_display":"Work Permit","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"subflow.request","label":"Input➛Request","reference":"x_2335532_field_0_ufs_request","reference_display":"Request","type":"reference","base_type":"reference","usedInstances":{"78a9e2cc-4b2c-4478-b99d-312ab6ed3872":[null],"1787737a-b0e0-4111-987c-5520a3d11c79":["ufs_request"]},"attributes":{"sourceUiUniqueId":"","sourceType":"","sourceId":"","uiUniqueId":"26e5553e-b96e-4291-81e6-bc10d0330d58","uiTypeLabel":"Reference"}},{"name":"146145af-51fd-4123-becb-067091b65055.Record","label":"3 - Look Up Record➛Request Record","reference":"x_2335532_field_0_ufs_request","reference_display":"Request","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"d40e3537-1462-453f-9c43-648d88c50ffd.Record.incharge","label":"5➛Substation Record➛In-charge","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"x_2335532_field_0_ufs_substn","column_name":"incharge","choices":[{"order":0.0}],"usedInstances":{}},{"name":"d5dbc527-cfb7-4abf-b224-7e7d4995b5cd.record","label":"2 - Create Record➛Work Permit Record","reference":"x_2335532_field_0_ufs_permit","reference_display":"Work Permit","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"93f6f37c-763d-4cf5-9157-cb795b6c4821.Record.substation","label":"1➛Request Record➛Substation","reference":"x_2335532_field_0_ufs_substn","reference_display":"Substation","type":"reference","base_type":"reference","parent_table_name":"x_2335532_field_0_ufs_request","column_name":"substation","choices":[{"order":0.0}],"usedInstances":{"d5dbc527-cfb7-4abf-b224-7e7d4995b5cd":["substation"]}},{"name":"93f6f37c-763d-4cf5-9157-cb795b6c4821.Record.short_description","label":"1➛Request Record➛Short description","reference":"","reference_display":"Short description","type":"string","base_type":"string","parent_table_name":"x_2335532_field_0_ufs_request","column_name":"short_description","choices":[{"order":0.0}],"usedInstances":{"d5dbc527-cfb7-4abf-b224-7e7d4995b5cd":["short_description"]}}]</label_cache>
+        <label_cache>[{"name":"93f6f37c-763d-4cf5-9157-cb795b6c4821.Record.short_description","label":"1➛Request Record➛Short description","reference":"","reference_display":"Short description","type":"string","base_type":"string","parent_table_name":"x_2335532_field_0_ufs_request","column_name":"short_description","choices":[{"order":0.0}],"usedInstances":{"d5dbc527-cfb7-4abf-b224-7e7d4995b5cd":["short_description"]},"attributes":null},{"name":"93f6f37c-763d-4cf5-9157-cb795b6c4821.Record.substation","label":"1➛Request Record➛Substation","reference":"x_2335532_field_0_ufs_substn","reference_display":"Substation","type":"reference","base_type":"reference","parent_table_name":"x_2335532_field_0_ufs_request","column_name":"substation","choices":[{"order":0.0}],"usedInstances":{"d5dbc527-cfb7-4abf-b224-7e7d4995b5cd":["substation"]},"attributes":null},{"name":"d5dbc527-cfb7-4abf-b224-7e7d4995b5cd.record","label":"2 - Create Record➛Work Permit Record","reference":"x_2335532_field_0_ufs_permit","reference_display":"Work Permit","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"d40e3537-1462-453f-9c43-648d88c50ffd.Record.incharge","label":"5➛Substation Record➛In-charge","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"x_2335532_field_0_ufs_substn","column_name":"incharge","choices":[{"order":0.0}],"usedInstances":{},"attributes":null},{"name":"6eb052ec-0cf6-47af-b23f-76ad5628d632.Record","label":"9➛Work Permit Record","reference":"x_2335532_field_0_ufs_permit","reference_display":"Work Permit Record","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"146145af-51fd-4123-becb-067091b65055.Record","label":"3 - Look Up Record➛Request Record","reference":"x_2335532_field_0_ufs_request","reference_display":"Request","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"subflow.request","label":"Input➛Request","reference":"x_2335532_field_0_ufs_request","reference_display":"Request","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{"78a9e2cc-4b2c-4478-b99d-312ab6ed3872":[null],"1787737a-b0e0-4111-987c-5520a3d11c79":["ufs_request"]},"attributes":{"sourceUiUniqueId":"","sourceType":"","sourceId":"","uiUniqueId":"26e5553e-b96e-4291-81e6-bc10d0330d58","uiTypeLabel":"Reference"}},{"name":"979239b0-d707-4f1a-a8bd-900ccce71dab.state","label":"7➛State","reference":null,"reference_display":"State","type":"choice","base_type":"choice","parent_table_name":null,"column_name":null,"choices":[{"order":0.0}],"usedInstances":{},"attributes":{"uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"choice","uiUniqueId":"2e334039-7a20-4ead-9148-909988f1a7e4"}},{"name":"ef143c3a-dbca-4e1e-9392-921ce4af6d42.record","label":"8 - Update Record➛Work Permit Record","reference":"x_2335532_field_0_ufs_permit","reference_display":"Work Permit","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"93f6f37c-763d-4cf5-9157-cb795b6c4821.Record.description","label":"1➛Request Record➛Description","reference":"","reference_display":"Description","type":"string","base_type":"string","parent_table_name":"x_2335532_field_0_ufs_request","column_name":"description","choices":[{"order":0.0}],"usedInstances":{"d5dbc527-cfb7-4abf-b224-7e7d4995b5cd":["description"]},"attributes":null},{"name":"93f6f37c-763d-4cf5-9157-cb795b6c4821.Record.substation.sys_id","label":"1➛Request Record➛Substation➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_2335532_field_0_ufs_substn","column_name":"sys_id","choices":[{"order":0.0}],"usedInstances":{"d40e3537-1462-453f-9c43-648d88c50ffd":[null,"conditions"]},"attributes":null},{"name":"undefined","label":"13 - Assign Subflow Outputs","reference":null,"reference_display":null,"type":"END","base_type":"END","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{},"attributes":{}},{"name":"5f74d605-bb5d-459b-829f-4c0b00603492.approval_state","label":"7 - Ask For Approval➛Approval State","reference":null,"reference_display":"Approval State","type":"choice","base_type":"choice","parent_table_name":null,"column_name":null,"choices":[{"label":"-- None --","value":"","order":0.0},{"label":"Not Yet Requested","value":"not requested","order":1.0},{"label":"Requested","value":"requested","order":2.0},{"label":"Approved","value":"approved","order":3.0},{"label":"Rejected","value":"rejected","order":4.0},{"label":"Cancelled","value":"cancelled","order":5.0},{"label":"No Longer Required","value":"not_required","order":6.0},{"label":"Skipped","value":"skipped","order":7.0}],"usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"subflow.request.substation","label":"Input➛Request➛Substation","reference":"x_2335532_field_0_ufs_substn","reference_display":"Substation","type":"reference","base_type":"reference","parent_table_name":"x_2335532_field_0_ufs_request","column_name":"substation","choices":null,"usedInstances":{"1787737a-b0e0-4111-987c-5520a3d11c79":["substation"]},"attributes":null},{"name":"subflow.request.sys_id","label":"Input➛Request➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_2335532_field_0_ufs_request","column_name":"sys_id","choices":null,"usedInstances":{"146145af-51fd-4123-becb-067091b65055":["conditions"],"93f6f37c-763d-4cf5-9157-cb795b6c4821":["conditions"],"1787737a-b0e0-4111-987c-5520a3d11c79":["ufs_request"]},"attributes":null},{"name":"ec6143f4-30bd-4881-8417-16319e4102d7.record","label":"6 - Update Record➛Work Permit Record","reference":"x_2335532_field_0_ufs_permit","reference_display":"Work Permit","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"ec6143f4-30bd-4881-8417-16319e4102d7.record.assigned_to","label":"6 - Update Record➛Work Permit Record➛Assigned to","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"x_2335532_field_0_ufs_permit","column_name":"assigned_to","choices":[{"order":0.0}],"usedInstances":{},"attributes":null},{"name":"d5dbc527-cfb7-4abf-b224-7e7d4995b5cd.record.sys_id","label":"2 - Create Record➛Work Permit Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_2335532_field_0_ufs_permit","column_name":"sys_id","choices":[{"order":0.0}],"usedInstances":{"6eb052ec-0cf6-47af-b23f-76ad5628d632":["conditions"],"71758553-08ff-44be-a736-5e8ea4bad69c":["work_permit"]},"attributes":null},{"name":"93f6f37c-763d-4cf5-9157-cb795b6c4821.Record.priority","label":"1➛Request Record➛Priority","reference":"","reference_display":"Priority","type":"choice","base_type":"choice","parent_table_name":"x_2335532_field_0_ufs_request","column_name":"priority","choices":[{"label":"-- None --","sequence":-1.0,"used":false,"reference":false,"image":"","rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"sequence":1.0,"used":false,"label":"1 - Critical","reference":false,"image":"","rawLabel":"1 - Critical","selected":false,"missing":false,"value":"1","parameters":{"name":"task","dependent_values":[""],"dependent_values_map":{"":"1 - Critical"}}},{"sequence":2.0,"used":false,"label":"2 - High","reference":false,"image":"","rawLabel":"2 - High","selected":false,"missing":false,"value":"2","parameters":{"name":"task","dependent_values":[""],"dependent_values_map":{"":"2 - High"}}},{"sequence":3.0,"used":false,"label":"3 - Moderate","reference":false,"image":"","rawLabel":"3 - Moderate","selected":false,"missing":false,"value":"3","parameters":{"name":"task","dependent_values":[""],"dependent_values_map":{"":"3 - Moderate"}}},{"sequence":4.0,"used":false,"label":"4 - Low","reference":false,"image":"","rawLabel":"4 - Low","selected":false,"missing":false,"value":"4","parameters":{"name":"task","dependent_values":[""],"dependent_values_map":{"":"4 - Low"}}},{"sequence":5.0,"used":false,"label":"5 - Planning","reference":false,"image":"","rawLabel":"5 - Planning","selected":false,"missing":false,"value":"5","parameters":{"name":"task","dependent_values":[""],"dependent_values_map":{"":"5 - Planning"}}}],"usedInstances":{"d5dbc527-cfb7-4abf-b224-7e7d4995b5cd":["priority"]},"attributes":null}]</label_cache>
         <master_snapshot>b0797b95548513107f4445e0209fbc72</master_snapshot>
         <master_snapshot_digest/>
         <name>FSNOC - Work Permit Approval</name>
@@ -29,7 +29,7 @@
         <sc_callable>false</sc_callable>
         <show_draft_actions>false</show_draft_actions>
         <show_triggered_flows>false</show_triggered_flows>
-        <status>published</status>
+        <status>draft</status>
         <substatus/>
         <sys_class_name>sys_hub_flow</sys_class_name>
         <sys_created_by>admin</sys_created_by>
@@ -37,7 +37,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>5c6cea11094953107f4420f434c2fd6f</sys_id>
-        <sys_mod_count>71</sys_mod_count>
+        <sys_mod_count>80</sys_mod_count>
         <sys_name>FSNOC - Work Permit Approval</sys_name>
         <sys_overrides/>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
@@ -45,11 +45,11 @@
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sys_hub_flow_5c6cea11094953107f4420f434c2fd6f</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-08 17:48:31</sys_updated_on>
+        <sys_updated_on>2026-12-09 06:39:27</sys_updated_on>
         <type>subflow</type>
         <updation_source/>
         <version>2</version>
-        <version_record>2179bb95548513107f4445e0209fbcad</version_record>
+        <version_record>88e9e62d6c0513107f445255795121b6</version_record>
     </sys_hub_flow>
     <sys_translated_text action="delete_multiple" query="documentkey=5c6cea11094953107f4420f434c2fd6f"/>
     <sys_variable_value action="delete_multiple" query="document_key=5c6cea11094953107f4420f434c2fd6f"/>
@@ -243,7 +243,55 @@
     <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=9864ff99544513107f4445e0209fbccb"/>
     <sys_hub_alias_mapping action="delete_multiple" query="source_id=5c6cea11094953107f4420f434c2fd6f"/>
     <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=5c6cea11094953107f4420f434c2fd6f"/>
-    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=5c6cea11094953107f4420f434c2fd6f^sys_idNOT IN453dafd9540513107f4445e0209fbc18,c46de31d540513107f4445e0209fbce9,2fbf6751544513107f4445e0209fbc7f,2c30f391544513107f4445e0209fbcc8,bd137719544513107f4445e0209fbce7,0397fb91548513107f4445e0209fbc56,27c773d1548513107f4445e0209fbcd3,a043bb19544513107f4445e0209fbcfd,76837759544513107f4445e0209fbc9a"/>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=5c6cea11094953107f4420f434c2fd6f^sys_idNOT IN5389e6a96c0513107f4452557951213a,9eb9a22d6c0513107f44525579512104,453dafd9540513107f4445e0209fbc18,c46de31d540513107f4445e0209fbce9,2fbf6751544513107f4445e0209fbc7f,2c30f391544513107f4445e0209fbcc8,bd137719544513107f4445e0209fbce7,0397fb91548513107f4445e0209fbc56,27c773d1548513107f4445e0209fbcd3,a043bb19544513107f4445e0209fbcfd,76837759544513107f4445e0209fbc9a"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="FSNOC - Work Permit Approval">5c6cea11094953107f4420f434c2fd6f</flow>
+        <generation_source/>
+        <order>12</order>
+        <parent_ui_id>2ec4d2d5-884c-4943-a644-5693482d07d8</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 06:37:54</sys_created_on>
+        <sys_id>5389e6a96c0513107f4452557951213a</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 06:38:25</sys_updated_on>
+        <ui_id>163252b0-287d-4f08-9bf0-8c8c69ed6dd6</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Ty07bQBT9lWjWSeRHYiC7iihSJQpVQHRBkXU9c52MOn50ZgykUf691/Y4SQNFQWJRpHp3n3Pu8Tl3ayYFm7ARCs8/8yMe+mEYeF5wOvKTKEz8QISA6LM+yyFD6tTICy0ofgBV1Yn1OsLEGwfIBx5Po8HoBNJBEoTp4CQCMY6CUxGFwXDezG02NCmkKRWsbt0CyvClVEJjziZ3931Wgqa3LGo2WR+UjgWrIEFFrfMO7SF6uyrrWBS8yjC3seySF25y6iq9z1Oq0FANx/f6DJ8s5gIJSArKYJ9lkAuwhV6xidUVJTSCuMrVatuxlLltD83gychf9PLIq/tSpMu4I2Ebxo6gNp1OwcI1bea20lu+CsnRtJwITKFS9nw/1zZclVYWeTtiIVHddKGqLL9sGWHbBXv/ozIEAsv6zhp5e1Z6vSwe5x3ImcwbStyJquCgthFYq2VS2RrOmqHChuMMylLmi7jUxYNshglKNlwoCoapKh7pTSMX+RB4jXtIrMJwRvlpk74FLesjvtAaGt70mVmZcwXG7E4hDuOfVY2kPcydEDcsNBTEjRLqYa5laT/RUw/ogG/6zg5e8KrCcCeoxgVmzw7GgsXvleeFYvRc6wfVt+n+CFSd7mcSlTAvwHS6t5gRLItxC/tP6d+4Yu/WFbfqfzf5+5HXfP9N8O+aIBm/Jjd+tlPX3s6dEZ7iIAzH4zCI01qMsRdXqYkJdCbtc2N8K/SP3teu+DZfHAG088VNI4CXgXfWOMxd7M/2LtuCs8T43Rxx+pG84M748Gb4mwXufwPFEMw8GAkAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=5389e6a96c0513107f4452557951213a"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="FSNOC - Work Permit Approval">5c6cea11094953107f4420f434c2fd6f</flow>
+        <generation_source/>
+        <order>16</order>
+        <parent_ui_id>ac72fae0-c0b8-4dc4-a2c4-5ed3ac28478b</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 06:38:39</sys_created_on>
+        <sys_id>9eb9a22d6c0513107f44525579512104</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 06:39:05</sys_updated_on>
+        <ui_id>96455676-ef4b-43fa-b3cc-aa3c62c44a87</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Ty07bQBT9lWjWSeRHbCC7igipEoUKEF1QZF3PXCejjh+dGQNplH/vtT1O0kBRkFgUqd7d55x7fM7diknBpmyCwvNP/JiHfhgGnhccT/w0DlM/ECEg+mzICsiROjXyUguKH0DVTWK1ijH1ogD5yONZPJocQTZKgzAbHcUgojg4FnEYjK/aufWaJoU0lYLlrVtAGb6QSmgs2PTufsgq0PSWRc2mq73SoWAVpKio9apHu4/eLqsmFiWvcyxsIvvkuZucucrg84wqNNTA8b0hwyeLhUACkoEyOGQ5FAJsqZdsanVNCY0gLgu13HQsZGG7Q3N4MvIXvTzxmr4M6TLuSNiEiSOoS2czsHBNm7mt9YavUnI0HScCM6iVPd3NdQ2XlZVl0Y1YSFU/Xao6Ly46Rthmwc7/qA2BwKq5s0HenZVdL8rHqx7kmSxaStyJquSgNhFYq2Va2wbOiqHCluMcqkoW86TS5YNshwlKPp4rCsaZKh/pTSPnxRh4g3tMrML4jPKzNn0LWjZHfKE1NLweMrM0pwqM2Z5CHCY/6wZJd5g7IWlZaClIWiU0w1zLyn6ipx7QAV8PnR284FWF4VZQrQvMjh2MBYvfa88LRfRc63vVt+n+AFS97s8kKmFegOl0bzEnWBaTDvaf0r9xxcGtK27U/27y92Ov/f6b4N81QRq9Jjd+slXXzs6tEZ6SIAyjKAySrBFj4iV1ZhICnUv73BjfSv1j8LUvvs0XBwDtfXHTCuBl4L019nPnu7ODi67gLBG9myOOP5IX3Bkf3gx/s8D9b3nZJocYCQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=9eb9a22d6c0513107f44525579512104"/>
     <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
         <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
         <action_type_parent/>
@@ -461,7 +509,61 @@
     </sys_hub_action_instance_v2>
     <sys_hub_alias_mapping action="delete_multiple" query="source_id=76837759544513107f4445e0209fbc9a"/>
     <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=5c6cea11094953107f4420f434c2fd6f"/>
-    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=5c6cea11094953107f4420f434c2fd6f^sys_idNOT IN0bc43fd9544513107f4445e0209fbcda,4a34bb99544513107f4445e0209fbc88,bff3b399544513107f4445e0209fbc9d,92d4731d544513107f4445e0209fbce5"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=5c6cea11094953107f4420f434c2fd6f^sys_idNOT INbcd9262d6c0513107f445255795121ee,afd9e62d6c0513107f44525579512165,0bc43fd9544513107f4445e0209fbcda,4a34bb99544513107f4445e0209fbc88,bff3b399544513107f4445e0209fbc9d,92d4731d544513107f4445e0209fbce5"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">f0d9262d6c0513107f445255795121ee</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="FSNOC - Work Permit Approval">5c6cea11094953107f4420f434c2fd6f</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="End">d176605ea76103004f27b0d2187901c7</logic_definition>
+        <order>13</order>
+        <outputs_assigned/>
+        <parent_ui_id>2ec4d2d5-884c-4943-a644-5693482d07d8</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 06:39:05</sys_created_on>
+        <sys_id>bcd9262d6c0513107f445255795121ee</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 06:39:06</sys_updated_on>
+        <ui_id>f937a020-0a1e-4d4f-b298-0eaba7489e9b</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">e7d9e62d6c0513107f44525579512165</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="FSNOC - Work Permit Approval">5c6cea11094953107f4420f434c2fd6f</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="End">d176605ea76103004f27b0d2187901c7</logic_definition>
+        <order>17</order>
+        <outputs_assigned/>
+        <parent_ui_id>ac72fae0-c0b8-4dc4-a2c4-5ed3ac28478b</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 06:39:17</sys_created_on>
+        <sys_id>afd9e62d6c0513107f44525579512165</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 06:39:17</sys_updated_on>
+        <ui_id>e345cf80-7716-42fc-b049-9a7f842d575a</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
     <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
         <attributes/>
         <block display_value="">da29bf55548513107f4445e0209fbcaa</block>
@@ -500,17 +602,17 @@
         <flow_variables_assigned/>
         <generation_source/>
         <logic_definition display_value="Else">1f781bf3c32232002841b63b12d3aee6</logic_definition>
-        <order>12</order>
+        <order>14</order>
         <outputs_assigned/>
         <parent_ui_id/>
         <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-08 17:25:38</sys_created_on>
         <sys_id>4a34bb99544513107f4445e0209fbc88</sys_id>
-        <sys_mod_count>21</sys_mod_count>
+        <sys_mod_count>27</sys_mod_count>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-08 17:48:28</sys_updated_on>
+        <sys_updated_on>2026-12-09 06:39:17</sys_updated_on>
         <ui_id>ac72fae0-c0b8-4dc4-a2c4-5ed3ac28478b</ui_id>
         <updation_source/>
         <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
@@ -534,13 +636,13 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-08 17:24:41</sys_created_on>
         <sys_id>bff3b399544513107f4445e0209fbc9d</sys_id>
-        <sys_mod_count>20</sys_mod_count>
+        <sys_mod_count>22</sys_mod_count>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-08 17:48:28</sys_updated_on>
+        <sys_updated_on>2026-12-09 06:39:06</sys_updated_on>
         <ui_id>2ec4d2d5-884c-4943-a644-5693482d07d8</ui_id>
         <updation_source/>
-        <values>H4sIAAAAAAAA/+1VW2vbMBT+K8bPjpFvWZO3slEYbCuspS9bMbJ0nIjJkifJSbOQ/74jX9LQJayMPu4t+s7t+84l3oe6c23n7L2+tlasVLj89hiFQnkMf+9DRRsIlyHTigsntCp7IAo3VHbeIOrArSHYavMjaME0wgXCBrRtjd4AR0cubCvp7uG1/mwtJDcwMmmpwXoOTLjcvzC5XQulpBVITHvnjFArDBccXzWhdbJgCcvSeZYSkl7lSTXPqiTlGQWaod8U+H4SFnzqkeiiYl8PcTtV0oZ7WgmJQnhyoDjSX9ZUWojChipOnTa7I2KA8lsln4G1UA7Thd75yYpfmDstCu9YA2pkMBiPz3Js5ACztRYMbltPcEAcreQYw7TsGvVl0OFHADXtpJtGgEhnMR+0nrRnMVKq79Z6+3UqeCNUL3A0Ss2oPL6owzZUnQPrBwMSGkxUNjhHbE7phyn6YOTSxCuJj7iWeotF/ZbFlHniMfaIxjeIf+jhB2qEV/EZ02DwQLOiVrCy30hM5wxKOPRtKX92ntAgcJRSDt1AB8uMaN011tnAyPoQ/bnOJ5u83xf1u5zPSTGrqoLP8mJRza7SRT3LGakImZMsX6TxsKpUltZRB4fD946QjF9e+LdK+xZ3saBFXSSkOH8X+fzcXZy5iMvHkP7lGPz4XnkLhJD/x3B6DMKWw1KP2vri/3wLj37xhwp22BsOTFgkcu+xj9MXwBt2uACCnUL+79tLeMYOvwEH0IZ0SwYAAA==</values>
+        <values>H4sIAAAAAAAA/+1VXWvbMBT9K0bPTlDsOGvyVlIKg26FtfRlK+Zakhsx2fIkOWlm8t93ZTkfbClrWR/3Zh1d3XvOkQ7uiG5d0zp7ry+tlU81WXx9jImsPYbfHamhEmRBmK65dFLXeQ/EZA2q9RuyjNxKRBttvkeNMJV0kbQRNI3Ra8GxkEvbKNg+vLaeraTiRgxMGjA4zwlDFt1vW5Jju5JCOZmzCUuTWZpQmlxMJ8UsLSYJT0FAig0VFEJh6XIvIbrpkfhFbW7beNw6I+unYX0zdLnbg9pwz2pCYyKenag5sl+UoKyISQU1B6fN9oAYAfy2VkdgJWuH7YgvfrbyJw5MsswXlgIlMhE2D8t88DHA5RU4QCotc60ZStlKSyZsMIeLElrllqdYKLhtvNRwxEGh9qe1aqv6c3CEHBrsrw2R1iIJ0Xilnvqgo7xb6c2XPctrWfeuDJtKM1CHFTj0rmid59MRoUSFjfIK7x4dzf0DkP1h5FKNnxQuxqXSGxzqX+YYmCc+RmNhfI34VQ8/gJFexSdsg4cDzQKsZHn/irEd2iTILiZ2a5cKrD2KRHfzH62nGCQP4vLgjz/CjGzcJU5ei0HHLv4zFCd56Lqs/DDlM5qNiiLjo2k2L0YXybwcTRktKJ3RdDpPxuHBg8qtAyd2u28tpSl/OTbv1fZt6ZpDVmYTmp1P13R2Ll1ncvXGSCV/iZS/z1cmilL6P1L/HClp8xCEQVs//B0T9ejjE2YevGbSIrV7j33c/438xhYfl2SnkP+VeFFHbPcLWf47OdcGAAA=</values>
         <workflow_reference/>
     </sys_hub_flow_logic_instance_v2>
     <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
@@ -554,20 +656,20 @@
         <flow_variables_assigned/>
         <generation_source/>
         <logic_definition display_value="Assign Subflow Outputs">df4e1945c3e232002841b63b12d3ae3e</logic_definition>
-        <order>13</order>
+        <order>15</order>
         <outputs_assigned>result</outputs_assigned>
         <parent_ui_id>ac72fae0-c0b8-4dc4-a2c4-5ed3ac28478b</parent_ui_id>
         <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-08 17:28:24</sys_created_on>
         <sys_id>92d4731d544513107f4445e0209fbce5</sys_id>
-        <sys_mod_count>20</sys_mod_count>
+        <sys_mod_count>24</sys_mod_count>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-08 17:48:28</sys_updated_on>
+        <sys_updated_on>2026-12-09 06:39:06</sys_updated_on>
         <ui_id>d3a29247-5735-4ece-8772-a0da83c41553</ui_id>
         <updation_source/>
-        <values>H4sIAAAAAAAA/51TTW8aMRD9Lz4D2oUlZLlFqSJFShsppblU1cprj8GN197YXghF/PfO7AdQTm1vnuf5eO95fGCuiXUTw8rdhaDXli2/H5iWbMny25tMqTyfZ9k8naXJQmV4gmSa5KoUomQjZnkFmOkhNCZivOWmIQCPYqON9ED9foxYzT2mRvBsebi6ivsaCsNLMFh4v3FaAJb/LYOh8EThmhK1x1gMjZ2XxCIdMfiIYCXgIMVNgBGruJU8Or8/IR64fLbmDGy0jZ2+in8E/Qtbz6aUpwAFiV77KSykDrXh+8ES4hBahwfevK692yKJs3kXUE82OY4OF0p/goh/VLycoUHeEZ2VoDiacP+/Y9N/HjulsZ3M5zpqh0/MZvQIvDTDXjjTVPZL90rsRPL1vDlNQN+gprchs3vn1deN270Mxj5o2w7sL40T3JwiHqPXZRNJ84E1enW1Ah3ydL1yYKDCiUWFTmi7LsgO3U5B0tVkbTCYKON2yI5+yoQLkjjBneGTB8Q/tfAr95rkfsY2WEzjvln93sAjrXSWZkrM5O2Yz5PFOEtyOc7zZD5O4WbBebZQeQLs2K5Q8d6QqM6k3o6itZQSgvC6jndIYQu9cjJfW/rM3c/a9kz6UILQAQmvCHu8yJN7/DRaXEI7599I6hk7/gbNw80qKgQAAA==</values>
+        <values>H4sIAAAAAAAA/51UTW/bMAz9Lzo7gZ04TZ1bkaJAgW4F2qyXYQgYiU60ypKrj6RZkP8+ynbirNth2018JvX4HikfmAm+Dt4tzI1zcq3Z7OuBScFmrLi+ysuyKCZ5PsnGWTotczphOkqLcsX5iiVMQ4WUadEF5SneggoRoCPfSCUsxvu+JawGS6keLZvR7ZoOGtSD1K9/Sv5bdgUrVJf0H9vx+zrGfGMkxy5+6IrmJ9BYEdvKEobvHrVAYi9BOUxYBVqAN3Z/RiyCeNSqBzYkptVQwbuTP4hvPIp5JZIe3plxDpdCulrBvoXLW/Dw7G3gPtizb7Ev14zhJBDq2potNdY7fAF1AtJjcriw5Dty/0vFUw+dJB/JbIElkFvz/6XN/pl2FGlbmY+1l4amzsZxOrBSJxOMCpX+3I6TnZt86dcrOPIS6zivOIBuGuXzxuyeTmbfSd0Qdh+V4aDOEXhv5Sr4qPnAglx82JUW+W1bUGFFjMuKnJB6vYx2yIaFmq6Ga0XBsFRmR93F5zQEHiUOaY9geEf4bQO/gJVR7ie6hooj3Rct3wLex93Ps7zkY3E9gEk6HeRpIQZFkU4GGV5NAfJpWaTIjglzezdX4FxvFC3a8i1Ema1tnUHLxuSmhFtZ+xtqaoudF3EcUsd/QPv8tl1vXSiQS0cSFhG7v8gTe3pvkl9CO2Nfo/geO/4E3SrKwWEEAAA=</values>
         <workflow_reference/>
     </sys_hub_flow_logic_instance_v2>
     <sys_hub_pill_compound action="delete_multiple" query="attached_to=5c6cea11094953107f4420f434c2fd6f"/>

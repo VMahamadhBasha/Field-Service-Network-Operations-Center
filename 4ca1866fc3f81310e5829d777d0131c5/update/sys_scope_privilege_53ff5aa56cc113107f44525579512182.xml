@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_scope_privilege">
+    <sys_scope_privilege action="INSERT_OR_UPDATE">
+        <operation>read</operation>
+        <source_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</source_scope>
+        <status>allowed</status>
+        <sys_class_name>sys_scope_privilege</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 05:56:07</sys_created_on>
+        <sys_id>53ff5aa56cc113107f44525579512182</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1966159_utilit_0_work_orders</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_scope_privilege_53ff5aa56cc113107f44525579512182</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 05:56:07</sys_updated_on>
+        <target_name>x_1966159_utilit_0_work_orders</target_name>
+        <target_scope display_value="Utility Field Service Management">48f31eac4770131070beb4b4116d43ae</target_scope>
+        <target_type>sys_db_object</target_type>
+    </sys_scope_privilege>
+</record_update>
