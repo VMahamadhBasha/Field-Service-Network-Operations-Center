@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_skill_metadata">
+    <sn_aia_skill_metadata action="INSERT_OR_UPDATE">
+        <description>This agent analyzes accepted FSNOC utility service requests and identifies the appropriate field crew using the crew group mapped to the request's area. It retrieves request details, obtains the mapped Crew Group through the FSNOC application logic, and supports updating the request's Assignment Group. It helps Crew Heads and utility coordinators ensure requests are routed to the correct field crew.</description>
+        <document_id>9688aec4b58d53107f447d37a7f33356</document_id>
+        <document_table>sn_aia_agent</document_table>
+        <internal_name>global.x_2335532_field_0.Crew Recommendation Agent</internal_name>
+        <name>Crew Recommendation Agent</name>
+        <sys_class_name>sn_aia_skill_metadata</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:24:36</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>6ddfa4756c0953107f44525579512143</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Crew Recommendation Agent</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_skill_metadata_6ddfa4756c0953107f44525579512143</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 17:18:03</sys_updated_on>
+    </sn_aia_skill_metadata>
+</record_update>

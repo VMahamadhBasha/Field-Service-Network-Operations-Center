@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+    <sp_container action="DELETE">
+        <aria_label/>
+        <background_color/>
+        <background_image/>
+        <background_style>default</background_style>
+        <bootstrap_alt>false</bootstrap_alt>
+        <class_name/>
+        <container_class_name/>
+        <name>FSNOC Home - Container 1</name>
+        <order>1</order>
+        <semantic_tag/>
+        <sp_page display_value="fsnoc_home">bf488218048d13107f44d443ee80f53b</sp_page>
+        <subheader>false</subheader>
+        <sys_class_name>sp_container</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 07:05:03</sys_created_on>
+        <sys_id>0669cad8048d13107f44d443ee80f525</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>FSNOC Home - Container 1</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_container_0669cad8048d13107f44d443ee80f525</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 07:05:37</sys_updated_on>
+        <title/>
+        <width>container</width>
+    </sp_container>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>e105706197b0175007d2fd81c153af81</instance_id>
+        <instance_name>sya-nov-3729-0016</instance_name>
+        <name>sp_container_0669cad8048d13107f44d443ee80f525</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+    <sp_container action="INSERT_OR_UPDATE">
+        <aria_label/>
+        <background_color/>
+        <background_image/>
+        <background_style>default</background_style>
+        <bootstrap_alt>false</bootstrap_alt>
+        <class_name/>
+        <container_class_name/>
+        <name>FSNOC Home - Container 1</name>
+        <order>1</order>
+        <semantic_tag/>
+        <sp_page display_value="fsnoc_home">bf488218048d13107f44d443ee80f53b</sp_page>
+        <subheader>false</subheader>
+        <sys_class_name>sp_container</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 07:05:03</sys_created_on>
+        <sys_id>0669cad8048d13107f44d443ee80f525</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>FSNOC Home - Container 1</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_container_0669cad8048d13107f44d443ee80f525</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 07:05:37</sys_updated_on>
+        <title/>
+        <width>container</width>
+    </sp_container>
+</record_update>]]></payload>
+        <payload_hash>-2091678244</payload_hash>
+        <record_name>FSNOC Home - Container 1</record_name>
+        <reverted_from/>
+        <source>8f6b5b39614113107f44e14ac8aea960</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 04:57:25</sys_created_on>
+        <sys_id>992c173d614113107f44e14ac8aea953</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a25e50398c0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 04:57:25</sys_updated_on>
+        <type>Container</type>
+        <update_guid>552c173d5a411310d6af901e55122053</update_guid>
+        <update_guid_history>552c173d5a411310d6af901e55122053:0,a96090794405531050b555e9699d2a2d:938774383,0dffc039e80553100679cd2230ce5a74:-1543936177,1a89ced8fe8d13109b2c2fea0615b20b:599297582,d0898ed89f8d13106ffbd85e22329101:-1543936177,c269cad8878d13103a46ea57c4a09527:599297582</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 04:59:49</sys_created_on>
+        <sys_db_object display_value="" name="sp_container">sp_container</sys_db_object>
+        <sys_id>1d5a9b46919a467c92a20eb43fbb2644</sys_id>
+        <sys_metadata>0669cad8048d13107f44d443ee80f525</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC Home - Container 1</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>sp_container_0669cad8048d13107f44d443ee80f525</sys_update_name>
+        <sys_update_version display_value="sp_container_0669cad8048d13107f44d443ee80f525">992c173d614113107f44e14ac8aea953</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 04:59:49</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

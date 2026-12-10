@@ -6,159 +6,223 @@
   var c = this;
 };]]></client_script>
         <controller_as>c</controller_as>
-        <css>.fsnoc-field-dashboard {&#13;
-  min-height: 100vh;&#13;
-  padding: 30px;&#13;
-  background: #f1f5f9;&#13;
-  font-family: Arial, sans-serif;&#13;
-  color: #1e293b;&#13;
+        <css>&#13;
+/* Main Dashboard */&#13;
+.field-dashboard {&#13;
+    padding: 25px;&#13;
+    background: #f3f6fa;&#13;
+    color: #173b63;&#13;
+    font-family: Arial, sans-serif;&#13;
 }&#13;
 &#13;
+/* Header */&#13;
 .field-header {&#13;
-  display: flex;&#13;
-  justify-content: space-between;&#13;
-  align-items: center;&#13;
-  flex-wrap: wrap;&#13;
-  gap: 15px;&#13;
-  padding: 25px 30px;&#13;
-  background: linear-gradient(120deg, #123456, #087e9e);&#13;
-  color: #ffffff;&#13;
-  border-radius: 12px;&#13;
-  margin-bottom: 25px;&#13;
+    background: #153e63;&#13;
+    color: #ffffff;&#13;
+    padding: 28px 32px;&#13;
+    border-radius: 15px;&#13;
+    display: flex;&#13;
+    justify-content: space-between;&#13;
+    align-items: center;&#13;
+    flex-wrap: wrap;&#13;
+    gap: 15px;&#13;
+    margin-bottom: 28px;&#13;
 }&#13;
 &#13;
 .field-header h1 {&#13;
-  font-size: 28px;&#13;
-  font-weight: 700;&#13;
-  margin: 0 0 8px;&#13;
-  color: #ffffff;&#13;
+    font-size: 34px;&#13;
+    font-weight: 500;&#13;
+    margin: 0 0 10px;&#13;
+    color: #ffffff;&#13;
 }&#13;
 &#13;
 .field-header p {&#13;
-  margin: 0;&#13;
-  color: #dbeafe;&#13;
-  font-size: 14px;&#13;
+    font-size: 16px;&#13;
+    margin: 0;&#13;
+    color: #ffffff;&#13;
 }&#13;
 &#13;
-.field-badge {&#13;
-  background: #ffffff;&#13;
-  color: #087e9e;&#13;
-  padding: 10px 18px;&#13;
-  border-radius: 20px;&#13;
-  font-size: 13px;&#13;
-  font-weight: 700;&#13;
+.field-role {&#13;
+    background: #ffffff;&#13;
+    color: #153e63;&#13;
+    padding: 14px 22px;&#13;
+    border-radius: 30px;&#13;
+    font-weight: 600;&#13;
 }&#13;
 &#13;
+/* Welcome Section */&#13;
 .field-welcome {&#13;
-  background: #ffffff;&#13;
-  padding: 22px 25px;&#13;
-  border-radius: 10px;&#13;
-  margin-bottom: 25px;&#13;
-  border-left: 5px solid #087e9e;&#13;
+    background: #e3effa;&#13;
+    padding: 25px 28px;&#13;
+    border-radius: 13px;&#13;
+    margin-bottom: 28px;&#13;
 }&#13;
 &#13;
 .field-welcome h2 {&#13;
-  margin: 0 0 10px;&#13;
-  color: #123456;&#13;
-  font-size: 21px;&#13;
+    font-size: 34px;&#13;
+    font-weight: 400;&#13;
+    margin: 0 0 12px;&#13;
+    color: #153e63;&#13;
 }&#13;
 &#13;
 .field-welcome p {&#13;
-  margin: 0;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
+    font-size: 16px;&#13;
+    margin: 0;&#13;
+    color: #243b53;&#13;
 }&#13;
 &#13;
+/* Statistics Cards */&#13;
 .field-stats {&#13;
-  display: grid;&#13;
-  grid-template-columns: repeat(4, 1fr);&#13;
-  gap: 18px;&#13;
-  margin-bottom: 30px;&#13;
+    display: grid;&#13;
+    grid-template-columns: repeat(4, minmax(0, 1fr));&#13;
+    gap: 22px;&#13;
+    margin-bottom: 32px;&#13;
 }&#13;
 &#13;
-.field-stat-card {&#13;
-  background: #ffffff;&#13;
-  padding: 22px;&#13;
-  border-radius: 10px;&#13;
-  border-bottom: 4px solid #087e9e;&#13;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.05);&#13;
+.stat-card {&#13;
+    background: #ffffff;&#13;
+    border: 1px solid #d8e2ed;&#13;
+    border-left: 6px solid #1976bd;&#13;
+    border-radius: 13px;&#13;
+    padding: 25px 28px;&#13;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05);&#13;
 }&#13;
 &#13;
-.field-stat-card h3 {&#13;
-  margin: 0 0 15px;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
-  font-weight: 600;&#13;
+.stat-card h3 {&#13;
+    font-size: 17px;&#13;
+    font-weight: 400;&#13;
+    color: #526b86;&#13;
+    margin: 0 0 20px;&#13;
 }&#13;
 &#13;
-.field-stat-card p {&#13;
-  margin: 0;&#13;
-  color: #123456;&#13;
-  font-size: 30px;&#13;
-  font-weight: 700;&#13;
+.stat-card p {&#13;
+    font-size: 36px;&#13;
+    font-weight: bold;&#13;
+    color: #153e63;&#13;
+    margin: 0;&#13;
+}&#13;
+&#13;
+/* Dashboard Sections */&#13;
+.field-section {&#13;
+    background: #ffffff;&#13;
+    border: 1px solid #d8e2ed;&#13;
+    border-radius: 15px;&#13;
+    padding: 25px 27px;&#13;
+    margin-bottom: 28px;&#13;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);&#13;
 }&#13;
 &#13;
 .field-section h2 {&#13;
-  color: #123456;&#13;
-  font-size: 21px;&#13;
-  margin-bottom: 18px;&#13;
+    color: #153e63;&#13;
+    font-size: 25px;&#13;
+    font-weight: 500;&#13;
+    margin: 0 0 16px;&#13;
 }&#13;
 &#13;
-.field-action-grid {&#13;
-  display: grid;&#13;
-  grid-template-columns: repeat(2, 1fr);&#13;
-  gap: 18px;&#13;
+.section-description {&#13;
+    color: #64748b;&#13;
+    font-size: 14px;&#13;
+    margin-bottom: 20px;&#13;
 }&#13;
 &#13;
-.field-action-card {&#13;
-  background: #ffffff;&#13;
-  padding: 22px;&#13;
-  border-radius: 10px;&#13;
-  border: 1px solid #e2e8f0;&#13;
-  transition: transform 0.2s, box-shadow 0.2s;&#13;
+/* Tables */&#13;
+.table-wrapper {&#13;
+    width: 100%;&#13;
+    overflow-x: auto;&#13;
 }&#13;
 &#13;
-.field-action-card:hover {&#13;
-  transform: translateY(-3px);&#13;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);&#13;
+.field-table {&#13;
+    width: 100%;&#13;
+    min-width: 750px;&#13;
+    border-collapse: collapse;&#13;
+    font-size: 14px;&#13;
 }&#13;
 &#13;
-.field-action-card h3 {&#13;
-  margin: 0 0 10px;&#13;
-  color: #087e9e;&#13;
-  font-size: 17px;&#13;
+.field-table thead {&#13;
+    background: #153e63;&#13;
+    color: #ffffff;&#13;
 }&#13;
 &#13;
-.field-action-card p {&#13;
-  margin: 0;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
-  line-height: 1.6;&#13;
+.field-table th {&#13;
+    background: #153e63;&#13;
+    color: #ffffff;&#13;
+    padding: 17px 15px;&#13;
+    text-align: left;&#13;
+    font-weight: 600;&#13;
+    white-space: nowrap;&#13;
 }&#13;
 &#13;
-@media (max-width: 768px) {&#13;
-  .field-stats {&#13;
-    grid-template-columns: repeat(2, 1fr);&#13;
-  }&#13;
-&#13;
-  .field-action-grid {&#13;
-    grid-template-columns: 1fr;&#13;
-  }&#13;
-&#13;
-  .fsnoc-field-dashboard {&#13;
-    padding: 15px;&#13;
-  }&#13;
+.field-table td {&#13;
+    padding: 16px 15px;&#13;
+    border-bottom: 1px solid #e4eaf0;&#13;
+    color: #29445f;&#13;
+    vertical-align: top;&#13;
 }&#13;
 &#13;
-@media (max-width: 480px) {&#13;
-  .field-stats {&#13;
-    grid-template-columns: 1fr;&#13;
-  }&#13;
+.field-table tbody tr:nth-child(even) {&#13;
+    background: #f3f6fa;&#13;
+}&#13;
 &#13;
-  .field-header h1 {&#13;
-    font-size: 23px;&#13;
-  }&#13;
-}</css>
+.field-table tbody tr:hover {&#13;
+    background: #e8f1fa;&#13;
+}&#13;
+&#13;
+.field-table tbody tr:last-child td {&#13;
+    border-bottom: none;&#13;
+}&#13;
+&#13;
+/* Status */&#13;
+.status-badge {&#13;
+    display: inline-block;&#13;
+    background: #e5effa;&#13;
+    color: #174e7c;&#13;
+    padding: 6px 11px;&#13;
+    border-radius: 18px;&#13;
+    font-size: 12px;&#13;
+    font-weight: 600;&#13;
+    white-space: nowrap;&#13;
+}&#13;
+&#13;
+/* Empty Table Message */&#13;
+.empty-message {&#13;
+    text-align: center;&#13;
+    color: #718096 !important;&#13;
+    padding: 25px !important;&#13;
+}&#13;
+&#13;
+/* Responsive Design */&#13;
+@media (max-width: 1000px) {&#13;
+    .field-stats {&#13;
+        grid-template-columns: repeat(2, minmax(0, 1fr));&#13;
+    }&#13;
+}&#13;
+&#13;
+@media (max-width: 600px) {&#13;
+    .field-dashboard {&#13;
+        padding: 12px;&#13;
+    }&#13;
+&#13;
+    .field-header {&#13;
+        padding: 22px;&#13;
+    }&#13;
+&#13;
+    .field-header h1 {&#13;
+        font-size: 25px;&#13;
+    }&#13;
+&#13;
+    .field-welcome h2 {&#13;
+        font-size: 25px;&#13;
+    }&#13;
+&#13;
+    .field-stats {&#13;
+        grid-template-columns: 1fr;&#13;
+    }&#13;
+&#13;
+    .field-section {&#13;
+        padding: 16px;&#13;
+    }&#13;
+}&#13;
+</css>
         <data_table>sp_instance</data_table>
         <demo_data/>
         <description>Dashboard for field crew members to view assigned work orders, tasks and field activities.</description>
@@ -174,91 +238,404 @@
         <option_schema/>
         <public>false</public>
         <roles/>
-        <script><![CDATA[(function() {
-  /* populate the 'data' object */
-  /* e.g., data.table = $sp.getValue('table'); */
+        <script><![CDATA[
+(function() {
 
-})();]]></script>
+    data.permits = [];
+    data.requests = [];
+    data.outages = [];
+
+    // Get a field value safely
+    function getField(gr, fieldNames) {
+        for (var i = 0; i < fieldNames.length; i++) {
+            var field = fieldNames[i];
+
+            if (gr.isValidField(field)) {
+                var value = gr.getDisplayValue(field);
+
+                if (!value) {
+                    value = gr.getValue(field);
+                }
+
+                if (value) {
+                    return value;
+                }
+            }
+        }
+        return '-';
+    }
+
+    // 1. Fetch Work Permit records
+    var permitGR = new GlideRecord(
+        'x_2335532_field_0_ufs_permit'
+    );
+
+    permitGR.orderBy('number');
+    permitGR.query();
+
+    data.totalPermits = 0;
+    data.submittedPermits = 0;
+    data.completedPermits = 0;
+
+    while (permitGR.next()) {
+
+        var permit = {};
+
+        permit.number = getField(permitGR, ['number']);
+        permit.priority = getField(permitGR, ['priority']);
+        permit.shortDescription = getField(
+            permitGR,
+            ['short_description']
+        );
+        permit.description = getField(
+            permitGR,
+            ['description']
+        );
+        permit.request = getField(
+            permitGR,
+            ['request']
+        );
+        permit.substation = getField(
+            permitGR,
+            ['substation']
+        );
+        permit.assignmentGroup = getField(
+            permitGR,
+            ['assignment_group']
+        );
+        permit.assignedTo = getField(
+            permitGR,
+            ['assigned_to']
+        );
+        permit.state = getField(
+            permitGR,
+            ['state']
+        );
+        permit.approval = getField(
+            permitGR,
+            ['approval']
+        );
+        permit.startTime = getField(
+            permitGR,
+            ['allocated_start_time']
+        );
+        permit.endTime = getField(
+            permitGR,
+            ['allocated_end_time']
+        );
+
+        data.permits.push(permit);
+        data.totalPermits++;
+
+        var stateValue = permit.state.toLowerCase();
+
+        if (stateValue.indexOf('submitted') !== -1) {
+            data.submittedPermits++;
+        }
+
+        if (
+            stateValue.indexOf('completed') !== -1 ||
+            stateValue.indexOf('complete') !== -1
+        ) {
+            data.completedPermits++;
+        }
+    }
+
+    // 2. Fetch Service Request records
+    var requestGR = new GlideRecord(
+        'x_2335532_field_0_ufs_request'
+    );
+
+    requestGR.orderByDesc('sys_created_on');
+    requestGR.query();
+
+    data.totalRequests = 0;
+
+    while (requestGR.next()) {
+
+        var request = {};
+
+        request.number = getField(requestGR, ['number']);
+        request.category = getField(
+            requestGR,
+            ['request_category', 'u_request_category']
+        );
+        request.priority = getField(requestGR, ['priority']);
+        request.area = getField(requestGR, ['area']);
+        request.state = getField(requestGR, ['state']);
+        request.assignedTo = getField(requestGR, ['assigned_to']);
+
+        data.requests.push(request);
+        data.totalRequests++;
+    }
+
+    // 3. Fetch Outage records
+    var outageGR = new GlideRecord(
+        'x_2335532_field_0_ufs_outage'
+    );
+
+    outageGR.orderBy('number');
+    outageGR.query();
+
+    data.totalOutages = 0;
+
+    while (outageGR.next()) {
+
+        var outage = {};
+
+        outage.number = getField(outageGR, ['number']);
+        outage.requestType = getField(
+            outageGR,
+            ['request_type']
+        );
+        outage.requestSubtype = getField(
+            outageGR,
+            ['request_subtype']
+        );
+        outage.scope = getField(
+            outageGR,
+            ['outage_scope']
+        );
+        outage.area = getField(outageGR, ['area']);
+        outage.description = getField(
+            outageGR,
+            ['description']
+        );
+        outage.relatedRequest = getField(
+            outageGR,
+            ['consolidated_request']
+        );
+
+        data.outages.push(outage);
+        data.totalOutages++;
+    }
+
+})();
+]]></script>
         <servicenow>false</servicenow>
         <sys_class_name>sp_widget</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-07 14:17:56</sys_created_on>
         <sys_id>b32e7989f10153107f449539f5eaafbf</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_name>FSNOC Field Dashboard Widget</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sp_widget_b32e7989f10153107f449539f5eaafbf</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-07 14:17:56</sys_updated_on>
-        <template><![CDATA[<div class="fsnoc-field-dashboard">
+        <sys_updated_on>2026-12-09 11:02:44</sys_updated_on>
+        <template><![CDATA[
+<div class="field-dashboard">
 
+  <!-- Header -->
   <div class="field-header">
     <div>
       <h1>Field Operations Dashboard</h1>
       <p>Field Service Network Operations Center</p>
     </div>
-    <span class="field-badge">Field Crew Member</span>
+    <span class="field-role">Field Crew Member</span>
   </div>
 
+  <!-- Welcome -->
   <div class="field-welcome">
     <h2>Welcome to Field Operations</h2>
-    <p>View your assigned work orders and monitor field activities.</p>
+    <p>
+      Monitor work permits, assigned service requests
+      and field outage activities.
+    </p>
   </div>
 
+  <!-- Summary Cards -->
   <div class="field-stats">
 
-    <div class="field-stat-card">
-      <h3>Assigned Work Orders</h3>
-      <p>08</p>
+    <div class="stat-card">
+      <h3>Total Work Permits</h3>
+      <p>{{data.totalPermits}}</p>
     </div>
 
-    <div class="field-stat-card">
-      <h3>Pending Tasks</h3>
-      <p>04</p>
+    <div class="stat-card">
+      <h3>Submitted Permits</h3>
+      <p>{{data.submittedPermits}}</p>
     </div>
 
-    <div class="field-stat-card">
-      <h3>Completed Tasks</h3>
-      <p>12</p>
+    <div class="stat-card">
+      <h3>Completed Permits</h3>
+      <p>{{data.completedPermits}}</p>
     </div>
 
-    <div class="field-stat-card">
-      <h3>Active Activities</h3>
-      <p>03</p>
+    <div class="stat-card">
+      <h3>Reported Outages</h3>
+      <p>{{data.totalOutages}}</p>
     </div>
 
   </div>
 
+  <!-- Work Permits -->
   <div class="field-section">
-    <h2>Field Operations</h2>
+    <h2>My Work Permits</h2>
+    <p class="section-description">
+      View work permits, crew assignments and permit status.
+    </p>
 
-    <div class="field-action-grid">
+    <div class="table-wrapper">
+      <table class="field-table">
+        <thead>
+          <tr>
+            <th>Permit Number</th>
+            <th>Priority</th>
+            <th>Assigned To</th>
+            <th>Substation</th>
+            <th>State</th>
+          </tr>
+        </thead>
 
-      <div class="field-action-card">
-        <h3>My Work Orders</h3>
-        <p>View and manage your assigned work orders.</p>
-      </div>
+        <tbody>
+          <tr ng-repeat="permit in data.permits">
+            <td>{{permit.number}}</td>
+            <td>{{permit.priority}}</td>
+            <td>{{permit.assignedTo}}</td>
+            <td>{{permit.substation}}</td>
+            <td>
+              <span class="status-badge">
+                {{permit.state}}
+              </span>
+            </td>
+          </tr>
 
-      <div class="field-action-card">
-        <h3>Assigned Tasks</h3>
-        <p>Check pending tasks and task details.</p>
-      </div>
-
-      <div class="field-action-card">
-        <h3>Update Work Status</h3>
-        <p>Track and update your field activity progress.</p>
-      </div>
-
-      <div class="field-action-card">
-        <h3>Report Field Issues</h3>
-        <p>Report problems identified during field operations.</p>
-      </div>
-
+          <tr ng-if="!data.permits.length">
+            <td colspan="5" class="empty-message">
+              No work permits available.
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
-</div>]]></template>
+  <!-- Assigned Tasks -->
+  <div class="field-section">
+    <h2>Assigned Tasks</h2>
+    <p class="section-description">
+      View service requests and their assigned crew members.
+    </p>
+
+    <div class="table-wrapper">
+      <table class="field-table">
+        <thead>
+          <tr>
+            <th>Request Number</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Area</th>
+            <th>Assigned To</th>
+            <th>State</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr ng-repeat="request in data.requests">
+            <td>{{request.number}}</td>
+            <td>{{request.category}}</td>
+            <td>{{request.priority}}</td>
+            <td>{{request.area}}</td>
+            <td>{{request.assignedTo}}</td>
+            <td>
+              <span class="status-badge">
+                {{request.state}}
+              </span>
+            </td>
+          </tr>
+
+          <tr ng-if="!data.requests.length">
+            <td colspan="6" class="empty-message">
+              No service requests available.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Update Work Status -->
+  <div class="field-section">
+    <h2>Update Work Status</h2>
+    <p class="section-description">
+      Monitor permit progress, approvals and allocated timings.
+    </p>
+
+    <div class="table-wrapper">
+      <table class="field-table">
+        <thead>
+          <tr>
+            <th>Permit Number</th>
+            <th>State</th>
+            <th>Approval</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr ng-repeat="permit in data.permits">
+            <td>{{permit.number}}</td>
+            <td>{{permit.state}}</td>
+            <td>{{permit.approval}}</td>
+            <td>{{permit.startTime}}</td>
+            <td>{{permit.endTime}}</td>
+          </tr>
+
+          <tr ng-if="!data.permits.length">
+            <td colspan="5" class="empty-message">
+              No work status records available.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Report Field Issues -->
+  <div class="field-section">
+    <h2>Report Field Issues</h2>
+    <p class="section-description">
+      Monitor reported power outages and field problems.
+    </p>
+
+    <div class="table-wrapper">
+      <table class="field-table">
+        <thead>
+          <tr>
+            <th>Outage Number</th>
+            <th>Request Type</th>
+            <th>Outage Scope</th>
+            <th>Area</th>
+            <th>Related Request</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr ng-repeat="outage in data.outages">
+            <td>{{outage.number}}</td>
+            <td>{{outage.requestType}}</td>
+            <td>{{outage.scope}}</td>
+            <td>{{outage.area}}</td>
+            <td>{{outage.relatedRequest}}</td>
+            <td>{{outage.description}}</td>
+          </tr>
+
+          <tr ng-if="!data.outages.length">
+            <td colspan="6" class="empty-message">
+              No field issues available.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+]]></template>
     </sp_widget>
 </record_update>

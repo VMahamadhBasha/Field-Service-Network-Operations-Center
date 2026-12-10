@@ -6,161 +6,212 @@
   var c = this;
 };]]></client_script>
         <controller_as>c</controller_as>
-        <css>&#13;
-.fsnoc-crew-dashboard {&#13;
-  min-height: 100vh;&#13;
-  padding: 30px;&#13;
-  background: #f1f5f9;&#13;
-  font-family: Arial, sans-serif;&#13;
-  color: #1e293b;&#13;
-}&#13;
-&#13;
-.crew-header {&#13;
-  display: flex;&#13;
-  justify-content: space-between;&#13;
-  align-items: center;&#13;
-  flex-wrap: wrap;&#13;
-  gap: 15px;&#13;
-  padding: 25px 30px;&#13;
-  background: linear-gradient(120deg, #123456, #17618a);&#13;
-  color: #ffffff;&#13;
-  border-radius: 12px;&#13;
-  margin-bottom: 25px;&#13;
-}&#13;
-&#13;
-.crew-header h1 {&#13;
-  font-size: 28px;&#13;
-  font-weight: 700;&#13;
-  margin: 0 0 8px;&#13;
-  color: #ffffff;&#13;
-}&#13;
-&#13;
-.crew-header p {&#13;
-  margin: 0;&#13;
-  color: #dbeafe;&#13;
-  font-size: 14px;&#13;
-}&#13;
-&#13;
-.crew-badge {&#13;
-  background: #ffffff;&#13;
-  color: #17618a;&#13;
-  padding: 10px 18px;&#13;
-  border-radius: 20px;&#13;
-  font-size: 13px;&#13;
-  font-weight: 700;&#13;
-}&#13;
-&#13;
-.crew-welcome {&#13;
-  background: #ffffff;&#13;
-  padding: 22px 25px;&#13;
-  border-radius: 10px;&#13;
-  margin-bottom: 25px;&#13;
-  border-left: 5px solid #17618a;&#13;
-}&#13;
-&#13;
-.crew-welcome h2 {&#13;
-  margin: 0 0 10px;&#13;
-  color: #123456;&#13;
-  font-size: 21px;&#13;
-}&#13;
-&#13;
-.crew-welcome p {&#13;
-  margin: 0;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
-  line-height: 1.6;&#13;
-}&#13;
-&#13;
-.crew-stats {&#13;
-  display: grid;&#13;
-  grid-template-columns: repeat(4, 1fr);&#13;
-  gap: 18px;&#13;
-  margin-bottom: 30px;&#13;
-}&#13;
-&#13;
-.crew-stat-card {&#13;
-  background: #ffffff;&#13;
-  padding: 22px;&#13;
-  border-radius: 10px;&#13;
-  border-bottom: 4px solid #17618a;&#13;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.05);&#13;
-}&#13;
-&#13;
-.crew-stat-card h3 {&#13;
-  margin: 0 0 15px;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
-  font-weight: 600;&#13;
-}&#13;
-&#13;
-.crew-stat-card p {&#13;
-  margin: 0;&#13;
-  color: #123456;&#13;
-  font-size: 30px;&#13;
-  font-weight: 700;&#13;
-}&#13;
-&#13;
-.crew-section h2 {&#13;
-  color: #123456;&#13;
-  font-size: 21px;&#13;
-  margin-bottom: 18px;&#13;
-}&#13;
-&#13;
-.crew-action-grid {&#13;
-  display: grid;&#13;
-  grid-template-columns: repeat(2, 1fr);&#13;
-  gap: 18px;&#13;
-}&#13;
-&#13;
-.crew-action-card {&#13;
-  background: #ffffff;&#13;
-  padding: 22px;&#13;
-  border-radius: 10px;&#13;
-  border: 1px solid #e2e8f0;&#13;
-  transition: transform 0.2s, box-shadow 0.2s;&#13;
-}&#13;
-&#13;
-.crew-action-card:hover {&#13;
-  transform: translateY(-3px);&#13;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);&#13;
-}&#13;
-&#13;
-.crew-action-card h3 {&#13;
-  margin: 0 0 10px;&#13;
-  color: #17618a;&#13;
-  font-size: 17px;&#13;
-}&#13;
-&#13;
-.crew-action-card p {&#13;
-  margin: 0;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
-  line-height: 1.6;&#13;
-}&#13;
-&#13;
-@media (max-width: 768px) {&#13;
-  .crew-stats {&#13;
-    grid-template-columns: repeat(2, 1fr);&#13;
-  }&#13;
-&#13;
-  .crew-action-grid {&#13;
-    grid-template-columns: 1fr;&#13;
-  }&#13;
-&#13;
-  .fsnoc-crew-dashboard {&#13;
-    padding: 15px;&#13;
-  }&#13;
-}&#13;
-&#13;
-@media (max-width: 480px) {&#13;
-  .crew-stats {&#13;
-    grid-template-columns: 1fr;&#13;
-  }&#13;
-&#13;
-  .crew-header h1 {&#13;
-    font-size: 23px;&#13;
-  }&#13;
-}&#13;
+        <css>/* Main Dashboard */
+.crew-dashboard {
+  width: 100%;
+  padding: 20px 15px;
+  background: #f4f7fa;
+  box-sizing: border-box;
+  color: #35465a;
+}
+
+/* Dashboard Header */
+.crew-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 30px;
+  background: #173e60;
+  color: #ffffff;
+  border-radius: 14px;
+  margin-bottom: 25px;
+}
+
+.crew-brand h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.crew-brand p {
+  margin: 8px 0 0;
+  color: #e5edf5;
+  font-size: 16px;
+}
+
+.crew-role {
+  background: #ffffff;
+  color: #173e60;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-weight: 600;
+}
+
+/* Welcome Section */
+.crew-welcome {
+  padding: 25px 28px;
+  margin-bottom: 28px;
+  background: #e7f0fa;
+  border-radius: 12px;
+}
+
+.crew-welcome h2 {
+  margin: 0 0 12px;
+  font-size: 30px;
+  font-weight: 500;
+  color: #173e60;
+}
+
+.crew-welcome p {
+  margin: 0;
+  font-size: 16px;
+  color: #35465a;
+}
+
+/* Summary Cards */
+.crew-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.crew-stat-card {
+  background: #ffffff;
+  padding: 25px;
+  min-height: 145px;
+  border: 1px solid #e0e6ed;
+  border-left: 6px solid #2185bd;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+  box-sizing: border-box;
+}
+
+.crew-stat-card h3 {
+  margin: 0 0 18px;
+  font-size: 17px;
+  font-weight: 500;
+  color: #687787;
+}
+
+.crew-stat-card p {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  color: #173e60;
+}
+
+/* Crew Operations Container */
+.crew-section {
+  background: #ffffff;
+  padding: 25px;
+  margin-bottom: 25px;
+  border: 1px solid #e0e6ed;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+  box-sizing: border-box;
+}
+
+/* Operations Heading */
+.crew-section &gt; h2:first-child {
+  margin-top: 0;
+  font-size: 25px;
+  color: #173e60;
+  font-weight: 500;
+  border-bottom: 1px solid #e5eaf0;
+  padding-bottom: 15px;
+}
+
+/* Individual Operation Headings */
+.crew-section h2 {
+  margin: 28px 0 16px;
+  font-size: 21px;
+  font-weight: 500;
+  color: #173e60;
+}
+
+/* Table Wrapper */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 15px 0 30px;
+  border-radius: 9px;
+  border: 1px solid #e0e6ed;
+}
+
+/* Tables */
+.crew-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 14px;
+}
+
+.crew-table th {
+  background: #173e60;
+  color: #ffffff;
+  padding: 16px 15px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid #173e60;
+}
+
+.crew-table td {
+  padding: 15px;
+  color: #35465a;
+  text-align: left;
+  border-bottom: 1px solid #e5eaf0;
+  vertical-align: middle;
+}
+
+.crew-table tbody tr:hover {
+  background: #f1f6fb;
+}
+
+.crew-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .crew-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .crew-dashboard {
+    padding: 10px;
+  }
+
+  .crew-header {
+    padding: 18px;
+  }
+
+  .crew-brand h1 {
+    font-size: 23px;
+  }
+
+  .crew-welcome {
+    padding: 18px;
+  }
+
+  .crew-welcome h2 {
+    font-size: 23px;
+  }
+
+  .crew-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .crew-section {
+    padding: 15px;
+  }
+}
 </css>
         <data_table>sp_instance</data_table>
         <demo_data/>
@@ -177,92 +228,274 @@
         <option_schema/>
         <public>false</public>
         <roles/>
-        <script><![CDATA[(function() {
-  /* populate the 'data' object */
-  /* e.g., data.table = $sp.getValue('table'); */
+        <script><![CDATA[
+(function() {
 
-})();]]></script>
+    // Helper function to safely fetch field values
+    function getField(gr, field) {
+        if (gr.isValidField(field)) {
+            return gr.getDisplayValue(field) || gr.getValue(field) || '';
+        }
+        return '';
+    }
+
+    // 1. CREW MEMBERS
+    data.crewMembers = [];
+    data.totalCrewMembers = 0;
+
+    var memberGR = new GlideRecord(
+        'x_2335532_field_0_fsnoc_demo_users'
+    );
+
+    memberGR.query();
+
+    while (memberGR.next()) {
+
+        var role = getField(memberGR, 'role');
+
+        if (role == 'Crew Member' || role == 'Crew Head') {
+
+            data.crewMembers.push({
+                number: getField(memberGR, 'number'),
+                name: getField(memberGR, 'full_name'),
+                role: role,
+                active: getField(memberGR, 'active')
+            });
+
+            if (role == 'Crew Member') {
+                data.totalCrewMembers++;
+            }
+        }
+    }
+
+
+    // 2. ASSIGN WORK ORDERS
+    data.workOrders = [];
+
+    var workGR = new GlideRecord(
+        'x_1966159_utilit_0_work_orders'
+    );
+
+    workGR.query();
+
+    while (workGR.next()) {
+
+        data.workOrders.push({
+            number: getField(workGR, 'number'),
+            priority: getField(workGR, 'priority'),
+            state: getField(workGR, 'state'),
+            assignedTo: getField(workGR, 'assigned_to'),
+            description: getField(workGR, 'short_description')
+        });
+    }
+
+    data.totalWorkOrders = data.workOrders.length;
+
+
+    // 3. TRACK TEAM PROGRESS
+    // 4. PENDING APPROVALS
+    data.workPermits = [];
+    data.pendingApprovals = 0;
+    data.completedPermits = 0;
+
+    var permitGR = new GlideRecord(
+        'x_2335532_field_0_ufs_permit'
+    );
+
+    permitGR.query();
+
+    while (permitGR.next()) {
+
+        var permitState = getField(permitGR, 'state');
+
+        var permit = {
+            number: getField(permitGR, 'number'),
+            assignedTo: getField(permitGR, 'assigned_to'),
+            priority: getField(permitGR, 'priority'),
+            state: permitState
+        };
+
+        data.workPermits.push(permit);
+
+        if (permitState == 'Submitted') {
+            data.pendingApprovals++;
+        }
+
+        if (permitState == 'Completed') {
+            data.completedPermits++;
+        }
+    }
+
+})();
+]]></script>
         <servicenow>false</servicenow>
         <sys_class_name>sp_widget</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-07 14:28:20</sys_created_on>
         <sys_id>6f914241f14153107f449539f5eaafe6</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>9</sys_mod_count>
         <sys_name>FSNOC Crew Dashboard Widget</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sp_widget_6f914241f14153107f449539f5eaafe6</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-07 14:28:20</sys_updated_on>
-        <template><![CDATA[
-<div class="fsnoc-crew-dashboard">
+        <sys_updated_on>2026-12-09 10:09:17</sys_updated_on>
+        <template><![CDATA[<div class="crew-dashboard">
 
+  <!-- Header -->
   <div class="crew-header">
-    <div>
+    <div class="crew-brand">
       <h1>Crew Head Dashboard</h1>
       <p>Field Service Network Operations Center</p>
     </div>
-    <span class="crew-badge">Crew Head</span>
+    <span class="crew-role">Crew Head</span>
   </div>
 
+  <!-- Welcome -->
   <div class="crew-welcome">
     <h2>Welcome to Crew Management</h2>
     <p>Monitor your crew members, assign work orders and track team progress.</p>
   </div>
 
+  <!-- Summary Cards -->
   <div class="crew-stats">
 
     <div class="crew-stat-card">
       <h3>Total Crew Members</h3>
-      <p>12</p>
+      <p>{{c.data.totalCrewMembers}}</p>
     </div>
 
     <div class="crew-stat-card">
       <h3>Assigned Work Orders</h3>
-      <p>18</p>
+      <p>{{c.data.totalWorkOrders}}</p>
     </div>
 
     <div class="crew-stat-card">
       <h3>Pending Tasks</h3>
-      <p>06</p>
+      <p>{{c.data.pendingApprovals}}</p>
     </div>
 
     <div class="crew-stat-card">
       <h3>Completed Tasks</h3>
-      <p>24</p>
+      <p>{{c.data.completedPermits}}</p>
     </div>
 
   </div>
 
+  <!-- Crew Operations -->
   <div class="crew-section">
+
     <h2>Crew Operations</h2>
 
-    <div class="crew-action-grid">
-
-      <div class="crew-action-card">
-        <h3>Crew Members</h3>
-        <p>View your team members and their availability.</p>
-      </div>
-
-      <div class="crew-action-card">
-        <h3>Assign Work Orders</h3>
-        <p>Assign work orders to available crew members.</p>
-      </div>
-
-      <div class="crew-action-card">
-        <h3>Track Team Progress</h3>
-        <p>Monitor ongoing and completed field activities.</p>
-      </div>
-
-      <div class="crew-action-card">
-        <h3>Pending Approvals</h3>
-        <p>Review pending work updates and crew reports.</p>
-      </div>
-
+    <!-- 1. Crew Members -->
+    <h2>Crew Members</h2>
+    <div class="table-wrapper">
+      <table class="crew-table">
+        <thead>
+          <tr>
+            <th>Number</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Active Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="member in c.data.crewMembers">
+            <td>{{member.number}}</td>
+            <td>{{member.name}}</td>
+            <td>{{member.role}}</td>
+            <td>{{member.active == 'true' ? 'Yes' : 'No'}}</td>
+          </tr>
+          <tr ng-if="!c.data.crewMembers.length">
+            <td colspan="4">No crew members available.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-  </div>
 
+    <!-- 2. Assign Work Orders -->
+    <h2>Assign Work Orders</h2>
+    <div class="table-wrapper">
+      <table class="crew-table">
+        <thead>
+          <tr>
+            <th>Number</th>
+            <th>Priority</th>
+            <th>State</th>
+            <th>Assigned To</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="work in c.data.workOrders">
+            <td>{{work.number}}</td>
+            <td>{{work.priority}}</td>
+            <td>{{work.state}}</td>
+            <td>{{work.assignedTo}}</td>
+            <td>{{work.description}}</td>
+          </tr>
+          <tr ng-if="!c.data.workOrders.length">
+            <td colspan="5">No work orders available.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 3. Track Team Progress -->
+    <h2>Track Team Progress</h2>
+    <div class="table-wrapper">
+      <table class="crew-table">
+        <thead>
+          <tr>
+            <th>Permit Number</th>
+            <th>Assigned To</th>
+            <th>Priority</th>
+            <th>Current State</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="permit in c.data.workPermits">
+            <td>{{permit.number}}</td>
+            <td>{{permit.assignedTo || 'Not Assigned'}}</td>
+            <td>{{permit.priority}}</td>
+            <td>{{permit.state}}</td>
+          </tr>
+          <tr ng-if="!c.data.workPermits.length">
+            <td colspan="4">No progress records available.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4. Pending Approvals -->
+    <h2>Pending Approvals</h2>
+    <div class="table-wrapper">
+      <table class="crew-table">
+        <thead>
+          <tr>
+            <th>Permit Number</th>
+            <th>Priority</th>
+            <th>State</th>
+            <th>Assigned To</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="permit in c.data.workPermits"
+              ng-if="permit.state == 'Submitted'">
+            <td>{{permit.number}}</td>
+            <td>{{permit.priority}}</td>
+            <td>{{permit.state}}</td>
+            <td>{{permit.assignedTo || 'Not Assigned'}}</td>
+          </tr>
+          <tr ng-if="c.data.pendingApprovals == 0">
+            <td colspan="4">No pending approvals.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
 </div>
 ]]></template>
     </sp_widget>

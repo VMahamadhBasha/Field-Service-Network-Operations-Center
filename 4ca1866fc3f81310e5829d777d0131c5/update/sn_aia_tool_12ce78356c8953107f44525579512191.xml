@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_tool">
+    <sn_aia_tool action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <description>Assigns the correct FSNOC crew group to an accepted request using the Crew Group mapped to its Area.</description>
+        <input_schema>[{"name":"request_sys_id","description":"","mandatory":false}]</input_schema>
+        <name>Assign FSNOC Crew Group</name>
+        <record_type>custom</record_type>
+        <script><![CDATA[
+(function(inputs) {
+
+    var result = {
+        success: false,
+        message: "",
+        request_number: "",
+        area: "",
+        crew_group: ""
+    };
+
+    // Validate input
+    if (!inputs.request_sys_id) {
+        result.message = "Request Sys ID is required.";
+        return result;
+    }
+
+    // Retrieve request
+    var request = new GlideRecord(
+        "x_2335532_field_0_ufs_request"
+    );
+
+    if (!request.get(inputs.request_sys_id)) {
+        result.message = "Request not found.";
+        return result;
+    }
+
+    result.request_number = request.getValue("number");
+
+    // Only accepted requests can be assigned
+    if (request.getDisplayValue("state") != "5") {
+        result.message = "Request is not Accepted. Assignment stopped.";
+        return result;
+    }
+
+    // Retrieve Area
+    var areaId = request.getValue("area");
+
+    if (!areaId) {
+        result.message = "No Area is associated with this request.";
+        return result;
+    }
+
+    var area = new GlideRecord(
+        "x_2335532_field_0_ufs_area"
+    );
+
+    if (!area.get(areaId)) {
+        result.message = "Area record not found.";
+        return result;
+    }
+
+    result.area = area.getDisplayValue("name");
+
+    // Retrieve mapped Crew Group
+    var groupId = area.getValue("crew_group");
+
+    if (!groupId) {
+        result.message = "No Crew Group is mapped to this Area.";
+        return result;
+    }
+
+    var group = new GlideRecord("sys_user_group");
+
+    var group = new GlideRecord("sys_user_group");
+
+if (!group.get(groupId)) {
+    result.message = "Mapped Crew Group record not found.";
+    return result;
+}
+
+if (group.getValue("active") != "1") {
+    result.message = "Mapped Crew Group is inactive.";
+    return result;
+}
+
+    result.crew_group = group.getDisplayValue("name");
+
+    // Update Assignment Group
+    request.setValue("assignment_group", groupId);
+    var updatedId = request.update();
+
+    if (!updatedId) {
+        result.message = "Failed to update Assignment Group.";
+        return result;
+    }
+
+    result.success = true;
+    result.message = "Crew Group assigned successfully.";
+
+    return result;
+
+})(inputs);
+]]></script>
+        <sys_class_name>sn_aia_tool</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 17:29:55</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>12ce78356c8953107f44525579512191</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Assign FSNOC Crew Group</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_tool_12ce78356c8953107f44525579512191</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 17:34:37</sys_updated_on>
+        <target_document/>
+        <target_document_table>sn_aia_tool</target_document_table>
+        <type>script</type>
+    </sn_aia_tool>
+</record_update>

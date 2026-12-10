@@ -4,6 +4,7 @@
         <element default="javascript:current.getTableName();" label="Class" max_length="80" name="sys_class_name" type="sys_class_name"/>
         <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
         <element default="true" label="Active" max_length="40" name="active" type="boolean"/>
+        <element label="Crew Group" max_length="32" name="crew_group" reference="sys_user_group" type="reference"/>
         <element label="Parent" max_length="32" name="parent" reference="x_2335532_field_0_ufs_area" type="reference"/>
         <element choice="1" label="Area Type" max_length="40" name="area_type" type="choice">
             <choice>
@@ -18,6 +19,9 @@
         </index>
         <index name="index2">
             <element name="sys_class_name"/>
+        </index>
+        <index name="index3">
+            <element name="crew_group"/>
         </index>
     </element>
 </database>

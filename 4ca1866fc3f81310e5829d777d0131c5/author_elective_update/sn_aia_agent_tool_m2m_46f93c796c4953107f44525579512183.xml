@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent_tool_m2m">
+    <sn_aia_agent_tool_m2m action="DELETE">
+        <active>true</active>
+        <agent display_value="Crew Recommendation Agent">9688aec4b58d53107f447d37a7f33356</agent>
+        <description>Retrieve the FSNOC area record and its mapped crew group using the area reference from the request.</description>
+        <display_mode>inline</display_mode>
+        <display_output>true</display_output>
+        <document_status/>
+        <entity>sn_aia_agent</entity>
+        <entity_id>9688aec4b58d53107f447d37a7f33356</entity_id>
+        <execution_mode>autopilot</execution_mode>
+        <inputs>[{"name":"area_sys_id","value":"","description":"area_sysid","mandatory":false},{"name":"crudInputs","value":{"operation":"lookup","table":{"value":"x_2335532_field_0_ufs_area","displayValue":"Area"},"query":"sys_id={{area_sys_id}}","returnFields":[{"name":"crew_group","label":"Crew Group","type":"reference","referenceTable":"sys_user_group","referenceTableDefaultField":"name","referenceKey":null,"id":"crew_group","sublabel":"crew_group"},{"name":"number","label":"Number","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"number","sublabel":"number"},{"name":"name","label":"Name","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"name","sublabel":"name"},{"name":"area_type","label":"Area Type","type":"choice","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"area_type","sublabel":"area_type"},{"name":"parent","label":"Parent","type":"reference","referenceTable":"x_2335532_field_0_ufs_area","referenceTableDefaultField":"name","referenceKey":null,"id":"parent","sublabel":"parent"}],"limit":"1","orderBy":"","sortType":""},"description":"CRUD Input Variables. These are already pre-defined. Under no circumstances should you prompt the user for this information or attempt to change these values."}]</inputs>
+        <max_auto_executions>10</max_auto_executions>
+        <name>Get FSNOC Area Crew Group</name>
+        <output_transformation_strategy>none</output_transformation_strategy>
+        <post_message/>
+        <post_processing_script/>
+        <pre_message/>
+        <pre_run>false</pre_run>
+        <requires_text_refined_message>false</requires_text_refined_message>
+        <requires_widget_transformation>true</requires_widget_transformation>
+        <should_display_refined_message>false</should_display_refined_message>
+        <sys_class_name>sn_aia_agent_tool_m2m</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 17:08:52</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>46f93c796c4953107f44525579512183</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Get FSNOC Area Crew Group</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_agent_tool_m2m_46f93c796c4953107f44525579512183</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 17:08:52</sys_updated_on>
+        <timeout/>
+        <tool display_value="Get FSNOC Area Crew Group">c2f9b8796c4953107f4452557951218d</tool>
+        <tool_attributes>{}</tool_attributes>
+        <transformation_instructions/>
+        <widgets>db0e858eff62b210f465ffffffffff2c</widgets>
+    </sn_aia_agent_tool_m2m>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>e105706197b0175007d2fd81c153af81</instance_id>
+        <instance_name>sya-nov-3729-0016</instance_name>
+        <name>sn_aia_agent_tool_m2m_46f93c796c4953107f44525579512183</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent_tool_m2m"><sn_aia_agent_tool_m2m action="INSERT_OR_UPDATE"><active>true</active><agent display_value="Crew Recommendation Agent">9688aec4b58d53107f447d37a7f33356</agent><description>Retrieve the FSNOC area record and its mapped crew group using the area reference from the request.</description><display_mode>inline</display_mode><display_output>true</display_output><document_status/><entity>sn_aia_agent</entity><entity_id>9688aec4b58d53107f447d37a7f33356</entity_id><execution_mode>autopilot</execution_mode><inputs>[{"name":"area_sys_id","value":"","description":"area_sysid","mandatory":false},{"name":"crudInputs","value":{"operation":"lookup","table":{"value":"x_2335532_field_0_ufs_area","displayValue":"Area"},"query":"sys_id={{area_sys_id}}","returnFields":[{"name":"crew_group","label":"Crew Group","type":"reference","referenceTable":"sys_user_group","referenceTableDefaultField":"name","referenceKey":null,"id":"crew_group","sublabel":"crew_group"},{"name":"number","label":"Number","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"number","sublabel":"number"},{"name":"name","label":"Name","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"name","sublabel":"name"},{"name":"area_type","label":"Area Type","type":"choice","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"area_type","sublabel":"area_type"},{"name":"parent","label":"Parent","type":"reference","referenceTable":"x_2335532_field_0_ufs_area","referenceTableDefaultField":"name","referenceKey":null,"id":"parent","sublabel":"parent"}],"limit":"1","orderBy":"","sortType":""},"description":"CRUD Input Variables. These are already pre-defined. Under no circumstances should you prompt the user for this information or attempt to change these values."}]</inputs><max_auto_executions>10</max_auto_executions><name>Get FSNOC Area Crew Group</name><output_transformation_strategy>none</output_transformation_strategy><post_message/><post_processing_script/><pre_message/><pre_run>false</pre_run><requires_text_refined_message>false</requires_text_refined_message><requires_widget_transformation>true</requires_widget_transformation><should_display_refined_message>false</should_display_refined_message><sys_class_name>sn_aia_agent_tool_m2m</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-09 17:08:52</sys_created_on><sys_domain>global</sys_domain><sys_id>46f93c796c4953107f44525579512183</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Get FSNOC Area Crew Group</sys_name><sys_overrides/><sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package><sys_policy/><sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope><sys_update_name>sn_aia_agent_tool_m2m_46f93c796c4953107f44525579512183</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-09 17:08:52</sys_updated_on><timeout/><tool display_value="Get FSNOC Area Crew Group">c2f9b8796c4953107f4452557951218d</tool><tool_attributes>{}</tool_attributes><transformation_instructions/><widgets>db0e858eff62b210f465ffffffffff2c</widgets></sn_aia_agent_tool_m2m></record_update>]]></payload>
+        <payload_hash>1247625597</payload_hash>
+        <record_name>Get FSNOC Area Crew Group</record_name>
+        <reverted_from/>
+        <source>673eca2f787013107f4444fcee1adc39</source>
+        <source_table>sys_update_set</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 17:08:52</sys_created_on>
+        <sys_id>86f93c796c4953107f44525579512187</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a25bc786eb0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 17:08:52</sys_updated_on>
+        <type>Agent Tool</type>
+        <update_guid>86f93c79a1495310f88d0a6f2a9e0c86</update_guid>
+        <update_guid_history>86f93c79a1495310f88d0a6f2a9e0c86:1247625597</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Get FSNOC Area Crew Group">237dbc716c8953107f4452557951216d</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 17:24:16</sys_created_on>
+        <sys_db_object display_value="" name="sn_aia_agent_tool_m2m">sn_aia_agent_tool_m2m</sys_db_object>
+        <sys_id>4a8aaba6990448de83085a77eb417204</sys_id>
+        <sys_metadata>46f93c796c4953107f44525579512183</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Get FSNOC Area Crew Group</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>sn_aia_agent_tool_m2m_46f93c796c4953107f44525579512183</sys_update_name>
+        <sys_update_version display_value="sn_aia_agent_tool_m2m_46f93c796c4953107f44525579512183">86f93c796c4953107f44525579512187</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 17:24:16</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

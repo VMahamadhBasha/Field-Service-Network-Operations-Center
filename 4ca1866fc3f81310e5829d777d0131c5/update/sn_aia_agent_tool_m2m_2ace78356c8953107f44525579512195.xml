@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent_tool_m2m">
+    <sn_aia_agent_tool_m2m action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <agent display_value="Crew Recommendation Agent">9688aec4b58d53107f447d37a7f33356</agent>
+        <description>Assigns the correct FSNOC crew group to an accepted request using the Crew Group mapped to its Area.</description>
+        <display_mode>inline</display_mode>
+        <display_output>true</display_output>
+        <document_status/>
+        <entity>sn_aia_agent</entity>
+        <entity_id>9688aec4b58d53107f447d37a7f33356</entity_id>
+        <execution_mode>copilot</execution_mode>
+        <inputs>[{"name":"request_sys_id","value":"","description":"","mandatory":false}]</inputs>
+        <max_auto_executions>10</max_auto_executions>
+        <name>Assign FSNOC Crew Group</name>
+        <output_transformation_strategy>none</output_transformation_strategy>
+        <post_message/>
+        <post_processing_script/>
+        <pre_message/>
+        <pre_run>false</pre_run>
+        <requires_text_refined_message>false</requires_text_refined_message>
+        <requires_widget_transformation>true</requires_widget_transformation>
+        <should_display_refined_message>false</should_display_refined_message>
+        <sys_class_name>sn_aia_agent_tool_m2m</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 17:29:55</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>2ace78356c8953107f44525579512195</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Assign FSNOC Crew Group</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_agent_tool_m2m_2ace78356c8953107f44525579512195</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 17:29:55</sys_updated_on>
+        <timeout/>
+        <tool display_value="Assign FSNOC Crew Group">12ce78356c8953107f44525579512191</tool>
+        <tool_attributes>{}</tool_attributes>
+        <transformation_instructions/>
+        <widgets>db0e858eff62b210f465ffffffffff2c</widgets>
+    </sn_aia_agent_tool_m2m>
+</record_update>

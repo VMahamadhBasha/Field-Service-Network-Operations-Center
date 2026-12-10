@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[
+api.controller = function($window) {
+    var c = this;
+
+    c.openRequest = function() {
+        if (!c.data || !c.data.requestUrl) {
+            c.data.errorMessage =
+                "Utility request form is currently unavailable.";
+            return;
+        }
+
+        $window.location.href = c.data.requestUrl;
+    };
+
+    c.reportOutage = function() {
+        if (!c.data || !c.data.outageUrl) {
+            c.data.errorMessage =
+                "Power outage reporting is currently unavailable.";
+            return;
+        }
+
+        $window.location.href = c.data.outageUrl;
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+.fsnoc-hero {
+  width: 100%;
+  background: #F4F6F4;
+  padding: 65px 6%;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.fsnoc-hero-inner {
+  max-width: 1250px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.fsnoc-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.fsnoc-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #42645F;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.fsnoc-eyebrow-line {
+  width: 28px;
+  height: 3px;
+  background: #C5A65A;
+  display: inline-block;
+}
+
+.fsnoc-hero h1 {
+  color: #063D38;
+  font-size: clamp(32px, 4vw, 53px);
+  line-height: 1.18;
+  font-weight: 750;
+  margin: 0 0 22px;
+  letter-spacing: -1.5px;
+}
+
+.fsnoc-hero h1 span {
+  color: #A58A49;
+}
+
+.fsnoc-hero-description {
+  color: #596B66;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 570px;
+  margin-bottom: 30px;
+}
+
+.fsnoc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.fsnoc-btn {
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fsnoc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fsnoc-btn-primary {
+  background: #063D38;
+  color: #FFFFFF;
+  border: 1px solid #063D38;
+}
+
+.fsnoc-btn-primary:hover:not(:disabled) {
+  background: #0B5149;
+  transform: translateY(-2px);
+}
+
+.fsnoc-btn-secondary {
+  background: #FFFFFF;
+  color: #063D38;
+  border: 1px solid #C9D4CF;
+}
+
+.fsnoc-btn-secondary:hover:not(:disabled) {
+  background: #E8EFEB;
+  border-color: #063D38;
+  transform: translateY(-2px);
+}
+
+.fsnoc-btn-arrow {
+  font-size: 20px;
+}
+
+.fsnoc-outage-icon {
+  color: #A58A49;
+  font-size: 19px;
+}
+
+.fsnoc-hero-note {
+  margin-top: 27px;
+  color: #64756F;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.fsnoc-status-dot {
+  width: 8px;
+  height: 8px;
+  background: #4B9272;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.fsnoc-hero-visual {
+  min-height: 365px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fsnoc-visual-card {
+  width: 100%;
+  max-width: 390px;
+  position: relative;
+  z-index: 2;
+  background: #063D38;
+  border-radius: 10px;
+  padding: 34px;
+  color: #FFFFFF;
+  box-shadow: 0 15px 40px rgba(6, 61, 56, 0.15);
+}
+
+.fsnoc-visual-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  background: #C5A65A;
+  color: #063D38;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 23px;
+}
+
+.fsnoc-visual-heading &gt; span {
+  color: #D6C58E;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.fsnoc-visual-heading h2 {
+  color: #FFFFFF;
+  font-size: 25px;
+  margin: 8px 0;
+  font-weight: 700;
+}
+
+.fsnoc-visual-heading p {
+  color: #C8D9D2;
+  font-size: 13px;
+  margin: 0;
+}
+
+.fsnoc-visual-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.2);
+  margin: 25px 0;
+}
+
+.fsnoc-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+  color: #E4EDE9;
+  font-size: 13px;
+}
+
+.fsnoc-feature-icon {
+  background: #C5A65A;
+  color: #063D38;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.fsnoc-visual-footer {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 20px;
+  margin-top: 24px;
+  color: #D6C58E;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.fsnoc-decoration {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(165,138,73,0.35);
+}
+
+.fsnoc-decoration-one {
+  width: 290px;
+  height: 290px;
+  top: 0;
+  right: 0;
+}
+
+.fsnoc-decoration-two {
+  width: 190px;
+  height: 190px;
+  bottom: 0;
+  left: 0;
+}
+
+.fsnoc-error {
+  margin-top: 15px;
+  color: #A12D2D;
+  font-size: 13px;
+}
+
+@media (max-width: 850px) {
+  .fsnoc-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .fsnoc-hero {
+    padding: 45px 6%;
+  }
+
+  .fsnoc-hero-visual {
+    min-height: 330px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fsnoc-hero {
+    padding: 35px 18px;
+  }
+
+  .fsnoc-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .fsnoc-hero-description {
+    font-size: 14px;
+  }
+
+  .fsnoc-hero-actions {
+    flex-direction: column;
+  }
+
+  .fsnoc-btn {
+    width: 100%;
+  }
+
+  .fsnoc-visual-card {
+    padding: 25px 20px;
+  }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>fsnoc_public_hero_banner</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>FSNOC Public Hero Banner</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[
+(function() {
+
+    var portalSuffix = "fsnoc";
+
+    var requestProducerId =
+        "67572d7401924a348bf7c6d1f487ecf3";
+
+    var outageProducerId =
+        "7da174e518744aa08af508adf057ec64";
+
+    data.errorMessage = "";
+
+    data.requestUrl = "/" + portalSuffix +
+        "?id=sc_cat_item&sys_id=" + requestProducerId;
+
+    data.outageUrl = "/" + portalSuffix +
+        "?id=sc_cat_item&sys_id=" + outageProducerId;
+
+    data.navigationReady = true;
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 13:56:21</sys_created_on>
+        <sys_id>8eedc8f16c0553107f4452557951215a</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>FSNOC Public Hero Banner</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_8eedc8f16c0553107f4452557951215a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 14:28:46</sys_updated_on>
+        <template><![CDATA[
+<section class="fsnoc-hero">
+  <div class="fsnoc-hero-inner">
+
+    <div class="fsnoc-hero-content">
+
+      <div class="fsnoc-eyebrow">
+        <span class="fsnoc-eyebrow-line"></span>
+        FIELD SERVICE NETWORK OPERATIONS CENTER
+      </div>
+
+      <h1>
+        Reliable Utility Services.<br>
+        <span>Connected Communities.</span>
+      </h1>
+
+      <p class="fsnoc-hero-description">
+        Access utility services, submit service requests and report
+        power outages through one simple platform.
+      </p>
+
+      <div class="fsnoc-hero-actions">
+
+        <button
+          type="button"
+          class="fsnoc-btn fsnoc-btn-primary"
+          ng-click="c.openRequest()"
+          ng-disabled="!c.data.navigationReady">
+
+          <span>Submit Utility Request</span>
+          <span class="fsnoc-btn-arrow">→</span>
+
+        </button>
+
+        <button
+          type="button"
+          class="fsnoc-btn fsnoc-btn-secondary"
+          ng-click="c.reportOutage()"
+          ng-disabled="!c.data.navigationReady">
+
+          <span class="fsnoc-outage-icon">⚡</span>
+          <span>Report Power Outage</span>
+
+        </button>
+
+      </div>
+
+      <div class="fsnoc-hero-note">
+        <span class="fsnoc-status-dot"></span>
+        Utility service support for your community
+      </div>
+
+      <div
+        class="fsnoc-error"
+        ng-if="c.data.errorMessage"
+        role="alert">
+        {{c.data.errorMessage}}
+      </div>
+
+    </div>
+
+    <div class="fsnoc-hero-visual">
+
+      <div class="fsnoc-visual-card">
+
+        <div class="fsnoc-visual-icon">
+          <span>⚡</span>
+        </div>
+
+        <div class="fsnoc-visual-heading">
+          <span>FSNOC</span>
+          <h2>Utility Services</h2>
+          <p>One platform. Connected operations.</p>
+        </div>
+
+        <div class="fsnoc-visual-divider"></div>
+
+        <div class="fsnoc-feature">
+          <span class="fsnoc-feature-icon">✓</span>
+          <span>Easy service request submission</span>
+        </div>
+
+        <div class="fsnoc-feature">
+          <span class="fsnoc-feature-icon">✓</span>
+          <span>Power outage reporting</span>
+        </div>
+
+        <div class="fsnoc-feature">
+          <span class="fsnoc-feature-icon">✓</span>
+          <span>Centralized utility operations</span>
+        </div>
+
+        <div class="fsnoc-visual-footer">
+          FIELD SERVICE NETWORK OPERATIONS
+        </div>
+
+      </div>
+
+      <div class="fsnoc-decoration fsnoc-decoration-one"></div>
+      <div class="fsnoc-decoration fsnoc-decoration-two"></div>
+
+    </div>
+
+  </div>
+</section>
+]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>8eedc8f16c0553107f4452557951215a</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 13:56:21</sys_created_on>
+        <sys_id>0eedc8f16c0553107f4452557951215f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 13:56:21</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

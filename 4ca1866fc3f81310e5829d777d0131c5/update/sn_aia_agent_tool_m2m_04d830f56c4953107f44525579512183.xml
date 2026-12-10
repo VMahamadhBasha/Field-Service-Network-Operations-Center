@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent_tool_m2m">
+    <sn_aia_agent_tool_m2m action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <agent display_value="Crew Recommendation Agent">9688aec4b58d53107f447d37a7f33356</agent>
+        <description>Retrieve the details of an existing FSNOC utility service request using its unique record sys_id. Return the request information required for complaint analysis, including its category, description, current state, priority, service connection and associated utility asset details where available. Only retrieve records matching the supplied request sys_id. Do not create, update or delete records.</description>
+        <display_mode>inline</display_mode>
+        <display_output>true</display_output>
+        <document_status/>
+        <entity>sn_aia_agent</entity>
+        <entity_id>9688aec4b58d53107f447d37a7f33356</entity_id>
+        <execution_mode>autopilot</execution_mode>
+        <inputs>[{"name":"request_sys_id","value":"","description":"Unique sys_id of the FSNOC request record that needs to be analysed.","mandatory":false},{"name":"crudInputs","value":{"operation":"lookup","table":{"value":"x_2335532_field_0_ufs_request","displayValue":"Request"},"query":"sys_id={{request_sys_id}}","returnFields":[{"name":"request_category","label":"Request Category","type":"choice","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"request_category","sublabel":"request_category"},{"name":"request_subtype","label":"Request Subtype","type":"choice","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"request_subtype","sublabel":"request_subtype"},{"name":"description","label":"Description","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"description","sublabel":"description"},{"name":"short_description","label":"Short description","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"short_description","sublabel":"short_description"},{"name":"number","label":"Number","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"number","sublabel":"number"},{"name":"state","label":"State","type":"choice","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"state","sublabel":"state"},{"name":"priority","label":"Priority","type":"choice","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"priority","sublabel":"priority"},{"name":"service_connection","label":"Service Connection","type":"reference","referenceTable":"x_2335532_field_0_ufs_svc_conn","referenceTableDefaultField":"service_number","referenceKey":null,"id":"service_connection","sublabel":"service_connection"},{"name":"area","label":"Area","type":"reference","referenceTable":"x_2335532_field_0_ufs_area","referenceTableDefaultField":"name","referenceKey":null,"id":"area","sublabel":"area"},{"name":"substation","label":"Substation","type":"reference","referenceTable":"x_2335532_field_0_ufs_substn","referenceTableDefaultField":"name","referenceKey":null,"id":"substation","sublabel":"substation"},{"name":"transformer","label":"Transformer","type":"reference","referenceTable":"x_2335532_field_0_ufs_xfrmr","referenceTableDefaultField":"name","referenceKey":null,"id":"transformer","sublabel":"transformer"},{"name":"feeder","label":"Feeder","type":"reference","referenceTable":"x_2335532_field_0_ufs_feeder","referenceTableDefaultField":"name","referenceKey":null,"id":"feeder","sublabel":"feeder"}],"limit":"2","orderBy":"","sortType":""},"description":"CRUD Input Variables. These are already pre-defined. Under no circumstances should you prompt the user for this information or attempt to change these values."}]</inputs>
+        <max_auto_executions>10</max_auto_executions>
+        <name>get record details</name>
+        <output_transformation_strategy>none</output_transformation_strategy>
+        <post_message/>
+        <post_processing_script/>
+        <pre_message/>
+        <pre_run>false</pre_run>
+        <requires_text_refined_message>false</requires_text_refined_message>
+        <requires_widget_transformation>true</requires_widget_transformation>
+        <should_display_refined_message>false</should_display_refined_message>
+        <sys_class_name>sn_aia_agent_tool_m2m</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 17:03:49</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>04d830f56c4953107f44525579512183</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>get record details</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_agent_tool_m2m_04d830f56c4953107f44525579512183</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 17:03:49</sys_updated_on>
+        <timeout/>
+        <tool display_value="get record details">80d8fcb56c4953107f44525579512113</tool>
+        <tool_attributes>{}</tool_attributes>
+        <transformation_instructions/>
+        <widgets>db0e858eff62b210f465ffffffffff2c</widgets>
+    </sn_aia_agent_tool_m2m>
+</record_update>

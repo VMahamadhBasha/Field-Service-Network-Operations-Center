@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_agent_access_role_mapping">
+    <sys_agent_access_role_mapping action="INSERT_OR_UPDATE">
+        <agent_access_config display_value="9688aec4b58d53107f447d37a7f33356">6ae8bee96c8513107f4452557951213a</agent_access_config>
+        <role display_value="x_2335532_field_0.fsnoc_demo_users_user" name="x_2335532_field_0.fsnoc_demo_users_user">15d03e1c04c153107f44d443ee80f5f7</role>
+        <sys_class_name>sys_agent_access_role_mapping</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 07:45:02</sys_created_on>
+        <sys_id>26e8bee96c8513107f445255795121fa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>9688aec4b58d53107f447d37a7f33356.x_2335532_field_0.fsnoc_demo_users_user</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_agent_access_role_mapping_26e8bee96c8513107f445255795121fa</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 07:45:02</sys_updated_on>
+    </sys_agent_access_role_mapping>
+</record_update>

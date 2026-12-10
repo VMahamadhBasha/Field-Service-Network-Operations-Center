@@ -7,159 +7,191 @@
 };]]></client_script>
         <controller_as>c</controller_as>
         <css>&#13;
-.fsnoc-requester-dashboard {&#13;
-  min-height: 100vh;&#13;
-  padding: 30px;&#13;
-  background: #f1f5f9;&#13;
-  font-family: Arial, sans-serif;&#13;
-  color: #1e293b;&#13;
+.requester-dashboard {&#13;
+    padding: 25px;&#13;
+    background: #f3f6fa;&#13;
+    font-family: Arial, sans-serif;&#13;
+    color: #173b63;&#13;
 }&#13;
 &#13;
 .requester-header {&#13;
-  display: flex;&#13;
-  justify-content: space-between;&#13;
-  align-items: center;&#13;
-  flex-wrap: wrap;&#13;
-  gap: 15px;&#13;
-  padding: 25px 30px;&#13;
-  background: linear-gradient(120deg, #102d4f, #17618a);&#13;
-  color: #ffffff;&#13;
-  border-radius: 12px;&#13;
-  margin-bottom: 25px;&#13;
+    background: #153e63;&#13;
+    color: white;&#13;
+    padding: 28px 32px;&#13;
+    border-radius: 14px;&#13;
+    display: flex;&#13;
+    justify-content: space-between;&#13;
+    align-items: center;&#13;
+    flex-wrap: wrap;&#13;
+    gap: 15px;&#13;
+    margin-bottom: 25px;&#13;
 }&#13;
 &#13;
 .requester-header h1 {&#13;
-  font-size: 28px;&#13;
-  font-weight: 700;&#13;
-  margin: 0 0 8px;&#13;
-  color: #ffffff;&#13;
+    color: white;&#13;
+    font-size: 32px;&#13;
+    margin: 0 0 10px;&#13;
 }&#13;
 &#13;
 .requester-header p {&#13;
-  margin: 0;&#13;
-  color: #dbeafe;&#13;
-  font-size: 14px;&#13;
+    color: white;&#13;
+    margin: 0;&#13;
 }&#13;
 &#13;
-.requester-badge {&#13;
-  background: #ffffff;&#13;
-  color: #164e78;&#13;
-  padding: 10px 18px;&#13;
-  border-radius: 20px;&#13;
-  font-size: 13px;&#13;
-  font-weight: 700;&#13;
+.requester-role {&#13;
+    background: white;&#13;
+    color: #153e63;&#13;
+    padding: 12px 22px;&#13;
+    border-radius: 25px;&#13;
+    font-weight: bold;&#13;
 }&#13;
 &#13;
-.requester-welcome {&#13;
-  background: #ffffff;&#13;
-  padding: 22px 25px;&#13;
-  border-radius: 10px;&#13;
-  margin-bottom: 25px;&#13;
-  border-left: 5px solid #1683b5;&#13;
+.welcome-section {&#13;
+    background: #e3effa;&#13;
+    padding: 25px;&#13;
+    border-radius: 12px;&#13;
+    margin-bottom: 25px;&#13;
 }&#13;
 &#13;
-.requester-welcome h2 {&#13;
-  margin: 0 0 10px;&#13;
-  color: #123456;&#13;
-  font-size: 21px;&#13;
+.welcome-section h2 {&#13;
+    color: #153e63;&#13;
+    font-size: 27px;&#13;
+    margin-top: 0;&#13;
 }&#13;
 &#13;
-.requester-welcome p {&#13;
-  margin: 0;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
-  line-height: 1.6;&#13;
+.welcome-section p {&#13;
+    color: #40566e;&#13;
+    font-size: 15px;&#13;
 }&#13;
 &#13;
-.requester-stats {&#13;
-  display: grid;&#13;
-  grid-template-columns: repeat(4, 1fr);&#13;
-  gap: 18px;&#13;
-  margin-bottom: 30px;&#13;
+.stats-grid {&#13;
+    display: grid;&#13;
+    grid-template-columns: repeat(4, minmax(0, 1fr));&#13;
+    gap: 18px;&#13;
+    margin-bottom: 28px;&#13;
 }&#13;
 &#13;
-.requester-stat-card {&#13;
-  background: #ffffff;&#13;
-  padding: 22px;&#13;
-  border-radius: 10px;&#13;
-  border-bottom: 4px solid #1683b5;&#13;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.05);&#13;
+.stat-card {&#13;
+    background: white;&#13;
+    padding: 24px;&#13;
+    border-radius: 12px;&#13;
+    border: 1px solid #d8e2ed;&#13;
+    border-left: 5px solid #1976bd;&#13;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);&#13;
 }&#13;
 &#13;
-.requester-stat-card h3 {&#13;
-  margin: 0 0 15px;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
-  font-weight: 600;&#13;
+.stat-card h3 {&#13;
+    color: #526b86;&#13;
+    font-size: 16px;&#13;
+    font-weight: 500;&#13;
 }&#13;
 &#13;
-.requester-stat-card p {&#13;
-  margin: 0;&#13;
-  color: #123456;&#13;
-  font-size: 30px;&#13;
-  font-weight: 700;&#13;
+.stat-card p {&#13;
+    color: #153e63;&#13;
+    font-size: 34px;&#13;
+    font-weight: bold;&#13;
+    margin-bottom: 0;&#13;
 }&#13;
 &#13;
-.requester-section h2 {&#13;
-  color: #123456;&#13;
-  font-size: 21px;&#13;
-  margin-bottom: 18px;&#13;
+.operation-section {&#13;
+    background: white;&#13;
+    padding: 25px;&#13;
+    margin-bottom: 25px;&#13;
+    border: 1px solid #d8e2ed;&#13;
+    border-radius: 13px;&#13;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);&#13;
 }&#13;
 &#13;
-.requester-action-grid {&#13;
-  display: grid;&#13;
-  grid-template-columns: repeat(2, 1fr);&#13;
-  gap: 18px;&#13;
-}&#13;
-&#13;
-.requester-action-card {&#13;
-  background: #ffffff;&#13;
-  padding: 22px;&#13;
-  border-radius: 10px;&#13;
-  border: 1px solid #e2e8f0;&#13;
-  transition: transform 0.2s, box-shadow 0.2s;&#13;
-}&#13;
-&#13;
-.requester-action-card:hover {&#13;
-  transform: translateY(-3px);&#13;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);&#13;
-}&#13;
-&#13;
-.requester-action-card h3 {&#13;
-  margin: 0 0 10px;&#13;
-  color: #17618a;&#13;
-  font-size: 17px;&#13;
-}&#13;
-&#13;
-.requester-action-card p {&#13;
-  margin: 0;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
-  line-height: 1.6;&#13;
-}&#13;
-&#13;
-@media (max-width: 768px) {&#13;
-  .requester-stats {&#13;
-    grid-template-columns: repeat(2, 1fr);&#13;
-  }&#13;
-&#13;
-  .requester-action-grid {&#13;
-    grid-template-columns: 1fr;&#13;
-  }&#13;
-&#13;
-  .fsnoc-requester-dashboard {&#13;
-    padding: 15px;&#13;
-  }&#13;
-}&#13;
-&#13;
-@media (max-width: 480px) {&#13;
-  .requester-stats {&#13;
-    grid-template-columns: 1fr;&#13;
-  }&#13;
-&#13;
-  .requester-header h1 {&#13;
+.operation-section h2 {&#13;
+    color: #153e63;&#13;
     font-size: 23px;&#13;
-  }&#13;
+    margin-top: 0;&#13;
+}&#13;
+&#13;
+.operation-section &gt; p {&#13;
+    color: #64748b;&#13;
+    margin-bottom: 20px;&#13;
+}&#13;
+&#13;
+.table-wrapper {&#13;
+    width: 100%;&#13;
+    overflow-x: auto;&#13;
+}&#13;
+&#13;
+.table-wrapper table {&#13;
+    width: 100%;&#13;
+    min-width: 700px;&#13;
+    border-collapse: collapse;&#13;
+    font-size: 14px;&#13;
+}&#13;
+&#13;
+.table-wrapper th {&#13;
+    background: #153e63;&#13;
+    color: white;&#13;
+    text-align: left;&#13;
+    padding: 15px 12px;&#13;
+    white-space: nowrap;&#13;
+}&#13;
+&#13;
+.table-wrapper td {&#13;
+    padding: 14px 12px;&#13;
+    border-bottom: 1px solid #e5eaf0;&#13;
+    color: #354b63;&#13;
+    vertical-align: top;&#13;
+}&#13;
+&#13;
+.table-wrapper tbody tr:nth-child(even) {&#13;
+    background: #f3f6fa;&#13;
+}&#13;
+&#13;
+.table-wrapper tbody tr:hover {&#13;
+    background: #e8f1fa;&#13;
+}&#13;
+&#13;
+.status {&#13;
+    background: #e3effa;&#13;
+    color: #174e7c;&#13;
+    padding: 6px 10px;&#13;
+    border-radius: 15px;&#13;
+    font-weight: bold;&#13;
+    font-size: 12px;&#13;
+}&#13;
+&#13;
+.empty {&#13;
+    text-align: center;&#13;
+    padding: 22px !important;&#13;
+    color: #718096 !important;&#13;
+}&#13;
+&#13;
+.no-user {&#13;
+    background: #fff3cd;&#13;
+    color: #795b13;&#13;
+    padding: 18px;&#13;
+    border-radius: 10px;&#13;
+}&#13;
+&#13;
+@media (max-width: 1000px) {&#13;
+    .stats-grid {&#13;
+        grid-template-columns: repeat(2, minmax(0, 1fr));&#13;
+    }&#13;
+}&#13;
+&#13;
+@media (max-width: 600px) {&#13;
+    .requester-dashboard {&#13;
+        padding: 12px;&#13;
+    }&#13;
+&#13;
+    .stats-grid {&#13;
+        grid-template-columns: 1fr;&#13;
+    }&#13;
+&#13;
+    .operation-section {&#13;
+        padding: 15px;&#13;
+    }&#13;
+&#13;
+    .requester-header h1 {&#13;
+        font-size: 25px;&#13;
+    }&#13;
 }&#13;
 </css>
         <data_table>sp_instance</data_table>
@@ -177,90 +209,386 @@
         <option_schema/>
         <public>false</public>
         <roles/>
-        <script><![CDATA[(function() {
-  /* populate the 'data' object */
-  /* e.g., data.table = $sp.getValue('table'); */
+        <script><![CDATA[
+(function() {
 
-})();]]></script>
+    data.totalRequests = 0;
+    data.pendingRequests = 0;
+    data.approvedRequests = 0;
+    data.completedRequests = 0;
+
+    data.newConnections = [];
+    data.outages = [];
+    data.requests = [];
+    data.connections = [];
+
+    data.requesterFound = false;
+    data.requesterName = '';
+
+    function display(gr, field) {
+        if (gr.isValidField(field)) {
+            return gr.getDisplayValue(field) || '-';
+        }
+        return '-';
+    }
+
+    // 1. Find active requester
+    var demo = new GlideRecord(
+        'x_2335532_field_0_fsnoc_demo_users'
+    );
+
+    demo.addQuery('active', true);
+    demo.addQuery('role', 'requester');
+    demo.query();
+
+    var userId = '';
+    var connectionIds = [];
+
+    if (demo.next()) {
+        userId = demo.getValue('user');
+        data.requesterName = demo.getDisplayValue('user');
+    }
+
+    if (userId) {
+
+        data.requesterFound = true;
+
+        // 2. Get requester's service connections
+        var conn = new GlideRecord(
+            'x_2335532_field_0_ufs_svc_conn'
+        );
+
+        conn.addQuery('customer', userId);
+        conn.query();
+
+        while (conn.next()) {
+
+            var connId = conn.getUniqueValue();
+            connectionIds.push(connId);
+
+            var c = {};
+
+            c.number = display(conn, 'number');
+            c.type = display(conn, 'connection_type');
+            c.status = display(conn, 'connection_status');
+            c.customer = display(conn, 'customer');
+            c.meter = display(conn, 'meter_number');
+            c.phone = display(conn, 'contact_phone');
+            c.street = display(conn, 'street');
+            c.door = display(conn, 'door_number');
+            c.village = display(conn, 'village');
+            c.transformer = display(conn, 'transformer');
+
+            data.connections.push(c);
+        }
+
+        if (connectionIds.length > 0) {
+
+            // 3. Get requests linked to service connections
+            var req = new GlideRecord(
+                'x_2335532_field_0_ufs_request'
+            );
+
+            req.addQuery(
+                'service_connection',
+                'IN',
+                connectionIds.join(',')
+            );
+
+            req.orderByDesc('sys_created_on');
+            req.query();
+
+            while (req.next()) {
+
+                var r = {};
+
+                r.number = display(req, 'number');
+                r.category = display(req, 'request_category');
+                r.subtype = display(req, 'request_subtype');
+                r.priority = display(req, 'priority');
+                r.area = display(req, 'area');
+                r.state = display(req, 'state');
+                r.description = display(req, 'description');
+
+                data.requests.push(r);
+                data.totalRequests++;
+
+                var state = r.state.toLowerCase();
+
+                if (
+                    state.indexOf('submitted') >= 0 ||
+                    state.indexOf('pending') >= 0
+                ) {
+                    data.pendingRequests++;
+                }
+
+                if (state.indexOf('approved') >= 0) {
+                    data.approvedRequests++;
+                }
+
+                if (
+                    state.indexOf('completed') >= 0 ||
+                    state.indexOf('closed') >= 0
+                ) {
+                    data.completedRequests++;
+                }
+
+                // New Connection operation
+                if (
+                    r.category.toLowerCase().indexOf(
+                        'new connection'
+                    ) >= 0
+                ) {
+                    data.newConnections.push(r);
+                }
+            }
+
+            // 4. Get outages linked to connections
+            var out = new GlideRecord(
+                'x_2335532_field_0_ufs_outage'
+            );
+
+            out.addQuery(
+                'service_connection',
+                'IN',
+                connectionIds.join(',')
+            );
+
+            out.orderBy('number');
+            out.query();
+
+            while (out.next()) {
+
+                var o = {};
+
+                o.number = display(out, 'number');
+                o.type = display(out, 'request_type');
+                o.subtype = display(out, 'request_subtype');
+                o.scope = display(out, 'outage_scope');
+                o.area = display(out, 'area');
+                o.description = display(out, 'description');
+                o.relatedRequest = display(
+                    out, 'consolidated_request'
+                );
+
+                data.outages.push(o);
+            }
+        }
+    }
+
+})();
+]]></script>
         <servicenow>false</servicenow>
         <sys_class_name>sp_widget</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-07 14:38:10</sys_created_on>
         <sys_id>93040e45f14153107f449539f5eaaf38</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_name>FSNOC Requester Dashboard Widget</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sp_widget_93040e45f14153107f449539f5eaaf38</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-07 14:38:10</sys_updated_on>
+        <sys_updated_on>2026-12-09 11:19:13</sys_updated_on>
         <template><![CDATA[
-<div class="fsnoc-requester-dashboard">
+<div class="requester-dashboard">
 
   <div class="requester-header">
     <div>
       <h1>Requester Dashboard</h1>
       <p>Field Service Network Operations Center</p>
     </div>
-    <span class="requester-badge">Requester</span>
+    <span class="requester-role">Requester</span>
   </div>
 
-  <div class="requester-welcome">
+  <div class="welcome-section">
     <h2>Welcome to FSNOC Services</h2>
     <p>Submit electricity service requests, report power outages and track your request progress.</p>
+    <p ng-if="data.requesterName">
+      Customer: {{data.requesterName}}
+    </p>
   </div>
 
-  <div class="requester-stats">
+  <!-- Summary Cards -->
+  <div class="stats-grid">
 
-    <div class="requester-stat-card">
+    <div class="stat-card">
       <h3>Total Requests</h3>
-      <p>05</p>
+      <p>{{data.totalRequests}}</p>
     </div>
 
-    <div class="requester-stat-card">
+    <div class="stat-card">
       <h3>Pending Requests</h3>
-      <p>02</p>
+      <p>{{data.pendingRequests}}</p>
     </div>
 
-    <div class="requester-stat-card">
+    <div class="stat-card">
       <h3>Approved Requests</h3>
-      <p>02</p>
+      <p>{{data.approvedRequests}}</p>
     </div>
 
-    <div class="requester-stat-card">
+    <div class="stat-card">
       <h3>Completed Requests</h3>
-      <p>01</p>
+      <p>{{data.completedRequests}}</p>
     </div>
 
   </div>
 
-  <div class="requester-section">
-    <h2>My Services</h2>
+  <!-- Operation 1 -->
+  <div class="operation-section">
+    <h2>1. New Connection Request</h2>
+    <p>View your new electricity connection applications.</p>
 
-    <div class="requester-action-grid">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Request Number</th>
+            <th>Connection Type</th>
+            <th>Priority</th>
+            <th>Area</th>
+            <th>Status</th>
+          </tr>
+        </thead>
 
-      <div class="requester-action-card">
-        <h3>New Connection Request</h3>
-        <p>Apply for a new electricity connection for your home or business.</p>
-      </div>
+        <tbody>
+          <tr ng-repeat="r in data.newConnections">
+            <td>{{r.number}}</td>
+            <td>{{r.subtype}}</td>
+            <td>{{r.priority}}</td>
+            <td>{{r.area}}</td>
+            <td>{{r.state}}</td>
+          </tr>
 
-      <div class="requester-action-card">
-        <h3>Report Power Outage</h3>
-        <p>Report electricity interruptions in your service area.</p>
-      </div>
-
-      <div class="requester-action-card">
-        <h3>Track My Requests</h3>
-        <p>Check the current status of your submitted service requests.</p>
-      </div>
-
-      <div class="requester-action-card">
-        <h3>Service Connection Details</h3>
-        <p>View your registered electricity service connection information.</p>
-      </div>
-
+          <tr ng-if="data.newConnections.length == 0">
+            <td colspan="5" class="empty">
+              No linked new connection applications found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+  </div>
+
+  <!-- Operation 2 -->
+  <div class="operation-section">
+    <h2>2. Report Power Outage</h2>
+    <p>View outages reported for your service connection.</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Outage Number</th>
+            <th>Request Type</th>
+            <th>Subtype</th>
+            <th>Scope</th>
+            <th>Area</th>
+            <th>Related Request</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr ng-repeat="o in data.outages">
+            <td>{{o.number}}</td>
+            <td>{{o.type}}</td>
+            <td>{{o.subtype}}</td>
+            <td>{{o.scope}}</td>
+            <td>{{o.area}}</td>
+            <td>{{o.relatedRequest}}</td>
+          </tr>
+
+          <tr ng-if="data.outages.length == 0">
+            <td colspan="6" class="empty">
+              No outage records found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Operation 3 -->
+  <div class="operation-section">
+    <h2>3. Track My Requests</h2>
+    <p>Track the current status of your submitted requests.</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Request Number</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Area</th>
+            <th>Description</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr ng-repeat="r in data.requests">
+            <td>{{r.number}}</td>
+            <td>{{r.category}}</td>
+            <td>{{r.priority}}</td>
+            <td>{{r.area}}</td>
+            <td>{{r.description}}</td>
+            <td><span class="status">{{r.state}}</span></td>
+          </tr>
+
+          <tr ng-if="data.requests.length == 0">
+            <td colspan="6" class="empty">
+              No requests found for your service connection.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Operation 4 -->
+  <div class="operation-section">
+    <h2>4. Service Connection Details</h2>
+    <p>View your registered electricity connection information.</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Service Number</th>
+            <th>Customer</th>
+            <th>Connection Type</th>
+            <th>Meter Number</th>
+            <th>Contact Phone</th>
+            <th>Village</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr ng-repeat="c in data.connections">
+            <td>{{c.number}}</td>
+            <td>{{c.customer}}</td>
+            <td>{{c.type}}</td>
+            <td>{{c.meter}}</td>
+            <td>{{c.phone}}</td>
+            <td>{{c.village}}</td>
+            <td>{{c.status}}</td>
+          </tr>
+
+          <tr ng-if="data.connections.length == 0">
+            <td colspan="7" class="empty">
+              No service connections found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="no-user" ng-if="!data.requesterFound">
+    No active FSNOC requester account found. Please log in again.
   </div>
 
 </div>
