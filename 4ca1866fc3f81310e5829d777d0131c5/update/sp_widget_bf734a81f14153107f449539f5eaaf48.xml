@@ -7,159 +7,123 @@
 };]]></client_script>
         <controller_as>c</controller_as>
         <css>&#13;
-.fsnoc-officer-dashboard {&#13;
-  min-height: 100vh;&#13;
-  padding: 30px;&#13;
-  background: #f1f5f9;&#13;
-  font-family: Arial, sans-serif;&#13;
-  color: #1e293b;&#13;
+.head-dashboard {&#13;
+    padding: 25px;&#13;
+    background: #f4f7fb;&#13;
+    font-family: Arial, sans-serif;&#13;
+    color: #263445;&#13;
 }&#13;
 &#13;
-.officer-header {&#13;
-  display: flex;&#13;
-  justify-content: space-between;&#13;
-  align-items: center;&#13;
-  flex-wrap: wrap;&#13;
-  gap: 15px;&#13;
-  padding: 25px 30px;&#13;
-  background: linear-gradient(120deg, #102d4f, #17618a);&#13;
-  color: #ffffff;&#13;
-  border-radius: 12px;&#13;
-  margin-bottom: 25px;&#13;
+.dashboard-header {&#13;
+    background: #123b65;&#13;
+    color: white;&#13;
+    padding: 25px;&#13;
+    border-radius: 10px;&#13;
+    margin-bottom: 25px;&#13;
 }&#13;
 &#13;
-.officer-header h1 {&#13;
-  font-size: 28px;&#13;
-  font-weight: 700;&#13;
-  margin: 0 0 8px;&#13;
-  color: #ffffff;&#13;
+.dashboard-header h1 {&#13;
+    font-size: 28px;&#13;
+    font-weight: bold;&#13;
+    margin-top: 0;&#13;
 }&#13;
 &#13;
-.officer-header p {&#13;
-  margin: 0;&#13;
-  color: #dbeafe;&#13;
-  font-size: 14px;&#13;
+.dashboard-header p {&#13;
+    font-size: 15px;&#13;
 }&#13;
 &#13;
-.officer-badge {&#13;
-  background: #ffffff;&#13;
-  color: #164e78;&#13;
-  padding: 10px 18px;&#13;
-  border-radius: 20px;&#13;
-  font-size: 13px;&#13;
-  font-weight: 700;&#13;
+.kpi-container {&#13;
+    display: grid;&#13;
+    grid-template-columns: repeat(4, 1fr);&#13;
+    gap: 18px;&#13;
+    margin-bottom: 25px;&#13;
 }&#13;
 &#13;
-.officer-welcome {&#13;
-  background: #ffffff;&#13;
-  padding: 22px 25px;&#13;
-  border-radius: 10px;&#13;
-  margin-bottom: 25px;&#13;
-  border-left: 5px solid #1683b5;&#13;
+.kpi-card {&#13;
+    background: white;&#13;
+    padding: 22px;&#13;
+    border-radius: 10px;&#13;
+    border-left: 5px solid #1685c5;&#13;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);&#13;
 }&#13;
 &#13;
-.officer-welcome h2 {&#13;
-  margin: 0 0 10px;&#13;
-  color: #123456;&#13;
-  font-size: 21px;&#13;
+.kpi-card h4 {&#13;
+    font-size: 14px;&#13;
+    color: #526477;&#13;
 }&#13;
 &#13;
-.officer-welcome p {&#13;
-  margin: 0;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
-  line-height: 1.6;&#13;
+.kpi-card h2 {&#13;
+    font-size: 30px;&#13;
+    color: #123b65;&#13;
+    margin-bottom: 0;&#13;
 }&#13;
 &#13;
-.officer-stats {&#13;
-  display: grid;&#13;
-  grid-template-columns: repeat(4, 1fr);&#13;
-  gap: 18px;&#13;
-  margin-bottom: 30px;&#13;
+.section-card {&#13;
+    background: white;&#13;
+    padding: 22px;&#13;
+    margin-bottom: 22px;&#13;
+    border-radius: 10px;&#13;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);&#13;
+    overflow-x: auto;&#13;
 }&#13;
 &#13;
-.officer-stat-card {&#13;
-  background: #ffffff;&#13;
-  padding: 22px;&#13;
-  border-radius: 10px;&#13;
-  border-bottom: 4px solid #1683b5;&#13;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.05);&#13;
+.section-card h2 {&#13;
+    color: #123b65;&#13;
+    font-size: 21px;&#13;
+    margin-top: 0;&#13;
 }&#13;
 &#13;
-.officer-stat-card h3 {&#13;
-  margin: 0 0 15px;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
-  font-weight: 600;&#13;
+.section-card p {&#13;
+    color: #64748b;&#13;
 }&#13;
 &#13;
-.officer-stat-card p {&#13;
-  margin: 0;&#13;
-  color: #123456;&#13;
-  font-size: 30px;&#13;
-  font-weight: 700;&#13;
+.status-summary {&#13;
+    display: flex;&#13;
+    flex-wrap: wrap;&#13;
+    gap: 15px;&#13;
+    margin: 15px 0;&#13;
 }&#13;
 &#13;
-.officer-section h2 {&#13;
-  color: #123456;&#13;
-  font-size: 21px;&#13;
-  margin-bottom: 18px;&#13;
+.status-summary span {&#13;
+    background: #eaf2fa;&#13;
+    padding: 10px 15px;&#13;
+    border-radius: 6px;&#13;
+    font-weight: bold;&#13;
 }&#13;
 &#13;
-.officer-action-grid {&#13;
-  display: grid;&#13;
-  grid-template-columns: repeat(2, 1fr);&#13;
-  gap: 18px;&#13;
+table {&#13;
+    width: 100%;&#13;
+    border-collapse: collapse;&#13;
+    margin-top: 15px;&#13;
+    min-width: 600px;&#13;
 }&#13;
 &#13;
-.officer-action-card {&#13;
-  background: #ffffff;&#13;
-  padding: 22px;&#13;
-  border-radius: 10px;&#13;
-  border: 1px solid #e2e8f0;&#13;
-  transition: transform 0.2s, box-shadow 0.2s;&#13;
+th {&#13;
+    background: #123b65;&#13;
+    color: white;&#13;
+    padding: 12px;&#13;
+    text-align: left;&#13;
 }&#13;
 &#13;
-.officer-action-card:hover {&#13;
-  transform: translateY(-3px);&#13;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);&#13;
+td {&#13;
+    padding: 12px;&#13;
+    border-bottom: 1px solid #e2e8f0;&#13;
 }&#13;
 &#13;
-.officer-action-card h3 {&#13;
-  margin: 0 0 10px;&#13;
-  color: #17618a;&#13;
-  font-size: 17px;&#13;
+tr:hover {&#13;
+    background: #f1f6fb;&#13;
 }&#13;
 &#13;
-.officer-action-card p {&#13;
-  margin: 0;&#13;
-  color: #64748b;&#13;
-  font-size: 14px;&#13;
-  line-height: 1.6;&#13;
+@media (max-width: 900px) {&#13;
+    .kpi-container {&#13;
+        grid-template-columns: repeat(2, 1fr);&#13;
+    }&#13;
 }&#13;
 &#13;
-@media (max-width: 768px) {&#13;
-  .officer-stats {&#13;
-    grid-template-columns: repeat(2, 1fr);&#13;
-  }&#13;
-&#13;
-  .officer-action-grid {&#13;
-    grid-template-columns: 1fr;&#13;
-  }&#13;
-&#13;
-  .fsnoc-officer-dashboard {&#13;
-    padding: 15px;&#13;
-  }&#13;
-}&#13;
-&#13;
-@media (max-width: 480px) {&#13;
-  .officer-stats {&#13;
-    grid-template-columns: 1fr;&#13;
-  }&#13;
-&#13;
-  .officer-header h1 {&#13;
-    font-size: 23px;&#13;
-  }&#13;
+@media (max-width: 550px) {&#13;
+    .kpi-container {&#13;
+        grid-template-columns: 1fr;&#13;
+    }&#13;
 }&#13;
 </css>
         <data_table>sp_instance</data_table>
@@ -177,90 +141,236 @@
         <option_schema/>
         <public>false</public>
         <roles/>
-        <script><![CDATA[(function() {
-  /* populate the 'data' object */
-  /* e.g., data.table = $sp.getValue('table'); */
+        <script><![CDATA[
+(function() {
+    data.requestCount = 0;
+    data.outageCount = 0;
+    data.permitCount = 0;
 
-})();]]></script>
+    data.acceptedRequests = 0;
+    data.rejectedRequests = 0;
+    data.closedRequests = 0;
+
+    data.submittedPermits = 0;
+    data.completedPermits = 0;
+
+    data.requests = [];
+    data.outages = [];
+    data.permits = [];
+
+    // SERVICE REQUESTS
+    var req = new GlideRecord('x_2335532_field_0_ufs_request');
+    req.orderByDesc('sys_created_on');
+    req.query();
+
+    while (req.next()) {
+        data.requestCount++;
+
+        var state = req.getDisplayValue('state');
+
+        if (state == 'Accepted') {
+            data.acceptedRequests++;
+        } else if (state == 'Rejected') {
+            data.rejectedRequests++;
+        } else if (state == 'Closed') {
+            data.closedRequests++;
+        }
+
+        if (data.requests.length < 10) {
+            data.requests.push({
+                number: req.getDisplayValue('number'),
+                category: req.getDisplayValue('request_category'),
+                area: req.getDisplayValue('area'),
+                state: state,
+                priority: req.getDisplayValue('priority')
+            });
+        }
+    }
+
+    // OUTAGES
+    var outage = new GlideRecord('x_2335532_field_0_ufs_outage');
+    outage.orderByDesc('sys_created_on');
+    outage.query();
+
+    while (outage.next()) {
+        data.outageCount++;
+
+        if (data.outages.length < 10) {
+            data.outages.push({
+                number: outage.getDisplayValue('number'),
+                type: outage.getDisplayValue('request_type'),
+                area: outage.getDisplayValue('area'),
+                scope: outage.getDisplayValue('outage_scope'),
+                connection: outage.getDisplayValue('service_connection')
+            });
+        }
+    }
+
+    // WORK PERMITS
+    var permit = new GlideRecord('x_2335532_field_0_ufs_permit');
+    permit.orderByDesc('sys_created_on');
+    permit.query();
+
+    while (permit.next()) {
+        data.permitCount++;
+
+        var permitState = permit.getDisplayValue('state');
+
+        if (permitState == 'Submitted') {
+            data.submittedPermits++;
+        } else if (permitState == 'Completed') {
+            data.completedPermits++;
+        }
+
+        if (data.permits.length < 10) {
+            data.permits.push({
+                number: permit.getDisplayValue('number'),
+                priority: permit.getDisplayValue('priority'),
+                state: permitState,
+                assignedTo: permit.getDisplayValue('assigned_to')
+            });
+        }
+    }
+})();
+]]></script>
         <servicenow>false</servicenow>
         <sys_class_name>sp_widget</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-07 14:35:41</sys_created_on>
         <sys_id>bf734a81f14153107f449539f5eaaf48</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_name>FSNOC Officer Dashboard Widget</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sp_widget_bf734a81f14153107f449539f5eaaf48</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-07 14:35:41</sys_updated_on>
+        <sys_updated_on>2026-12-10 05:34:50</sys_updated_on>
         <template><![CDATA[
-<div class="fsnoc-officer-dashboard">
+<div class="head-dashboard">
 
-  <div class="officer-header">
-    <div>
-      <h1>Head Officer Dashboard</h1>
-      <p>Field Service Network Operations Center</p>
-    </div>
-    <span class="officer-badge">Head Officer</span>
+  <div class="dashboard-header">
+    <h1>Head Officer Dashboard</h1>
+    <p>Field Service Network Operations Center</p>
+    <h3>Welcome to Officer Operations</h3>
+    <p>Monitor service requests, power outages and field operations.</p>
   </div>
 
-  <div class="officer-welcome">
-    <h2>Welcome to Officer Operations</h2>
-    <p>Monitor utility service requests, power outages and field operations across all areas.</p>
-  </div>
+  <div class="kpi-container">
 
-  <div class="officer-stats">
-
-    <div class="officer-stat-card">
-      <h3>Total Service Requests</h3>
-      <p>85</p>
+    <div class="kpi-card">
+      <h4>Total Service Requests</h4>
+      <h2>{{data.requestCount}}</h2>
     </div>
 
-    <div class="officer-stat-card">
-      <h3>Active Power Outages</h3>
-      <p>08</p>
+    <div class="kpi-card">
+      <h4>Reported Outages</h4>
+      <h2>{{data.outageCount}}</h2>
     </div>
 
-    <div class="officer-stat-card">
-      <h3>Resolved Outages</h3>
-      <p>32</p>
+    <div class="kpi-card">
+      <h4>Submitted Permits</h4>
+      <h2>{{data.submittedPermits}}</h2>
     </div>
 
-    <div class="officer-stat-card">
-      <h3>Pending Approvals</h3>
-      <p>12</p>
+    <div class="kpi-card">
+      <h4>Completed Permits</h4>
+      <h2>{{data.completedPermits}}</h2>
     </div>
 
   </div>
 
-  <div class="officer-section">
-    <h2>Officer Operations</h2>
+  <div class="section-card">
+    <h2>Service Request Monitoring</h2>
+    <p>Review customer service connection requests.</p>
 
-    <div class="officer-action-grid">
-
-      <div class="officer-action-card">
-        <h3>Service Request Monitoring</h3>
-        <p>Review and monitor customer service connection requests.</p>
-      </div>
-
-      <div class="officer-action-card">
-        <h3>Outage Monitoring</h3>
-        <p>Monitor reported power outages and restoration activities.</p>
-      </div>
-
-      <div class="officer-action-card">
-        <h3>Field Operations Overview</h3>
-        <p>Track work orders and field team activities.</p>
-      </div>
-
-      <div class="officer-action-card">
-        <h3>Reports and Analytics</h3>
-        <p>Review operational reports and utility performance.</p>
-      </div>
-
+    <div class="status-summary">
+      <span>Accepted: {{data.acceptedRequests}}</span>
+      <span>Rejected: {{data.rejectedRequests}}</span>
+      <span>Closed: {{data.closedRequests}}</span>
     </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Request Number</th>
+          <th>Category</th>
+          <th>Area</th>
+          <th>Priority</th>
+          <th>State</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="item in data.requests">
+          <td>{{item.number}}</td>
+          <td>{{item.category}}</td>
+          <td>{{item.area}}</td>
+          <td>{{item.priority}}</td>
+          <td>{{item.state}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-card">
+    <h2>Outage Monitoring</h2>
+    <p>View reported power outages and their locations.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Outage Number</th>
+          <th>Request Type</th>
+          <th>Area</th>
+          <th>Outage Scope</th>
+          <th>Service Connection</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="item in data.outages">
+          <td>{{item.number}}</td>
+          <td>{{item.type}}</td>
+          <td>{{item.area}}</td>
+          <td>{{item.scope}}</td>
+          <td>{{item.connection}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-card">
+    <h2>Field Operations Overview</h2>
+    <p>Monitor work permit submissions and completion.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Permit Number</th>
+          <th>Priority</th>
+          <th>Assigned To</th>
+          <th>State</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="item in data.permits">
+          <td>{{item.number}}</td>
+          <td>{{item.priority}}</td>
+          <td>{{item.assignedTo}}</td>
+          <td>{{item.state}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-card">
+    <h2>Reports and Analytics</h2>
+    <p>Service request and field permit summary.</p>
+    <ul>
+      <li>Total Requests: {{data.requestCount}}</li>
+      <li>Total Reported Outages: {{data.outageCount}}</li>
+      <li>Total Work Permits: {{data.permitCount}}</li>
+      <li>Completed Permits: {{data.completedPermits}}</li>
+    </ul>
   </div>
 
 </div>

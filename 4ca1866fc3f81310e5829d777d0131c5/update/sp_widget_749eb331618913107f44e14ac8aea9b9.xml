@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[
+api.controller = function($window) {
+
+    var c = this;
+
+    c.openRequest = function() {
+
+        if (!c.data || !c.data.requestUrl) {
+            c.data.errorMessage =
+                "The New Connection Request page is currently unavailable.";
+            return;
+        }
+
+        $window.location.href = c.data.requestUrl;
+    };
+
+    c.openLogin = function() {
+
+        if (!c.data || !c.data.loginUrl) {
+            c.data.errorMessage =
+                "The FSNOC Login page is currently unavailable.";
+            return;
+        }
+
+        $window.location.href = c.data.loginUrl;
+    };
+
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+.fsnoc-hero {
+  width: 100%;
+  padding: 65px 6%;
+  background: linear-gradient(120deg, #102b46, #145b83, #087e9d);
+  color: #ffffff;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.fsnoc-hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.fsnoc-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.fsnoc-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c7e9f8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.fsnoc-eyebrow-line {
+  width: 28px;
+  height: 3px;
+  background: #5cd6e8;
+  display: inline-block;
+}
+
+.fsnoc-hero-content h1 {
+  margin: 0 0 22px;
+  color: #ffffff;
+  font-size: 43px;
+  line-height: 1.25;
+  font-weight: 750;
+}
+
+.fsnoc-hero-content h1 span {
+  color: #8ee5f0;
+}
+
+.fsnoc-hero-description {
+  max-width: 650px;
+  margin: 0;
+  color: #e1edf5;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.fsnoc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.fsnoc-btn {
+  min-height: 50px;
+  padding: 14px 21px;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fsnoc-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.fsnoc-btn:focus {
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+}
+
+.fsnoc-btn-primary {
+  background: #ffffff;
+  color: #123b59;
+}
+
+.fsnoc-btn-primary:hover:not(:disabled) {
+  background: #dff5fb;
+  color: #123b59;
+  transform: translateY(-2px);
+}
+
+.fsnoc-btn-secondary {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.8);
+  color: #ffffff;
+}
+
+.fsnoc-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.fsnoc-btn-arrow {
+  font-size: 19px;
+}
+
+.fsnoc-hero-error {
+  margin-top: 18px;
+  color: #ffe2e2;
+  font-size: 14px;
+}
+
+/* Right-side visual */
+.fsnoc-hero-visual {
+  min-height: 300px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fsnoc-visual-circle {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+.fsnoc-circle-one {
+  width: 270px;
+  height: 270px;
+}
+
+.fsnoc-circle-two {
+  width: 205px;
+  height: 205px;
+}
+
+.fsnoc-power-icon {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-size: 58px;
+  box-shadow: 0 0 45px rgba(120, 225, 245, 0.18);
+}
+
+.fsnoc-visual-caption {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: 6px;
+  color: #ffffff;
+}
+
+.fsnoc-visual-caption strong {
+  font-size: 16px;
+}
+
+.fsnoc-visual-caption span {
+  font-size: 12px;
+  color: #d2eaf3;
+}
+
+/* Intro section */
+.fsnoc-public-intro {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 38px 20px 45px;
+  text-align: center;
+}
+
+.fsnoc-public-intro h2 {
+  margin: 0 0 13px;
+  color: #153b59;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.fsnoc-public-intro &gt; p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.fsnoc-public-info {
+  max-width: 780px;
+  margin: 25px auto 0;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid #d8e8f1;
+  border-radius: 8px;
+  background: #f4f9fc;
+  color: #36566d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.fsnoc-public-info .glyphicon {
+  color: #087e9d;
+  font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .fsnoc-hero {
+    padding: 42px 20px;
+  }
+
+  .fsnoc-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .fsnoc-hero-content h1 {
+    font-size: 31px;
+  }
+
+  .fsnoc-hero-description {
+    font-size: 14px;
+  }
+
+  .fsnoc-hero-actions {
+    flex-direction: column;
+  }
+
+  .fsnoc-btn {
+    width: 100%;
+  }
+
+  .fsnoc-hero-visual {
+    min-height: 240px;
+  }
+
+  .fsnoc-circle-one {
+    width: 220px;
+    height: 220px;
+  }
+
+  .fsnoc-circle-two {
+    width: 165px;
+    height: 165px;
+  }
+
+  .fsnoc-public-intro h2 {
+    font-size: 23px;
+  }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Copy of FSNOC Public Hero Banner</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[
+(function() {
+
+    // FSNOC Service Portal configuration
+    var portalSuffix = "fsnoc";
+
+    // Existing New Connection Record Producer
+    var requestProducerId =
+        "67572d7401924a348bf7c6d1f487ecf3";
+
+    // Existing FSNOC Login page
+    var loginPageId = "fsnoc_login";
+
+    // Build portal URLs
+    data.requestUrl =
+        "/" + portalSuffix +
+        "?id=sc_cat_item&sys_id=" + requestProducerId;
+
+    data.loginUrl =
+        "/" + portalSuffix +
+        "?id=" + loginPageId;
+
+    // Navigation status
+    data.navigationReady = true;
+
+    data.errorMessage = "";
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 07:27:51</sys_created_on>
+        <sys_id>749eb331618913107f44e14ac8aea9b9</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Copy of FSNOC Public Hero Banner</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_749eb331618913107f44e14ac8aea9b9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 07:35:32</sys_updated_on>
+        <template><![CDATA[
+<section class="fsnoc-hero">
+  <div class="fsnoc-hero-inner">
+
+    <div class="fsnoc-hero-content">
+
+      <div class="fsnoc-eyebrow">
+        <span class="fsnoc-eyebrow-line"></span>
+        FIELD SERVICE NETWORK OPERATIONS CENTER
+      </div>
+
+      <h1>
+        Reliable Utility Services.<br>
+        <span>Connected Communities.</span>
+      </h1>
+
+      <p class="fsnoc-hero-description">
+        Access electricity services, apply for a new connection,
+        and connect with your local utility network through one
+        simple platform.
+      </p>
+
+      <div class="fsnoc-hero-actions">
+
+        <button
+          type="button"
+          class="fsnoc-btn fsnoc-btn-primary"
+          ng-click="c.openRequest()"
+          ng-disabled="!c.data.navigationReady">
+          <span class="glyphicon glyphicon-plug"
+                aria-hidden="true"></span>
+          <span>New Connection Request</span>
+          <span class="fsnoc-btn-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button
+          type="button"
+          class="fsnoc-btn fsnoc-btn-secondary"
+          ng-click="c.openLogin()"
+          ng-disabled="!c.data.navigationReady">
+          <span class="glyphicon glyphicon-log-in"
+                aria-hidden="true"></span>
+          <span>Login</span>
+        </button>
+
+      </div>
+
+      <p class="fsnoc-hero-error"
+         ng-if="c.data.errorMessage"
+         role="alert">
+        {{c.data.errorMessage}}
+      </p>
+
+    </div>
+
+    <div class="fsnoc-hero-visual" aria-hidden="true">
+      <div class="fsnoc-visual-circle fsnoc-circle-one"></div>
+      <div class="fsnoc-visual-circle fsnoc-circle-two"></div>
+      <div class="fsnoc-power-icon">
+        <span class="glyphicon glyphicon-flash"></span>
+      </div>
+      <div class="fsnoc-visual-caption">
+        <strong>Smart Utility Network</strong>
+        <span>Reliable service. Better connectivity.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="fsnoc-public-intro">
+
+  <h2>Welcome to FSNOC</h2>
+
+  <p>
+    Start your new electricity connection application online.
+    Existing customers and authorized staff can log in to access
+    their respective dashboards and services.
+  </p>
+
+  <div class="fsnoc-public-info">
+    <span class="glyphicon glyphicon-info-sign"
+          aria-hidden="true"></span>
+    <span>
+      Public users can apply for a new electricity connection.
+      Other utility services are available after login.
+    </span>
+  </div>
+
+</section>
+
+]]></template>
+    </sp_widget>
+</record_update>
