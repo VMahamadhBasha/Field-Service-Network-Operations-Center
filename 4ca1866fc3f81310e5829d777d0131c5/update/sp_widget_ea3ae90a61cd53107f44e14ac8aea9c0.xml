@@ -1,0 +1,1275 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[
+api.controller = function($window) {
+    var c = this;
+
+    // Your Service Portal URL suffix
+    var portalPath = '/fsnoc';
+
+    // Confirmed Record Producer sys_ids
+    var utilityRequestProducerId = '67572d7401924a348bf7c6d1f487ecf3';
+    var powerOutageProducerId = '7da174e518744aa08af508adf057ec64';
+
+    // Open the shared Utility Service Request producer
+    c.applyNewConnection = function() {
+        openProducer(utilityRequestProducerId);
+    };
+
+    // Meter Fault uses the same producer.
+    // It is not a separate Record Producer.
+    c.reportMeterFault = function() {
+        var url = portalPath +
+            '?id=sc_cat_item&sys_id=' + utilityRequestProducerId +
+            '&sysparm_variable_u_request_category=meter_fault';
+
+        $window.location.href = url;
+    };
+
+    // Power Outage has its own Record Producer
+    c.reportPowerOutage = function() {
+        openProducer(powerOutageProducerId);
+    };
+
+    // Common navigation function
+    function openProducer(producerId) {
+        var url = portalPath +
+            '?id=sc_cat_item&sys_id=' + producerId;
+
+        $window.location.href = url;
+    }
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+/* ==========================================
+   FSNOC EXISTING USER DASHBOARD
+   Complete Responsive CSS
+   ========================================== */
+
+/* MAIN DASHBOARD */
+
+.fsnoc-dashboard {
+    width: 100%;
+    min-height: 100vh;
+    padding: 32px;
+    background: #f3f6fa;
+    color: #243447;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.fsnoc-dashboard * {
+    box-sizing: border-box;
+}
+
+/* WELCOME PANEL */
+
+.welcome-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 230px;
+    padding: 42px 48px;
+    margin-bottom: 30px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #082f49, #075b68, #087c73);
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(8, 47, 73, 0.15);
+}
+
+.welcome-content {
+    max-width: 780px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: #f0cf83;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.welcome-panel h1 {
+    color: #ffffff;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 8px 0 14px;
+}
+
+.welcome-panel p {
+    color: #e1edf2;
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.welcome-location {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.welcome-icon {
+    font-size: 90px;
+    padding: 20px;
+    opacity: 0.95;
+}
+
+/* DEMO LABEL */
+
+.demo-label {
+    display: inline-block;
+    background: #fff1d5;
+    color: #946000;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+}
+
+/* SUMMARY CARDS */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 26px;
+    min-height: 175px;
+    border: 1px solid #e9eef3;
+    border-bottom: 4px solid #0b7772;
+    box-shadow: 0 4px 15px rgba(31, 55, 75, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(31, 55, 75, 0.10);
+}
+
+.summary-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 24px;
+}
+
+.summary-icon.blue {
+    background: #e5f1ff;
+    color: #2366b1;
+}
+
+.summary-icon.orange {
+    background: #fff0dc;
+    color: #c47a13;
+}
+
+.summary-icon.green {
+    background: #e1f6e9;
+    color: #20804a;
+}
+
+.summary-icon.red {
+    background: #ffe8e8;
+    color: #c43f3f;
+}
+
+.summary-card h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #103d50;
+    margin: 15px 0 4px;
+    line-height: 1.2;
+}
+
+.summary-card p {
+    font-size: 17px;
+    font-weight: 750;
+    color: #253d4d;
+    margin: 0 0 7px;
+}
+
+.summary-card small {
+    color: #778897;
+    font-size: 13px;
+}
+
+/* GENERAL SECTION PANELS */
+
+.section-panel {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e8edf2;
+    border-radius: 17px;
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 16px rgba(31, 55, 75, 0.045);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: #103d50;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.section-heading p {
+    color: #788895;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* QUICK SERVICES */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 250px;
+    padding: 25px;
+    border: 1px solid #e3eaf0;
+    border-radius: 15px;
+    background: #ffffff;
+    transition: all 0.25s ease;
+}
+
+.service-card:hover {
+    border-color: #0b7772;
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(15, 70, 75, 0.09);
+}
+
+.service-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 30px;
+}
+
+.service-icon.blue {
+    background: #e5f1ff;
+}
+
+.service-icon.orange {
+    background: #fff0dc;
+}
+
+.service-icon.red {
+    background: #ffe8e8;
+}
+
+.service-card h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: #103d50;
+    margin: 18px 0 8px;
+}
+
+.service-card p {
+    font-size: 15px;
+    color: #738390;
+    line-height: 1.65;
+    margin: 0 0 20px;
+    flex-grow: 1;
+}
+
+/* SERVICE BUTTONS */
+
+.service-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 20px;
+    min-height: 46px;
+    background: #08766b;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.service-btn:hover {
+    background: #064f4a;
+    transform: translateY(-2px);
+}
+
+.service-btn:focus {
+    outline: 3px solid rgba(8, 118, 107, 0.25);
+    outline-offset: 3px;
+}
+
+.service-btn span {
+    font-size: 19px;
+}
+
+/* RECENT REQUESTS AND CONNECTIONS */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.content-grid &gt; .section-panel {
+    min-width: 0;
+    height: 100%;
+}
+
+/* REQUEST ITEMS */
+
+.request-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #edf1f4;
+}
+
+.request-item:last-child {
+    border-bottom: none;
+}
+
+.request-info {
+    min-width: 0;
+}
+
+.request-info strong {
+    display: block;
+    color: #16465a;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.request-info p {
+    color: #465d6c;
+    font-size: 15px;
+    margin: 0 0 5px;
+}
+
+.request-info small {
+    color: #8b99a5;
+    font-size: 13px;
+}
+
+/* STATUS PILLS */
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.status-warning {
+    background: #fff1d8;
+    color: #98600a;
+}
+
+.status-success {
+    background: #e1f5e8;
+    color: #187445;
+}
+
+.status-info {
+    background: #e5efff;
+    color: #285caa;
+}
+
+.status-neutral {
+    background: #edf0f3;
+    color: #5e6c78;
+}
+
+/* CONNECTION CARDS */
+
+.connection-card {
+    padding: 19px 0;
+    border-bottom: 1px solid #edf1f4;
+}
+
+.connection-card:last-child {
+    border-bottom: none;
+}
+
+.connection-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.connection-header strong {
+    display: block;
+    color: #16465a;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.connection-header small {
+    color: #83919c;
+    font-size: 13px;
+}
+
+.active-status {
+    background: #e1f5e8;
+    color: #187445;
+    padding: 7px 12px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.connection-details &gt; div {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 11px 0;
+    border-bottom: 1px solid #f0f3f5;
+}
+
+.connection-details &gt; div:last-child {
+    border-bottom: none;
+}
+
+.connection-details span {
+    color: #84919c;
+    font-size: 14px;
+}
+
+.connection-details strong {
+    color: #344e5c;
+    font-size: 14px;
+    text-align: right;
+    max-width: 60%;
+    overflow-wrap: anywhere;
+}
+
+/* OUTAGE UPDATES */
+
+.outage-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    border: 1px solid #f0e5cc;
+    border-left: 5px solid #d79a28;
+    border-radius: 12px;
+    background: #fffdf8;
+    margin-bottom: 15px;
+}
+
+.outage-card:last-child {
+    margin-bottom: 0;
+}
+
+.outage-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    background: #fff0d4;
+    border-radius: 13px;
+    font-size: 28px;
+}
+
+.outage-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.outage-info strong {
+    font-size: 14px;
+    color: #9a690e;
+}
+
+.outage-info h3 {
+    font-size: 18px;
+    color: #173e50;
+    margin: 6px 0;
+    font-weight: 800;
+}
+
+.outage-info p {
+    font-size: 14px;
+    color: #738390;
+    margin: 0 0 7px;
+}
+
+.outage-info small {
+    font-size: 12px;
+    color: #8c989f;
+}
+
+/* NOTIFICATIONS */
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 18px 0;
+    border-bottom: 1px solid #edf1f4;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #e8f2ff;
+    font-size: 20px;
+}
+
+.notification-content {
+    min-width: 0;
+}
+
+.notification-content strong {
+    display: block;
+    color: #16465a;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.notification-content p {
+    color: #657985;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 6px;
+}
+
+.notification-content small {
+    color: #929da5;
+    font-size: 12px;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    padding: 25px;
+    text-align: center;
+    color: #8997a2;
+    background: #f8fafb;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 8px;
+    border-top: 1px solid #dfe6ec;
+    color: #758693;
+}
+
+.dashboard-footer strong {
+    display: block;
+    color: #075b68;
+    font-size: 21px;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.dashboard-footer p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.footer-right small {
+    color: #929da5;
+    font-size: 12px;
+}
+
+/* TABLET RESPONSIVE DESIGN */
+
+@media screen and (max-width: 1100px) {
+
+    .fsnoc-dashboard {
+        padding: 23px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media screen and (max-width: 650px) {
+
+    .fsnoc-dashboard {
+        padding: 14px;
+    }
+
+    .welcome-panel {
+        padding: 27px 23px;
+        min-height: auto;
+        border-radius: 15px;
+    }
+
+    .welcome-panel h1 {
+        font-size: 27px;
+    }
+
+    .welcome-panel p {
+        font-size: 15px;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .welcome-location {
+        font-size: 13px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .summary-card {
+        padding: 18px;
+        min-height: 155px;
+    }
+
+    .summary-card h2 {
+        font-size: 30px;
+    }
+
+    .summary-card p {
+        font-size: 15px;
+    }
+
+    .summary-card small {
+        font-size: 11px;
+    }
+
+    .section-panel {
+        padding: 19px;
+        margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .service-card {
+        min-height: auto;
+        padding: 21px;
+    }
+
+    .service-card h3 {
+        font-size: 19px;
+    }
+
+    .service-card p {
+        min-height: auto;
+    }
+
+    .request-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .outage-card {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .connection-details &gt; div {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .connection-details strong {
+        text-align: left;
+        max-width: 100%;
+    }
+
+    .dashboard-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-right {
+        align-items: flex-start;
+    }
+
+}
+
+/* SMALL MOBILE DEVICES */
+
+@media screen and (max-width: 380px) {
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-panel h1 {
+        font-size: 24px;
+    }
+
+    .status-pill {
+        white-space: normal;
+    }
+
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Public demo dashboard with mock utility service data</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>fsnoc-existing-user-dashboard</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>FSNOC Existing User Dashboard</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[
+(function() {
+
+    // -----------------------------------------
+    // DASHBOARD MODE
+    // -----------------------------------------
+    data.isMockData = true;
+    data.dashboardTitle = "My Utility Dashboard";
+    data.lastUpdated = "10 December 2026";
+
+    // -----------------------------------------
+    // USER INFORMATION
+    // -----------------------------------------
+    data.user = {
+        name: gs.getUserDisplayName() || "Guest User",
+        role: "Utility Customer",
+        location: "Gandhi Nagar"
+    };
+
+    // -----------------------------------------
+    // DASHBOARD SUMMARY CARDS
+    // -----------------------------------------
+    data.stats = [
+        {
+            label: "Total Requests",
+            value: 12,
+            description: "All submitted requests",
+            icon: "fa-file-text-o"
+        },
+        {
+            label: "In Progress",
+            value: 3,
+            description: "Currently being processed",
+            icon: "fa-clock-o"
+        },
+        {
+            label: "Resolved",
+            value: 7,
+            description: "Successfully completed",
+            icon: "fa-check-circle"
+        },
+        {
+            label: "Active Outages",
+            value: 2,
+            description: "Reported in your area",
+            icon: "fa-bolt"
+        }
+    ];
+
+    // -----------------------------------------
+    // SERVICE CONNECTIONS
+    // -----------------------------------------
+    data.connections = [
+        {
+            meterNumber: "MTR-2026-001",
+            connectionType: "Residential",
+            status: "Active",
+            address: "Door No. 12, Gandhi Nagar",
+            transformer: "Gandhi Nagar Transformer 01"
+        },
+        {
+            meterNumber: "MTR-2026-002",
+            connectionType: "Residential",
+            status: "Active",
+            address: "Door No. 24, Gandhi Nagar",
+            transformer: "Gandhi Nagar Transformer 01"
+        }
+    ];
+
+    // -----------------------------------------
+    // RECENT SERVICE REQUESTS
+    // -----------------------------------------
+    data.requests = [
+        {
+            number: "UFSREQ1001",
+            category: "New Connection",
+            subtype: "Residential Connection",
+            date: "10 Dec 2026",
+            status: "In Progress",
+            statusClass: "warning"
+        },
+        {
+            number: "UFSREQ1002",
+            category: "Meter Fault",
+            subtype: "Meter Not Working",
+            date: "08 Dec 2026",
+            status: "Under Review",
+            statusClass: "info"
+        },
+        {
+            number: "UFSREQ1003",
+            category: "Power Outage",
+            subtype: "Complete Power Failure",
+            date: "06 Dec 2026",
+            status: "Resolved",
+            statusClass: "success"
+        },
+        {
+            number: "UFSREQ1004",
+            category: "Meter Fault",
+            subtype: "Incorrect Reading",
+            date: "04 Dec 2026",
+            status: "Closed",
+            statusClass: "neutral"
+        }
+    ];
+
+    // -----------------------------------------
+    // POWER OUTAGE UPDATES
+    // -----------------------------------------
+    data.outages = [
+        {
+            number: "OUT-1001",
+            location: "Gandhi Nagar",
+            affectedArea: "Gandhi Nagar Main Street",
+            status: "Crew Assigned",
+            statusClass: "warning",
+            lastUpdated: "Today, 10:30 AM"
+        },
+        {
+            number: "OUT-1002",
+            location: "Gandhi Nagar",
+            affectedArea: "Gandhi Nagar 2nd Street",
+            status: "Restoration in Progress",
+            statusClass: "info",
+            lastUpdated: "Today, 11:15 AM"
+        }
+    ];
+
+    // -----------------------------------------
+    // CUSTOMER NOTIFICATIONS
+    // -----------------------------------------
+    data.notifications = [
+        {
+            title: "Request Under Review",
+            message: "Your request UFSREQ1002 is currently being reviewed.",
+            time: "Today",
+            type: "info"
+        },
+        {
+            title: "Power Restoration Update",
+            message: "Restoration work is progressing in your area.",
+            time: "Today",
+            type: "success"
+        },
+        {
+            title: "Request Received",
+            message: "Your new connection request has been received successfully.",
+            time: "Yesterday",
+            type: "info"
+        }
+    ];
+
+    // -----------------------------------------
+    // QUICK SERVICE ACTIONS
+    // -----------------------------------------
+    data.actions = [
+        {
+            title: "New Connection",
+            description: "Apply for a new electricity connection",
+            icon: "plus-circle",
+            producerId: "67572d7401924a348bf7c6d1f487ecf3"
+        },
+        {
+            title: "Report Meter Fault",
+            description: "Report a problem with your electricity meter",
+            icon: "alert-circle",
+            producerId: "67572d7401924a348bf7c6d1f487ecf3"
+        },
+        {
+            title: "Report Power Outage",
+            description: "Report a power interruption",
+            icon: "zap",
+            producerId: "7da174e518744aa08af508adf057ec64"
+        }
+    ];
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 15:23:48</sys_created_on>
+        <sys_id>ea3ae90a61cd53107f44e14ac8aea9c0</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>FSNOC Existing User Dashboard</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_ea3ae90a61cd53107f44e14ac8aea9c0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 17:33:50</sys_updated_on>
+        <template><![CDATA[
+<div class="fsnoc-dashboard">
+
+  <!-- WELCOME HEADER -->
+  <section class="welcome-panel">
+    <div class="welcome-content">
+      <span class="eyebrow">FIELD SERVICE NETWORK OPERATIONS CENTER</span>
+      <h1>Welcome back, {{c.data.user.name || 'Customer'}}!</h1>
+      <p>
+        Manage your electricity services, track requests,
+        and stay informed about power updates.
+      </p>
+      <div class="welcome-location">
+        <span>]]>📍<![CDATA[</span>
+        <span>{{c.data.user.location || 'Gandhi Nagar'}}</span>
+        <span class="demo-label">DEMO MODE</span>
+      </div>
+    </div>
+    <div class="welcome-icon">⚡</div>
+  </section>
+
+  <!-- SUMMARY CARDS -->
+  <section class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon blue">]]>📋<![CDATA[</div>
+      <h2>{{c.data.stats[0].value || 8}}</h2>
+      <p>My Requests</p>
+      <small>All submitted requests</small>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon orange">]]>🔄<![CDATA[</div>
+      <h2>{{c.data.stats[1].value || 3}}</h2>
+      <p>In Progress</p>
+      <small>Currently being handled</small>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon green">✓</div>
+      <h2>{{c.data.stats[2].value || 4}}</h2>
+      <p>Resolved</p>
+      <small>Successfully completed</small>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon red">⚡</div>
+      <h2>{{c.data.stats[3].value || 1}}</h2>
+      <p>Active Outages</p>
+      <small>Outage updates</small>
+    </div>
+
+  </section>
+
+  <!-- QUICK SERVICES -->
+  <section class="section-panel">
+    <div class="section-heading">
+      <div>
+        <h2>Quick Services</h2>
+        <p>Choose a service to get started.</p>
+      </div>
+    </div>
+
+    <div class="service-grid">
+
+      <!-- NEW CONNECTION -->
+      <div class="service-card">
+        <div class="service-icon blue">]]>🔌<![CDATA[</div>
+        <h3>New Connection</h3>
+        <p>Apply for a new electricity connection.</p>
+        <button class="service-btn"
+                ng-click="c.applyNewConnection()">
+          Apply Now <span>→</span>
+        </button>
+      </div>
+
+      <!-- METER FAULT -->
+      <div class="service-card">
+        <div class="service-icon orange">]]>🔧<![CDATA[</div>
+        <h3>Meter Fault</h3>
+        <p>Report a problem with your electricity meter.</p>
+        <button class="service-btn"
+                ng-click="c.reportMeterFault()">
+          Report Issue <span>→</span>
+        </button>
+      </div>
+
+      <!-- POWER OUTAGE -->
+      <div class="service-card">
+        <div class="service-icon red">⚡</div>
+        <h3>Power Outage</h3>
+        <p>Report a power interruption in your area.</p>
+        <button class="service-btn"
+                ng-click="c.reportPowerOutage()">
+          Report Outage <span>→</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RECENT REQUESTS AND CONNECTIONS -->
+  <section class="content-grid">
+
+    <!-- RECENT REQUESTS -->
+    <div class="section-panel">
+      <div class="section-heading">
+        <div>
+          <h2>Recent Requests</h2>
+          <p>Track your latest service activities.</p>
+        </div>
+        <span class="demo-label">SAMPLE DATA</span>
+      </div>
+
+      <div class="empty-state"
+           ng-if="!c.data.requests || !c.data.requests.length">
+        No request records available.
+      </div>
+
+      <div class="request-item"
+           ng-repeat="request in c.data.requests track by $index">
+
+        <div class="request-info">
+          <strong>{{request.number}}</strong>
+          <p>{{request.category || request.type}}</p>
+          <small>{{request.date}}</small>
+        </div>
+
+        <span class="status-pill"
+              ng-class="{
+                'status-warning': request.statusClass === 'warning' ||
+                                  request.statusClass === 'status-progress',
+                'status-success': request.statusClass === 'success' ||
+                                  request.statusClass === 'status-resolved',
+                'status-info': request.statusClass === 'info' ||
+                               request.statusClass === 'status-review',
+                'status-neutral': request.statusClass === 'neutral'
+              }">
+          {{request.status}}
+        </span>
+
+      </div>
+    </div>
+
+    <!-- SERVICE CONNECTIONS -->
+    <div class="section-panel">
+      <div class="section-heading">
+        <div>
+          <h2>My Service Connections</h2>
+          <p>Your registered electricity connections.</p>
+        </div>
+      </div>
+
+      <div class="empty-state"
+           ng-if="!c.data.connections || !c.data.connections.length">
+        No connection records available.
+      </div>
+
+      <div class="connection-card"
+           ng-repeat="connection in c.data.connections track by $index">
+
+        <div class="connection-header">
+          <div>
+            <strong>{{connection.meterNumber}}</strong>
+            <small>{{connection.connectionType}}</small>
+          </div>
+          <span class="active-status">
+            {{connection.status}}
+          </span>
+        </div>
+
+        <div class="connection-details">
+          <div>
+            <span>Address</span>
+            <strong>{{connection.address}}</strong>
+          </div>
+          <div>
+            <span>Transformer</span>
+            <strong>{{connection.transformer}}</strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- OUTAGE UPDATES -->
+  <section class="section-panel">
+    <div class="section-heading">
+      <div>
+        <h2>Power Outage Updates</h2>
+        <p>Stay informed about electricity interruptions.</p>
+      </div>
+    </div>
+
+    <div class="empty-state"
+         ng-if="!c.data.outages || !c.data.outages.length">
+      No outage updates available.
+    </div>
+
+    <div class="outage-card"
+         ng-repeat="outage in c.data.outages track by $index">
+
+      <div class="outage-icon">⚡</div>
+
+      <div class="outage-info">
+        <strong>{{outage.number}}</strong>
+        <h3>{{outage.location}}</h3>
+        <p>{{outage.affectedArea}}</p>
+        <small>Last updated: {{outage.lastUpdated}}</small>
+      </div>
+
+      <span class="status-pill status-warning">
+        {{outage.status}}
+      </span>
+
+    </div>
+  </section>
+
+  <!-- NOTIFICATIONS -->
+  <section class="section-panel">
+    <div class="section-heading">
+      <div>
+        <h2>Notifications</h2>
+        <p>Latest service announcements and updates.</p>
+      </div>
+    </div>
+
+    <div class="empty-state"
+         ng-if="!c.data.notifications || !c.data.notifications.length">
+      No notifications available.
+    </div>
+
+    <div class="notification-item"
+         ng-repeat="notification in c.data.notifications track by $index">
+
+      <div class="notification-icon">]]>🔔<![CDATA[</div>
+
+      <div class="notification-content">
+        <strong>{{notification.title}}</strong>
+        <p>{{notification.message}}</p>
+        <small>{{notification.time}}</small>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="dashboard-footer">
+    <div>
+      <strong>FSNOC ⚡</strong>
+      <p>Field Service Network Operations Center</p>
+    </div>
+
+    <div class="footer-right">
+      <span>Customer Service Portal</span>
+      <small>Demonstration environment · Sample information</small>
+    </div>
+  </footer>
+
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

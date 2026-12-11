@@ -8,8 +8,8 @@
         <document_status/>
         <entity>sn_aia_agent</entity>
         <entity_id>9688aec4b58d53107f447d37a7f33356</entity_id>
-        <execution_mode>copilot</execution_mode>
-        <inputs>[{"name":"request_sys_id","value":"","description":"","mandatory":false}]</inputs>
+        <execution_mode>autopilot</execution_mode>
+        <inputs>[{"name":"request_sys_id","value":"","description":"Sys ID of the FSNOC Request record to which the Crew Group must be assigned.","mandatory":true},{"name":"area_sys_id","value":"","description":"Sys ID of the Area reference retrieved from the Request record by Tool 1.","mandatory":true}]</inputs>
         <max_auto_executions>10</max_auto_executions>
         <name>Assign FSNOC Crew Group</name>
         <output_transformation_strategy>none</output_transformation_strategy>
@@ -25,7 +25,7 @@
         <sys_created_on>2026-12-09 17:29:55</sys_created_on>
         <sys_domain>global</sys_domain>
         <sys_id>2ace78356c8953107f44525579512195</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_name>Assign FSNOC Crew Group</sys_name>
         <sys_overrides/>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
@@ -33,7 +33,7 @@
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sn_aia_agent_tool_m2m_2ace78356c8953107f44525579512195</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-09 17:29:55</sys_updated_on>
+        <sys_updated_on>2026-12-10 16:47:00</sys_updated_on>
         <timeout/>
         <tool display_value="Assign FSNOC Crew Group">12ce78356c8953107f44525579512191</tool>
         <tool_attributes>{}</tool_attributes>

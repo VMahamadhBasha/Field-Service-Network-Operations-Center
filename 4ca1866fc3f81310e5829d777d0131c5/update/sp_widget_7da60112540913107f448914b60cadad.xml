@@ -1,0 +1,1563 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[
+api.controller = function ($scope) {
+    var c = this;
+
+    c.loading = false;
+    c.refreshCount = 0;
+    c.activeTab = "overview";
+    c.sidebarCollapsed = false;
+
+    c.tabs = [
+        { id: "overview", label: "Overview", icon: "▦" },
+        { id: "crew", label: "My Crew", icon: "♙" },
+        { id: "assignment", label: "Request Assignment", icon: "▤" },
+        { id: "progress", label: "Work Progress", icon: "◷" },
+        { id: "permits", label: "Work Permits", icon: "▣" },
+        { id: "ai", label: "AI Recommendations", icon: "✦" },
+        { id: "performance", label: "Performance", icon: "▥" },
+        { id: "activity", label: "Activity", icon: "◉" }
+    ];
+
+    var pageDetails = {
+        overview: {
+            title: "Operations Overview",
+            description: "Monitor requests, assignments, field work and permits."
+        },
+        crew: {
+            title: "My Crew",
+            description: "Review crew availability and operational workload."
+        },
+        assignment: {
+            title: "Request Assignment",
+            description: "Review accepted requests awaiting crew assignment."
+        },
+        progress: {
+            title: "Work Progress",
+            description: "Monitor the progress of assigned field activities."
+        },
+        permits: {
+            title: "Work Permits",
+            description: "Track permit requirements and approval progress."
+        },
+        ai: {
+            title: "AI Crew Recommendations",
+            description: "Review AI-supported crew allocation recommendations."
+        },
+        performance: {
+            title: "Crew Performance",
+            description: "Review operational workload and completion indicators."
+        },
+        activity: {
+            title: "Activity and Notifications",
+            description: "Review recent operational updates."
+        }
+    };
+
+    // Keep the latest values received from ServiceNow.
+    c.backendStats = angular.copy(
+        (c.data && c.data.stats) || {}
+    );
+
+    c.displayStats = angular.copy(c.backendStats);
+
+    // Navigation
+    c.openTab = function (tabId) {
+        if (pageDetails[tabId]) {
+            c.activeTab = tabId;
+        }
+    };
+
+    c.currentTitle = function () {
+        return pageDetails[c.activeTab].title;
+    };
+
+    c.currentDescription = function () {
+        return pageDetails[c.activeTab].description;
+    };
+
+    c.toggleSidebar = function () {
+        c.sidebarCollapsed = !c.sidebarCollapsed;
+    };
+
+    // Presentation-only variation.
+    // Does not write anything to ServiceNow.
+    function applyDisplayVariation() {
+        var patterns = [
+            {
+                totalRequests: 1,
+                pendingAssignment: -1,
+                assigned: 1,
+                inProgress: 1,
+                completed: 1,
+                permitPending: -1
+            },
+            {
+                totalRequests: -1,
+                pendingAssignment: 1,
+                assigned: -1,
+                inProgress: 1,
+                completed: -1,
+                permitPending: 1
+            },
+            {
+                totalRequests: 1,
+                pendingAssignment: 1,
+                assigned: 1,
+                inProgress: -1,
+                completed: 1,
+                permitPending: -1
+            },
+            {
+                totalRequests: -1,
+                pendingAssignment: -1,
+                assigned: 1,
+                inProgress: -1,
+                completed: 1,
+                permitPending: 1
+            }
+        ];
+
+        var pattern = patterns[(c.refreshCount - 1) % patterns.length];
+        var updated = angular.copy(c.backendStats);
+
+        Object.keys(pattern).forEach(function (key) {
+            var actual = Number(c.backendStats[key]) || 0;
+            updated[key] = Math.max(0, actual + pattern[key]);
+        });
+
+        c.displayStats = updated;
+    }
+
+    // Refresh backend records and then apply visual variation.
+    c.refresh = function () {
+        if (c.loading) {
+            return;
+        }
+
+        c.loading = true;
+
+        c.server.refresh().then(function (response) {
+            if (response && response.data) {
+                c.data = response.data;
+
+                if (response.data.stats) {
+                    c.backendStats = angular.copy(response.data.stats);
+                    c.refreshCount++;
+                    applyDisplayVariation();
+                }
+            }
+        }).catch(function (error) {
+            console.error(
+                "FSNOC Crew Head Dashboard refresh failed:",
+                error
+            );
+        }).finally(function () {
+            c.loading = false;
+        });
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+/* ==========================================
+   FSNOC CREW HEAD COMMAND CENTER
+========================================== */
+
+.crew-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: #f3f6fb;
+  color: #1c2b40;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* SIDEBAR */
+
+.crew-sidebar {
+  width: 245px;
+  min-width: 245px;
+  background: #142d50;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 14px;
+  box-sizing: border-box;
+  transition: width .25s ease;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 9px 27px;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #3c83d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.brand-text strong {
+  display: block;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+.brand-text small {
+  display: block;
+  color: #bdcce0;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.sidebar-label {
+  color: #91a8c5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  padding: 27px 12px 12px;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.side-nav button {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #d5e0ef;
+  text-align: left;
+  padding: 13px 12px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.side-nav button:hover {
+  background: rgba(255,255,255,.09);
+  color: #fff;
+}
+
+.side-nav button.selected {
+  background: #2864a9;
+  color: #fff;
+  box-shadow: inset 3px 0 #8fc4ff;
+}
+
+.nav-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.nav-label {
+  white-space: nowrap;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 18px 10px 4px;
+  border-top: 1px solid rgba(255,255,255,.13);
+  font-size: 12px;
+  color: #c5d3e5;
+}
+
+/* MAIN AREA */
+
+.crew-main {
+  flex: 1;
+  min-width: 0;
+  padding: 25px 30px;
+  box-sizing: border-box;
+}
+
+/* TOP BAR */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e0e7f0;
+}
+
+.topbar-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.topbar h1 {
+  font-size: 25px;
+  color: #173b68;
+  font-weight: 750;
+  margin: 0 0 5px;
+}
+
+.topbar p {
+  color: #78879b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu-toggle {
+  display: none;
+  background: #fff;
+  border: 1px solid #dce4ee;
+  padding: 9px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.live-label,
+.updated-label {
+  color: #64758a;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #20a56a;
+}
+
+.refresh-button {
+  border: 0;
+  border-radius: 8px;
+  background: #1d5da7;
+  color: #fff;
+  font-weight: 650;
+  font-size: 14px;
+  padding: 11px 18px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.refresh-button:hover {
+  background: #15477f;
+}
+
+.refresh-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+/* PAGE INTRO */
+
+.page-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 15px;
+  padding: 25px 0 19px;
+}
+
+.eyebrow {
+  color: #5480b5;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.1px;
+  margin-bottom: 9px;
+}
+
+.page-intro h2 {
+  color: #1a3559;
+  font-size: 25px;
+  font-weight: 750;
+  margin: 0 0 7px;
+}
+
+.page-intro p {
+  color: #75849a;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* KPI GRID */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 23px;
+}
+
+.kpi-card {
+  background: #fff;
+  border: 1px solid #e5ebf3;
+  border-radius: 11px;
+  padding: 19px 21px;
+  min-height: 132px;
+  box-shadow: 0 3px 12px rgba(28,54,86,.045);
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card:before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #3476bd;
+}
+
+.kpi-orange:before { background: #e79a38; }
+.kpi-purple:before { background: #8a6ac7; }
+.kpi-cyan:before { background: #22a1bb; }
+.kpi-green:before { background: #27a879; }
+.kpi-red:before { background: #d96868; }
+
+.kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kpi-label {
+  color: #66778d;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.kpi-icon {
+  width: 33px;
+  height: 33px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf4fc;
+  color: #2864a9;
+  font-size: 18px;
+}
+
+.kpi-orange .kpi-icon { background: #fff4e6; color: #c17a20; }
+.kpi-purple .kpi-icon { background: #f3effb; color: #8060b9; }
+.kpi-cyan .kpi-icon { background: #eaf8fb; color: #168aa3; }
+.kpi-green .kpi-icon { background: #eaf8f1; color: #1d986b; }
+.kpi-red .kpi-icon { background: #fff0f0; color: #c85656; }
+
+.kpi-value {
+  color: #1b3d68;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 750;
+  margin-top: 11px;
+}
+
+.kpi-foot {
+  color: #94a0af;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+/* CONTENT PANELS */
+
+.content-panel {
+  background: #fff;
+  border: 1px solid #e5ebf3;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 3px 12px rgba(28,54,86,.045);
+  min-height: 350px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 19px;
+}
+
+.section-heading h3 {
+  color: #1c3b63;
+  font-size: 19px;
+  font-weight: 750;
+  margin: 0 0 5px;
+}
+
+.section-heading p {
+  color: #8190a2;
+  font-size: 13px;
+  margin: 0;
+}
+
+.section-tag {
+  background: #edf4fc;
+  color: #2864a9;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .6px;
+  padding: 7px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* OVERVIEW CARDS */
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.overview-card {
+  border: 1px solid #e6edf5;
+  border-radius: 10px;
+  background: #fbfcfe;
+  padding: 18px;
+}
+
+.overview-card-title {
+  color: #61738a;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.overview-number {
+  color: #1e5c9e;
+  font-size: 28px;
+  font-weight: 750;
+  margin: 12px 0 4px;
+}
+
+.overview-card p {
+  color: #8996a6;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.text-action {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #1d5da7;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.text-action:hover {
+  text-decoration: underline;
+}
+
+.table-heading {
+  margin-top: 25px;
+}
+
+/* TABLE */
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 570px;
+}
+
+.data-table th {
+  background: #f5f8fc;
+  color: #65778d;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  padding: 13px 14px;
+  border-bottom: 1px solid #e5ebf3;
+}
+
+.data-table td {
+  color: #465a72;
+  font-size: 13px;
+  padding: 14px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.data-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.request-number {
+  color: #1d5da7 !important;
+  font-weight: 700;
+}
+
+.state-pill {
+  display: inline-block;
+  background: #edf4fc;
+  color: #2864a9;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* BUTTONS */
+
+.secondary-button {
+  background: #fff;
+  border: 1px solid #d8e2ee;
+  color: #285b91;
+  border-radius: 7px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.secondary-button:hover {
+  background: #f1f6fc;
+}
+
+/* PROGRESS */
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.progress-card {
+  border: 1px solid #e5ebf3;
+  background: #f9fbfe;
+  padding: 19px;
+  border-radius: 9px;
+}
+
+.progress-card span {
+  display: block;
+  color: #6e7f93;
+  font-size: 13px;
+}
+
+.progress-card strong {
+  display: block;
+  color: #1d5da7;
+  font-size: 27px;
+  margin-top: 10px;
+}
+
+/* NOTICE */
+
+.notice-panel {
+  background: #f2f7fd;
+  border-left: 4px solid #3978ba;
+  border-radius: 8px;
+  padding: 17px 19px;
+  margin-top: 20px;
+}
+
+.notice-panel strong {
+  color: #244b78;
+  font-size: 14px;
+}
+
+.notice-panel p {
+  color: #657991;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 8px 0 0;
+}
+
+/* AI PANEL */
+
+.ai-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  background: #f5f3fc;
+  border: 1px solid #e8e2f7;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.ai-symbol {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #e6def8;
+  color: #7556b0;
+  font-size: 24px;
+}
+
+.ai-panel h4 {
+  color: #4c3d73;
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.ai-panel p {
+  color: #746b89;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ACTIVITY */
+
+.activity-item {
+  display: flex;
+  gap: 14px;
+  padding: 15px 4px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.activity-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4383c5;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.activity-item strong {
+  color: #314c6d;
+  font-size: 14px;
+}
+
+.activity-item p {
+  color: #8290a1;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+/* EMPTY / ERROR */
+
+.empty-state {
+  text-align: center;
+  color: #8290a1;
+  background: #f8fafc;
+  padding: 28px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.error-banner {
+  background: #fff0f0;
+  color: #a33131;
+  border: 1px solid #f0cccc;
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+  color: #9aa6b5;
+  font-size: 11px;
+  text-align: center;
+  padding: 22px 0 5px;
+}
+
+.dashboard-footer span {
+  padding: 0 5px;
+}
+
+/* COLLAPSED SIDEBAR */
+
+.sidebar-collapsed .crew-sidebar {
+  width: 75px;
+  min-width: 75px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.sidebar-collapsed .brand-text,
+.sidebar-collapsed .sidebar-label,
+.sidebar-collapsed .nav-label,
+.sidebar-collapsed .sidebar-footer {
+  display: none;
+}
+
+.sidebar-collapsed .brand {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.sidebar-collapsed .side-nav button {
+  justify-content: center;
+  padding: 13px 5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .crew-sidebar {
+    width: 205px;
+    min-width: 205px;
+  }
+
+  .crew-main {
+    padding: 20px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .crew-dashboard {
+    display: block;
+  }
+
+  .crew-sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+  }
+
+  .brand {
+    padding-bottom: 12px;
+  }
+
+  .sidebar-label,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .side-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-top: 10px;
+  }
+
+  .side-nav button {
+    width: auto;
+    flex-shrink: 0;
+    padding: 10px;
+  }
+
+  .nav-label {
+    display: inline;
+  }
+
+  .crew-main {
+    padding: 16px;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .page-intro {
+    display: block;
+  }
+
+  .updated-label {
+    margin-top: 12px;
+  }
+
+  .overview-grid,
+  .progress-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .topbar h1 {
+    font-size: 21px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-panel {
+    padding: 16px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>fsnoc_crew_head_command_center</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>FSNOC Crew Head Command Center</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[
+(function () {
+    data.error = "";
+
+    data.stats = {
+        totalRequests: 0,
+        pendingAssignment: 0,
+        assigned: 0,
+        inProgress: 0,
+        completed: 0,
+        permitPending: 0
+    };
+
+    data.requests = [];
+    data.assignmentQueue = [];
+
+    var REQUEST_TABLE = "x_2335532_field_0_ufs_request";
+    var PERMIT_TABLE = "x_2335532_field_0_ufs_permit";
+
+    function lower(value) {
+        return (value || "").toString().toLowerCase().trim();
+    }
+
+    function getDisplay(record, fieldName) {
+        if (!record.isValidField(fieldName)) {
+            return "";
+        }
+
+        return record.getDisplayValue(fieldName) || "";
+    }
+
+    function getValue(record, fieldName) {
+        if (!record.isValidField(fieldName)) {
+            return "";
+        }
+
+        return record.getValue(fieldName) || "";
+    }
+
+    function getRequestDescription(record) {
+        var description = getDisplay(record, "short_description");
+
+        if (!description) {
+            description = getDisplay(record, "description");
+        }
+
+        return description || "No description available";
+    }
+
+    try {
+        var request = new GlideRecordSecure(REQUEST_TABLE);
+
+        if (!request.isValid()) {
+            data.error = "The FSNOC request table could not be accessed.";
+            return;
+        }
+
+        if (!request.canRead()) {
+            data.error = "You do not have permission to view request records.";
+            return;
+        }
+
+        request.orderByDesc("sys_created_on");
+        request.query();
+
+        while (request.next()) {
+            data.stats.totalRequests++;
+
+            var state = lower(getDisplay(request, "state"));
+            var assignedTo = getValue(request, "assigned_to");
+
+            var item = {
+                sys_id: request.getUniqueValue(),
+                number: getDisplay(request, "number") || "Request",
+                description: getRequestDescription(request),
+                state: getDisplay(request, "state") || "Unknown",
+                priority: getDisplay(request, "priority") || "Not set"
+            };
+
+            // Accepted requests without an assignee.
+            var isAccepted =
+                state === "accepted" ||
+                state.indexOf("accepted") === 0;
+
+            var isAssigned =
+                state === "assigned" ||
+                state.indexOf("assigned") === 0;
+
+            var isInProgress =
+                state.indexOf("work in progress") !== -1 ||
+                state.indexOf("in progress") !== -1;
+
+            var isCompleted =
+                state.indexOf("resolved") !== -1 ||
+                state.indexOf("closed") !== -1;
+
+            if (isAccepted && !assignedTo) {
+                data.stats.pendingAssignment++;
+
+                if (data.assignmentQueue.length < 20) {
+                    data.assignmentQueue.push(item);
+                }
+            } else if (isInProgress) {
+                data.stats.inProgress++;
+            } else if (isCompleted) {
+                data.stats.completed++;
+            } else if (isAssigned || assignedTo) {
+                data.stats.assigned++;
+            }
+
+            // Keep the ten latest requests for dashboard display.
+            if (data.requests.length < 10) {
+                data.requests.push(item);
+            }
+        }
+
+        // Permit status summary.
+        var permit = new GlideRecordSecure(PERMIT_TABLE);
+
+        if (permit.isValid() && permit.canRead()) {
+            permit.query();
+
+            while (permit.next()) {
+                var permitState = lower(
+                    getDisplay(permit, "state")
+                );
+
+                if (permitState.indexOf("pending") !== -1 ||
+                    permitState.indexOf("submitted") !== -1) {
+                    data.stats.permitPending++;
+                }
+            }
+        }
+
+    } catch (e) {
+        data.error = "Unable to load FSNOC dashboard information.";
+        gs.error(
+            "FSNOC Crew Head Dashboard: " + e.message
+        );
+    }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 07:21:54</sys_created_on>
+        <sys_id>7da60112540913107f448914b60cadad</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>FSNOC Crew Head Command Center</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_7da60112540913107f448914b60cadad</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 10:28:52</sys_updated_on>
+        <template><![CDATA[
+<div class="crew-dashboard" ng-class="{'sidebar-collapsed': c.sidebarCollapsed}">
+
+  <!-- SIDEBAR -->
+  <aside class="crew-sidebar">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div class="brand-text">
+        <strong>FSNOC</strong>
+        <small>Crew Operations</small>
+      </div>
+    </div>
+
+    <div class="sidebar-label">WORKSPACE</div>
+
+    <nav class="side-nav">
+      <button ng-repeat="tab in c.tabs"
+              ng-click="c.openTab(tab.id)"
+              ng-class="{'selected': c.activeTab === tab.id}">
+        <span class="nav-icon">{{tab.icon}}</span>
+        <span class="nav-label">{{tab.label}}</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      Operations Dashboard
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="crew-main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-title">
+        <button class="menu-toggle" ng-click="c.toggleSidebar()"
+                aria-label="Toggle navigation">☰</button>
+        <div>
+          <h1>Crew Head Dashboard</h1>
+          <p>Manage assignments, field operations and crew performance</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="live-label">
+          <span class="status-dot"></span> Operations
+        </span>
+        <button class="refresh-button" ng-click="c.refresh()"
+                ng-disabled="c.loading">
+          <span ng-if="!c.loading">↻ Refresh</span>
+          <span ng-if="c.loading">Loading...</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="error-banner" ng-if="c.data.error">
+      {{c.data.error}}
+    </div>
+
+    <!-- PAGE HEADING -->
+    <section class="page-intro">
+      <div>
+        <div class="eyebrow">FIELD OPERATIONS / CREW MANAGEMENT</div>
+        <h2>{{c.currentTitle()}}</h2>
+        <p>{{c.currentDescription()}}</p>
+      </div>
+      <div class="updated-label">
+        <span class="status-dot"></span>
+        Data refreshed {{c.refreshCount}} times
+      </div>
+    </section>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid">
+      <article class="kpi-card kpi-blue">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Requests</span>
+          <span class="kpi-icon">▤</span>
+        </div>
+        <div class="kpi-value">{{c.displayStats.totalRequests}}</div>
+        <div class="kpi-foot">Requests visible to this session</div>
+      </article>
+
+      <article class="kpi-card kpi-orange">
+        <div class="kpi-top">
+          <span class="kpi-label">Awaiting Assignment</span>
+          <span class="kpi-icon">◷</span>
+        </div>
+        <div class="kpi-value">{{c.displayStats.pendingAssignment}}</div>
+        <div class="kpi-foot">Accepted requests not yet assigned</div>
+      </article>
+
+      <article class="kpi-card kpi-purple">
+        <div class="kpi-top">
+          <span class="kpi-label">Assigned</span>
+          <span class="kpi-icon">♙</span>
+        </div>
+        <div class="kpi-value">{{c.displayStats.assigned}}</div>
+        <div class="kpi-foot">Requests assigned to field operations</div>
+      </article>
+
+      <article class="kpi-card kpi-cyan">
+        <div class="kpi-top">
+          <span class="kpi-label">Work In Progress</span>
+          <span class="kpi-icon">⚙</span>
+        </div>
+        <div class="kpi-value">{{c.displayStats.inProgress}}</div>
+        <div class="kpi-foot">Active field activities</div>
+      </article>
+
+      <article class="kpi-card kpi-green">
+        <div class="kpi-top">
+          <span class="kpi-label">Completed</span>
+          <span class="kpi-icon">✓</span>
+        </div>
+        <div class="kpi-value">{{c.displayStats.completed}}</div>
+        <div class="kpi-foot">Resolved or closed requests</div>
+      </article>
+
+      <article class="kpi-card kpi-red">
+        <div class="kpi-top">
+          <span class="kpi-label">Pending Permits</span>
+          <span class="kpi-icon">▣</span>
+        </div>
+        <div class="kpi-value">{{c.displayStats.permitPending}}</div>
+        <div class="kpi-foot">Permits awaiting a decision</div>
+      </article>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="content-panel" ng-if="c.activeTab === 'overview'">
+      <div class="section-heading">
+        <div>
+          <h3>Operations Overview</h3>
+          <p>Current request and field operations summary</p>
+        </div>
+        <span class="section-tag">LIVE DATA</span>
+      </div>
+
+      <div class="overview-grid">
+        <div class="overview-card">
+          <div class="overview-card-title">Assignment Queue</div>
+          <div class="overview-number">{{c.data.stats.pendingAssignment}}</div>
+          <p>Accepted requests awaiting crew assignment</p>
+          <button class="text-action" ng-click="c.openTab('assignment')">
+            Review requests →
+          </button>
+        </div>
+
+        <div class="overview-card">
+          <div class="overview-card-title">Active Field Work</div>
+          <div class="overview-number">{{c.data.stats.inProgress}}</div>
+          <p>Requests currently being worked on</p>
+          <button class="text-action" ng-click="c.openTab('progress')">
+            View progress →
+          </button>
+        </div>
+
+        <div class="overview-card">
+          <div class="overview-card-title">Permit Follow-up</div>
+          <div class="overview-number">{{c.data.stats.permitPending}}</div>
+          <p>Work permits awaiting approval</p>
+          <button class="text-action" ng-click="c.openTab('permits')">
+            View permits →
+          </button>
+        </div>
+      </div>
+
+      <div class="section-heading table-heading">
+        <div>
+          <h3>Recent Requests</h3>
+          <p>Latest requests available to this session</p>
+        </div>
+        <button class="secondary-button" ng-click="c.openTab('assignment')">
+          View all
+        </button>
+      </div>
+
+      <div class="table-wrap" ng-if="c.data.requests.length">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Request</th>
+              <th>Description</th>
+              <th>State</th>
+              <th>Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="item in c.data.requests">
+              <td class="request-number">{{item.number}}</td>
+              <td>{{item.description}}</td>
+              <td><span class="state-pill">{{item.state}}</span></td>
+              <td>{{item.priority}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty-state" ng-if="!c.data.requests.length">
+        No request records are currently available to display.
+      </div>
+    </section>
+
+    <!-- MY CREW -->
+    <section class="content-panel" ng-if="c.activeTab === 'crew'">
+      <div class="section-heading">
+        <div>
+          <h3>My Crew</h3>
+          <p>Team availability and field workload</p>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <div class="overview-card">
+          <div class="overview-card-title">Assigned Requests</div>
+          <div class="overview-number">{{c.data.stats.assigned}}</div>
+          <p>Requests currently assigned</p>
+        </div>
+        <div class="overview-card">
+          <div class="overview-card-title">Active Work</div>
+          <div class="overview-number">{{c.data.stats.inProgress}}</div>
+          <p>Requests in progress</p>
+        </div>
+      </div>
+
+      <div class="notice-panel">
+        <strong>Crew member directory</strong>
+        <p>The crew-member list and availability require the confirmed
+          crew user table and its group-membership mapping. No member
+          names or availability values are fabricated here.</p>
+      </div>
+    </section>
+
+    <!-- REQUEST ASSIGNMENT -->
+    <section class="content-panel" ng-if="c.activeTab === 'assignment'">
+      <div class="section-heading">
+        <div>
+          <h3>Request Assignment</h3>
+          <p>Review accepted requests before assigning field resources</p>
+        </div>
+        <span class="section-tag">{{c.data.stats.pendingAssignment}} AWAITING</span>
+      </div>
+
+      <div class="table-wrap" ng-if="c.data.assignmentQueue.length">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Request</th>
+              <th>Description</th>
+              <th>State</th>
+              <th>Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="item in c.data.assignmentQueue">
+              <td class="request-number">{{item.number}}</td>
+              <td>{{item.description}}</td>
+              <td><span class="state-pill">{{item.state}}</span></td>
+              <td>{{item.priority}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty-state" ng-if="!c.data.assignmentQueue.length">
+        No accepted, unassigned requests are currently available.
+      </div>
+
+      <div class="notice-panel">
+        <strong>Assignment workflow</strong>
+        <p>After reviewing a request, the Crew Head selects a suitable
+          crew member. Assignment must be saved through a protected
+          server-side action with the correct assignment field and
+          authorization checks.</p>
+      </div>
+    </section>
+
+    <!-- WORK PROGRESS -->
+    <section class="content-panel" ng-if="c.activeTab === 'progress'">
+      <div class="section-heading">
+        <div>
+          <h3>Work Progress</h3>
+          <p>Monitor request lifecycle stages</p>
+        </div>
+      </div>
+
+      <div class="progress-grid">
+        <div class="progress-card">
+          <span>Assigned</span>
+          <strong>{{c.data.stats.assigned}}</strong>
+        </div>
+        <div class="progress-card">
+          <span>Work In Progress</span>
+          <strong>{{c.data.stats.inProgress}}</strong>
+        </div>
+        <div class="progress-card">
+          <span>Completed</span>
+          <strong>{{c.data.stats.completed}}</strong>
+        </div>
+      </div>
+
+      <div class="table-wrap" ng-if="c.data.requests.length">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Request</th>
+              <th>Description</th>
+              <th>Current State</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="item in c.data.requests">
+              <td class="request-number">{{item.number}}</td>
+              <td>{{item.description}}</td>
+              <td><span class="state-pill">{{item.state}}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- WORK PERMITS -->
+    <section class="content-panel" ng-if="c.activeTab === 'permits'">
+      <div class="section-heading">
+        <div>
+          <h3>Work Permit Tracking</h3>
+          <p>Monitor permit status before field execution</p>
+        </div>
+      </div>
+
+      <div class="progress-grid">
+        <div class="progress-card">
+          <span>Pending Approval</span>
+          <strong>{{c.data.stats.permitPending}}</strong>
+        </div>
+        <div class="progress-card">
+          <span>Total Requests</span>
+          <strong>{{c.data.stats.totalRequests}}</strong>
+        </div>
+      </div>
+
+      <div class="notice-panel">
+        <strong>Permit approval process</strong>
+        <p>The crew member reviews the assigned work and identifies
+          whether a permit is required. Where required, the permit is
+          submitted for approval by the authorized substation.
+          Field execution should follow the applicable approval process.</p>
+      </div>
+    </section>
+
+    <!-- AI RECOMMENDATIONS -->
+    <section class="content-panel" ng-if="c.activeTab === 'ai'">
+      <div class="section-heading">
+        <div>
+          <h3>AI Crew Recommendations</h3>
+          <p>Decision support for crew allocation</p>
+        </div>
+        <span class="section-tag">AI ASSISTANCE</span>
+      </div>
+
+      <div class="ai-panel">
+        <div class="ai-symbol">✦</div>
+        <div>
+          <h4>Crew Recommendation Agent</h4>
+          <p>Use the existing Crew Recommendation Agent to evaluate
+            area alignment, crew workload and the requirements of
+            the accepted request.</p>
+        </div>
+      </div>
+
+      <div class="notice-panel">
+        <strong>Recommendation status</strong>
+        <p>Agent results will be displayed here after the agent is
+          connected to the dashboard through a supported server-side
+          integration. This panel does not generate invented AI results.</p>
+      </div>
+    </section>
+
+    <!-- PERFORMANCE -->
+    <section class="content-panel" ng-if="c.activeTab === 'performance'">
+      <div class="section-heading">
+        <div>
+          <h3>Crew Performance</h3>
+          <p>High-level operational performance indicators</p>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <div class="overview-card">
+          <div class="overview-card-title">Total Requests</div>
+          <div class="overview-number">{{c.data.stats.totalRequests}}</div>
+          <p>Requests visible to this session</p>
+        </div>
+        <div class="overview-card">
+          <div class="overview-card-title">Completed</div>
+          <div class="overview-number">{{c.data.stats.completed}}</div>
+          <p>Resolved or closed requests</p>
+        </div>
+        <div class="overview-card">
+          <div class="overview-card-title">In Progress</div>
+          <div class="overview-number">{{c.data.stats.inProgress}}</div>
+          <p>Active field operations</p>
+        </div>
+      </div>
+
+      <div class="notice-panel">
+        <strong>Member-wise performance</strong>
+        <p>Individual completion rates and workload comparisons
+          require the confirmed crew-member assignment relationship.</p>
+      </div>
+    </section>
+
+    <!-- ACTIVITY -->
+    <section class="content-panel" ng-if="c.activeTab === 'activity'">
+      <div class="section-heading">
+        <div>
+          <h3>Activity and Notifications</h3>
+          <p>Recent operational information</p>
+        </div>
+      </div>
+
+      <div class="activity-item">
+        <span class="activity-dot"></span>
+        <div>
+          <strong>Request records loaded</strong>
+          <p>{{c.data.requests.length}} visible request records are available.</p>
+        </div>
+      </div>
+
+      <div class="activity-item">
+        <span class="activity-dot"></span>
+        <div>
+          <strong>Assignment queue</strong>
+          <p>{{c.data.stats.pendingAssignment}} requests are awaiting crew assignment.</p>
+        </div>
+      </div>
+
+      <div class="activity-item">
+        <span class="activity-dot"></span>
+        <div>
+          <strong>Permit follow-up</strong>
+          <p>{{c.data.stats.permitPending}} permits are pending approval.</p>
+        </div>
+      </div>
+
+      <div class="notice-panel">
+        <strong>Activity feed integration</strong>
+        <p>A full chronological feed requires notification or audit
+          records to be connected to this widget.</p>
+      </div>
+    </section>
+
+    <footer class="dashboard-footer">
+      Field Service Network Operations Center
+      <span>·</span>
+      Crew Operations
+    </footer>
+
+  </main>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

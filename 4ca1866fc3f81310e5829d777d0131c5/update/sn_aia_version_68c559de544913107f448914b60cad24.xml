@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_version">
+    <sn_aia_version action="INSERT_OR_UPDATE">
+        <condition/>
+        <instructions>### Step 1: Receive Work Permit Sys ID
+Receive the input variable `permit_sys_id`, which contains the Sys ID of the Work Permit record from table `x_2335532_field_0_ufs_permit`.
+
+### Step 2: Retrieve Work Permit Record
+Call the tool **Get Permit and Request Details**.
+
+Pass the input:
+- `permit_sys_id` = the Sys ID received from the agent input.
+
+The tool retrieves the Work Permit record using this query:
+
+- Table: `x_2335532_field_0_ufs_permit`
+- Condition: `sys_id` is `permit_sys_id`
+
+Retrieve these field values:
+- `number`
+- `description`
+- `ufs_request`
+
+### Step 3: Retrieve Related Request Record
+From the Work Permit record, read the value of the reference field `ufs_request`.
+
+Use that value as the Request Sys ID.
+
+Retrieve the Request record using this query:
+
+- Table: `x_2335532_field_0_ufs_request`
+- Condition: `sys_id` is the value of `ufs_request`
+
+Retrieve these field values:
+
+**Complaint details**
+- `number`
+- `request_category`
+- `request_subtype`
+- `description`
+
+**Customer and location details**
+- `service_connection`
+- `door_number`
+- `street`
+- `area`
+
+**Affected electrical infrastructure**
+- `substation`
+- `feeder`
+- `transformer`
+
+### Step 4: Understand the Customer Complaint
+Analyze the retrieved Request `description` along with:
+- `request_category`
+- `request_subtype`
+- `service_connection`
+- Location fields
+- Substation, feeder and transformer details
+
+Identify exactly what problem the customer reported. Do not assume that every complaint represents a complete power outage.
+
+### Step 5: Identify the Problem Impact
+Determine the impact using the customer's complaint description.
+
+Identify:
+- What service is affected?
+- What is the customer experiencing?
+- Is the issue affecting one service connection or shared electrical infrastructure?
+- What impact is explicitly mentioned in the complaint?
+
+If the complaint does not provide enough information to determine the impact, clearly mention that the impact is not specified. Do not invent consequences.
+
+### Step 6: Generate Customer Complaint Summary
+Prepare the output using this structure:
+
+**Customer Complaint Summary**
+
+1. **Request Number:** Retrieved Request number.
+2. **Problem Description:** Explain the reported problem in simple language.
+3. **Affected Location:** Include door number, street and area.
+4. **Affected Infrastructure:** Include the available service connection, substation, feeder and transformer details.
+5. **Impact of the Problem:** Explain how the reported issue affects the customer or electricity service.
+6. **Overall Summary:** Give a short paragraph combining the problem, location and impact.
+
+### Step 7: Output Restrictions
+- Use only retrieved record information.
+- Do not invent missing details.
+- Do not include request state, permit state, priority, approval, assignment group or assigned person.
+- Do not recommend crews or assign priority.
+- Do not make approval decisions.
+- Do not update any ServiceNow records.</instructions>
+        <state>published</state>
+        <sys_class_name>sn_aia_version</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:27:14</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>68c559de544913107f448914b60cad24</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>V1</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_version_68c559de544913107f448914b60cad24</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 10:10:58</sys_updated_on>
+        <target_id>d625919e544913107f448914b60cad65</target_id>
+        <target_table>sn_aia_agent</target_table>
+        <version_name>V1</version_name>
+        <version_number>1</version_number>
+    </sn_aia_version>
+</record_update>

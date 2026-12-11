@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_tool">
+    <sn_aia_tool action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <description>Fetches the Work Permit record using its sys_id, extracts the related Request sys_id from ufs_request, and retrieves the complete Request record details.</description>
+        <input_schema>[{"name":"permit_sys_id","description":"Sys ID of the Work Permit record in x_2335532_field_0_ufs_permit.","mandatory":true}]</input_schema>
+        <name>Get Permit and Request Details</name>
+        <record_type>custom</record_type>
+        <script><![CDATA[
+(function(inputs) {
+
+    // 1. Get Work Permit
+    var permit = new GlideRecord('x_2335532_field_0_ufs_permit');
+    permit.addQuery('sys_id', inputs.permit_sys_id);
+    permit.query();
+
+    if (!permit.next()) {
+        return {
+            status: 'error',
+            message: 'Work Permit not found'
+        };
+    }
+
+    // 2. Work Permit details
+    var permitDetails = {
+        number: permit.getDisplayValue('number'),
+        state: permit.getDisplayValue('state'),
+        description: permit.getDisplayValue('description'),
+        approval: permit.getDisplayValue('approval'),
+        priority: permit.getDisplayValue('priority'),
+        assignment_group: permit.getDisplayValue('assignment_group'),
+        assigned_to: permit.getDisplayValue('assigned_to'),
+        substation: permit.getDisplayValue('substation'),
+        safety_precautions: permit.getDisplayValue('safety_precautions'),
+        allocated_start_time: permit.getDisplayValue('allocated_start_time'),
+        allocated_end_time: permit.getDisplayValue('allocated_end_time'),
+        work_start: permit.getDisplayValue('work_start'),
+        work_end: permit.getDisplayValue('work_end'),
+        work_notes: permit.getDisplayValue('work_notes'),
+        close_notes: permit.getDisplayValue('close_notes')
+    };
+
+    // 3. Get related Request
+    var requestSysId = permit.getValue('ufs_request');
+
+    if (!requestSysId) {
+        return {
+            status: 'error',
+            message: 'Related Request not found',
+            permit_details: permitDetails
+        };
+    }
+
+    var request = new GlideRecord('x_2335532_field_0_ufs_request');
+    request.addQuery('sys_id', requestSysId);
+    request.query();
+
+    if (!request.next()) {
+        return {
+            status: 'error',
+            message: 'Request record not found',
+            permit_details: permitDetails
+        };
+    }
+
+    // 4. Request details
+    var requestDetails = {
+        number: request.getDisplayValue('number'),
+        request_category: request.getDisplayValue('request_category'),
+        request_subtype: request.getDisplayValue('request_subtype'),
+        description: request.getDisplayValue('description'),
+        service_connection: request.getDisplayValue('service_connection'),
+        area: request.getDisplayValue('area'),
+        substation: request.getDisplayValue('substation'),
+        feeder: request.getDisplayValue('feeder'),
+        transformer: request.getDisplayValue('transformer'),
+        street: request.getDisplayValue('street'),
+        door_number: request.getDisplayValue('door_number'),
+        state: request.getDisplayValue('state'),
+        priority: request.getDisplayValue('priority'),
+        impact: request.getDisplayValue('impact'),
+        urgency: request.getDisplayValue('urgency'),
+        work_permit_required: request.getDisplayValue('work_permit_required'),
+        request_count: request.getDisplayValue('request_count'),
+        assignment_group: request.getDisplayValue('assignment_group'),
+        assigned_to: request.getDisplayValue('assigned_to')
+    };
+
+    // 5. Return both records
+    return {
+        status: 'success',
+        permit_sys_id: permit.getUniqueValue(),
+        request_sys_id: request.getUniqueValue(),
+        permit_details: permitDetails,
+        request_details: requestDetails
+    };
+
+})(inputs);
+]]></script>
+        <sys_class_name>sn_aia_tool</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:28:48</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>ef169912548913107f448914b60cad10</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_name>Get Permit and Request Details</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_tool_ef169912548913107f448914b60cad10</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 10:06:10</sys_updated_on>
+        <target_document/>
+        <target_document_table>sn_aia_tool</target_document_table>
+        <type>script</type>
+    </sn_aia_tool>
+</record_update>

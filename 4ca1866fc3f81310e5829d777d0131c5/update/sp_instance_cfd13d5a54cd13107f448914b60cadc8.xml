@@ -32,23 +32,23 @@
         <roles/>
         <short_description/>
         <size>md</size>
-        <sp_column display_value="1">c7434c4a618913107f44e14ac8aea9e4</sp_column>
-        <sp_widget display_value="Public user dashboard">a8d00046618913107f44e14ac8aea932</sp_widget>
+        <sp_column display_value="1">c4d1795a54cd13107f448914b60cad01</sp_column>
+        <sp_widget display_value="FSNOC Crew Head Command Center">7da60112540913107f448914b60cadad</sp_widget>
         <sys_class_name>sp_instance</sys_class_name>
         <sys_created_by>admin</sys_created_by>
-        <sys_created_on>2026-12-10 07:48:35</sys_created_on>
-        <sys_id>94534c4a618913107f44e14ac8aea9ea</sys_id>
+        <sys_created_on>2026-12-11 10:30:01</sys_created_on>
+        <sys_id>cfd13d5a54cd13107f448914b60cadc8</sys_id>
         <sys_mod_count>0</sys_mod_count>
         <sys_name/>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
-        <sys_update_name>sp_instance_94534c4a618913107f44e14ac8aea9ea</sys_update_name>
+        <sys_update_name>sp_instance_cfd13d5a54cd13107f448914b60cadc8</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-10 07:48:35</sys_updated_on>
+        <sys_updated_on>2026-12-11 10:30:01</sys_updated_on>
         <title/>
         <url/>
         <widget_parameters/>
     </sp_instance>
-    <sys_translated_text action="delete_multiple" query="documentkey=94534c4a618913107f44e14ac8aea9ea"/>
+    <sys_translated_text action="delete_multiple" query="documentkey=cfd13d5a54cd13107f448914b60cadc8"/>
 </record_update>

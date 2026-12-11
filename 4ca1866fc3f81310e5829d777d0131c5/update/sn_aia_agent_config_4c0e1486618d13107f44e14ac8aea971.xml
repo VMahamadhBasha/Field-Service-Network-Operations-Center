@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent_config">
+    <sn_aia_agent_config action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <agent display_value="FSNOC Dummy Crew Recommendation Agent">87dd5846618d13107f44e14ac8aea9d5</agent>
+        <agent_descriptor/>
+        <agent_learning>true</agent_learning>
+        <doc_url/>
+        <icon_url/>
+        <public>true</public>
+        <run_as_user/>
+        <specialist_enabled>true</specialist_enabled>
+        <sys_class_name>sn_aia_agent_config</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 09:45:09</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>4c0e1486618d13107f44e14ac8aea971</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_agent_config_4c0e1486618d13107f44e14ac8aea971</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 09:53:45</sys_updated_on>
+    </sn_aia_agent_config>
+</record_update>

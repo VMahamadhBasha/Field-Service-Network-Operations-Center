@@ -1,0 +1,1506 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[
+api.controller = function($scope, $window, $timeout) {
+
+    var c = this;
+
+    c.searchText = "";
+    c.categoryFilter = "";
+    c.priorityFilter = "";
+    c.statusFilter = "";
+
+    c.selectedRequest = null;
+    c.showRejectModal = false;
+    c.rejectionReason = "";
+    c.rejectError = "";
+    c.notificationsOpen = false;
+    c.infoModal = null;
+    c.toastMessage = "";
+
+    var toastTimer;
+
+    // --------------------------------
+    // TOAST MESSAGE
+    // --------------------------------
+    c.showToast = function(message) {
+
+        c.toastMessage = message;
+
+        if (toastTimer) {
+            $timeout.cancel(toastTimer);
+        }
+
+        toastTimer = $timeout(function() {
+            c.toastMessage = "";
+        }, 3000);
+    };
+
+    // --------------------------------
+    // NAVIGATION
+    // --------------------------------
+    c.scrollTo = function(sectionId) {
+
+        var element = $window.document.getElementById(sectionId);
+
+        if (element) {
+            element.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    };
+
+    // --------------------------------
+    // FILTER REQUESTS
+    // --------------------------------
+    c.filteredRequests = function() {
+
+        var requests = c.data.requests || [];
+        var search = (c.searchText || "").toLowerCase();
+
+        return requests.filter(function(req) {
+
+            var matchesSearch =
+                !search ||
+                (req.number || "").toLowerCase().indexOf(search) !== -1 ||
+                (req.category || "").toLowerCase().indexOf(search) !== -1 ||
+                (req.area || "").toLowerCase().indexOf(search) !== -1 ||
+                (req.requester || "").toLowerCase().indexOf(search) !== -1;
+
+            var matchesCategory =
+                !c.categoryFilter ||
+                req.category === c.categoryFilter;
+
+            var matchesPriority =
+                !c.priorityFilter ||
+                req.priority === c.priorityFilter;
+
+            var matchesStatus =
+                !c.statusFilter ||
+                req.status === c.statusFilter;
+
+            return matchesSearch &&
+                matchesCategory &&
+                matchesPriority &&
+                matchesStatus;
+        });
+    };
+
+    // --------------------------------
+    // COUNTS
+    // --------------------------------
+    c.pendingCount = function() {
+
+        return c.data.requests.filter(function(req) {
+            return req.status === "Pending Acceptance";
+        }).length;
+    };
+
+    c.unreadCount = function() {
+
+        return c.data.notifications.filter(function(note) {
+            return !note.read;
+        }).length;
+    };
+
+    // --------------------------------
+    // STATUS AND PRIORITY STYLES
+    // --------------------------------
+    c.priorityClass = function(priority) {
+
+        switch (priority) {
+            case "Critical":
+                return "priority-critical";
+            case "High":
+                return "priority-high";
+            case "Medium":
+                return "priority-medium";
+            default:
+                return "priority-low";
+        }
+    };
+
+    c.statusClass = function(status) {
+
+        switch (status) {
+            case "Pending Acceptance":
+                return "status-pending";
+            case "Accepted":
+                return "status-accepted";
+            case "Rejected":
+                return "status-rejected";
+            case "Operational":
+                return "status-healthy";
+            case "Attention Required":
+            case "Monitoring":
+                return "status-warning";
+            default:
+                return "status-neutral";
+        }
+    };
+
+    // --------------------------------
+    // VIEW REQUEST
+    // --------------------------------
+    c.viewRequest = function(request) {
+
+        c.selectedRequest = request;
+        c.showRejectModal = false;
+        c.rejectionReason = "";
+        c.rejectError = "";
+    };
+
+    c.closeDetails = function() {
+        c.selectedRequest = null;
+    };
+
+    // --------------------------------
+    // ACCEPT REQUEST
+    // --------------------------------
+    c.acceptRequest = function() {
+
+        if (!c.selectedRequest ||
+            c.selectedRequest.status !== "Pending Acceptance") {
+
+            c.showToast("This request is no longer awaiting approval.");
+            return;
+        }
+
+        c.selectedRequest.status = "Accepted";
+
+        c.data.stats.pending = Math.max(
+            0,
+            c.data.stats.pending - 1
+        );
+
+        c.data.stats.accepted++;
+
+        c.data.activity.unshift({
+            title: "Request accepted",
+            description: c.selectedRequest.number +
+                " was accepted by the Head Officer.",
+            time: "Just now",
+            kind: "success"
+        });
+
+        c.data.notifications.unshift({
+            title: "Request accepted",
+            message: c.selectedRequest.number +
+                " has been accepted.",
+            time: "Just now",
+            read: false
+        });
+
+        c.selectedRequest = null;
+
+        c.showToast("Request accepted successfully.");
+    };
+
+    // --------------------------------
+    // OPEN REJECTION MODAL
+    // --------------------------------
+    c.openRejectModal = function() {
+
+        if (!c.selectedRequest ||
+            c.selectedRequest.status !== "Pending Acceptance") {
+
+            c.showToast("This request cannot be rejected.");
+            return;
+        }
+
+        c.rejectionReason = "";
+        c.rejectError = "";
+        c.showRejectModal = true;
+    };
+
+    // --------------------------------
+    // CLOSE REJECTION MODAL
+    // --------------------------------
+    c.closeRejectModal = function() {
+
+        c.showRejectModal = false;
+        c.rejectionReason = "";
+        c.rejectError = "";
+    };
+
+    // --------------------------------
+    // CONFIRM REJECTION
+    // --------------------------------
+    c.confirmReject = function() {
+
+        var reason = (c.rejectionReason || "").trim();
+
+        if (!reason) {
+            c.rejectError = "Please enter a rejection reason.";
+            return;
+        }
+
+        if (reason.length < 5) {
+            c.rejectError = "Please provide a more detailed reason.";
+            return;
+        }
+
+        if (!c.selectedRequest ||
+            c.selectedRequest.status !== "Pending Acceptance") {
+
+            c.rejectError = "This request is no longer pending.";
+            return;
+        }
+
+        var request = c.selectedRequest;
+
+        request.status = "Rejected";
+        request.rejectionReason = reason;
+
+        c.data.stats.pending = Math.max(
+            0,
+            c.data.stats.pending - 1
+        );
+
+        c.data.stats.rejected++;
+
+        c.data.activity.unshift({
+            title: "Request rejected",
+            description: request.number +
+                " was rejected. Reason: " + reason,
+            time: "Just now",
+            kind: "danger"
+        });
+
+        c.data.notifications.unshift({
+            title: "Request rejected",
+            message: request.number +
+                " was rejected by the Head Officer.",
+            time: "Just now",
+            read: false
+        });
+
+        c.showRejectModal = false;
+        c.selectedRequest = null;
+        c.rejectionReason = "";
+        c.rejectError = "";
+
+        c.showToast("Request rejected successfully.");
+    };
+
+    // --------------------------------
+    // AI INSIGHT DETAILS
+    // --------------------------------
+    c.openInsight = function(insight) {
+
+        c.infoModal = {
+            title: insight.title,
+            description:
+                insight.description +
+                " Reference: " + insight.reference +
+                ". Review the associated request before making an operational decision."
+        };
+    };
+
+    // --------------------------------
+    // NETWORK DETAILS
+    // --------------------------------
+    c.viewNetwork = function(item) {
+
+        c.infoModal = {
+            title: item.name,
+            description:
+                "Area: " + item.area +
+                ". Network component: " + item.type +
+                ". Current status: " + item.status +
+                ". Monitoring information: " + item.metric + "."
+        };
+    };
+
+    // --------------------------------
+    // OUTAGE DETAILS
+    // --------------------------------
+    c.viewOutage = function(outage) {
+
+        c.infoModal = {
+            title: outage.number,
+            description:
+                "Location: " + outage.location +
+                ". Affected area: " + outage.affectedArea +
+                ". Affected scope: " + outage.affectedScope +
+                ". Assigned crew: " + outage.crew +
+                ". Restoration progress: " + outage.progress +
+                "%. Current status: " + outage.status + "."
+        };
+    };
+
+    // --------------------------------
+    // CREW DETAILS
+    // --------------------------------
+    c.viewCrew = function(crew) {
+
+        c.infoModal = {
+            title: crew.name,
+            description:
+                "Operational area: " + crew.area +
+                ". Team members: " + crew.members +
+                ". Assigned work orders: " + crew.assigned +
+                ". Completed work orders: " + crew.completed + "."
+        };
+    };
+
+    // --------------------------------
+    // NOTIFICATIONS
+    // --------------------------------
+    c.showNotifications = function() {
+        c.notificationsOpen = true;
+    };
+
+    c.markAllRead = function() {
+
+        c.data.notifications.forEach(function(note) {
+            note.read = true;
+        });
+
+        c.showToast("All notifications marked as read.");
+    };
+
+    // --------------------------------
+    // REFRESH DASHBOARD
+    // --------------------------------
+    c.refreshDashboard = function() {
+
+        c.showToast("Dashboard information refreshed.");
+    };
+
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+.fsnoc-command {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #1e293b;
+  background: #f3f6fb;
+  padding: 22px;
+  min-height: 100vh;
+}
+
+.fsnoc-command * { box-sizing: border-box; }
+.fsnoc-command button { cursor: pointer; font-family: inherit; }
+.fsnoc-command button:focus,
+.fsnoc-command input:focus,
+.fsnoc-command select:focus,
+.fsnoc-command textarea:focus { outline: 2px solid #93c5fd; outline-offset: 2px; }
+
+.command-header {
+  background: #142b49;
+  color: #fff;
+  padding: 22px 26px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand-area, .header-right, .officer-profile, .metric-top,
+.section-heading, .insight-top, .outage-top, .modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-area { justify-content: flex-start; }
+.brand-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: #2563eb; font-size: 23px;
+}
+.brand-area h1 { margin: 0; font-size: 23px; color: #fff; font-weight: 700; }
+.brand-area p { margin: 5px 0 0; color: #bdcde0; font-size: 12px; }
+.header-right { gap: 20px; }
+.system-status { color: #c9f7dc; font-size: 12px; }
+.system-status span {
+  display: inline-block; width: 8px; height: 8px;
+  border-radius: 50%; background: #22c55e; margin-right: 6px;
+}
+.header-icon {
+  position: relative; border: 0; background: transparent;
+  color: white; font-size: 19px; padding: 8px;
+}
+.header-icon b {
+  position: absolute; top: -2px; right: -3px;
+  background: #ef4444; color: white; border-radius: 50%;
+  font-size: 10px; padding: 2px 5px;
+}
+.avatar, .crew-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #dbeafe; color: #1d4ed8; font-weight: 700;
+}
+.officer-profile { justify-content: flex-start; }
+.officer-profile strong, .officer-profile small { display: block; }
+.officer-profile strong { font-size: 13px; }
+.officer-profile small { color: #bdcde0; font-size: 11px; margin-top: 3px; }
+
+.command-nav {
+  display: flex; gap: 25px; overflow-x: auto;
+  padding: 16px 5px; margin-bottom: 20px;
+  border-bottom: 1px solid #dce3ed;
+}
+.command-nav a {
+  color: #475569; white-space: nowrap;
+  text-decoration: none; font-size: 13px; font-weight: 600;
+}
+.command-nav a:hover { color: #2563eb; }
+
+.welcome-strip {
+  background: linear-gradient(110deg, #e8f1ff, #f8fbff);
+  border: 1px solid #d9e7fb; border-radius: 13px;
+  padding: 24px 26px; display: flex;
+  justify-content: space-between; align-items: center; gap: 15px;
+  margin-bottom: 25px;
+}
+.welcome-strip h2 { margin: 7px 0; font-size: 25px; color: #17365d; }
+.welcome-strip p { margin: 0; color: #64748b; font-size: 13px; }
+.eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 1.3px; color: #64748b; }
+.welcome-date { color: #475569; font-size: 13px; }
+
+.dashboard-section { margin: 28px 0; scroll-margin-top: 15px; }
+.section-heading { margin-bottom: 16px; }
+.section-heading h2 { margin: 5px 0; font-size: 21px; color: #1e293b; }
+.section-heading p { margin: 4px 0 0; color: #64748b; font-size: 12px; }
+
+.btn-refresh, .btn-view, .btn-cancel, .text-action {
+  border: 1px solid #cbd5e1; background: #fff;
+  color: #334155; border-radius: 7px; padding: 9px 13px;
+  font-size: 12px; font-weight: 600;
+}
+.btn-refresh:hover, .btn-view:hover, .btn-cancel:hover { background: #eff6ff; }
+
+.metric-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.metric-card {
+  padding: 19px; background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 11px; border-left: 4px solid #3b82f6;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .03);
+}
+.metric-top { color: #64748b; font-size: 12px; }
+.metric-top i { font-size: 19px; }
+.metric-card strong { display: block; font-size: 30px; margin: 12px 0 3px; color: #172b4d; }
+.metric-card small { color: #94a3b8; font-size: 11px; }
+.metric-orange { border-left-color: #f59e0b; }
+.metric-green { border-left-color: #16a34a; }
+.metric-red { border-left-color: #dc2626; }
+.metric-purple { border-left-color: #8b5cf6; }
+.metric-teal { border-left-color: #0d9488; }
+
+.count-pill {
+  border-radius: 20px; padding: 7px 12px;
+  background: #fff7ed; color: #c2410c; font-size: 12px; font-weight: 700;
+}
+.filter-bar {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  background: #fff; border: 1px solid #e2e8f0;
+  padding: 13px; border-radius: 10px 10px 0 0;
+}
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  flex: 1; min-width: 220px; padding: 0 10px;
+  border: 1px solid #dbe2ea; border-radius: 7px;
+}
+.search-box i { color: #94a3b8; }
+.search-box input { border: 0; outline: 0; width: 100%; padding: 9px 0; font-size: 12px; }
+.filter-bar select {
+  border: 1px solid #dbe2ea; border-radius: 7px;
+  padding: 9px; color: #475569; background: white; font-size: 12px;
+}
+.table-wrap { overflow-x: auto; background: white; border: 1px solid #e2e8f0; border-top: 0; border-radius: 0 0 10px 10px; }
+.request-table { width: 100%; border-collapse: collapse; min-width: 760px; }
+.request-table th {
+  text-align: left; background: #f8fafc; color: #64748b;
+  padding: 13px; font-size: 11px; text-transform: uppercase;
+}
+.request-table td { padding: 14px 13px; border-top: 1px solid #edf1f5; font-size: 12px; }
+.request-table td strong, .request-table td small { display: block; }
+.request-table td small { color: #94a3b8; margin-top: 5px; font-size: 10px; }
+
+.priority-tag, .status-tag {
+  display: inline-block; padding: 5px 9px; border-radius: 20px;
+  font-size: 10px; font-weight: 700; white-space: nowrap;
+}
+.priority-critical { background: #fee2e2; color: #b91c1c; }
+.priority-high { background: #ffedd5; color: #c2410c; }
+.priority-medium { background: #fef3c7; color: #92400e; }
+.priority-low { background: #dcfce7; color: #166534; }
+.status-pending { background: #fff7ed; color: #c2410c; }
+.status-accepted { background: #dcfce7; color: #166534; }
+.status-rejected { background: #fee2e2; color: #b91c1c; }
+.status-active { background: #dbeafe; color: #1d4ed8; }
+.status-healthy { background: #dcfce7; color: #166534; }
+.status-warning { background: #fef3c7; color: #92400e; }
+.status-neutral { background: #e2e8f0; color: #475569; }
+
+.btn-view { color: #1d4ed8; border-color: #bfdbfe; }
+.empty-state { text-align: center; color: #94a3b8; padding: 25px !important; }
+
+.intelligence-grid, .network-grid, .outage-grid, .crew-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px;
+}
+.insight-card, .network-card, .outage-card, .crew-card, .panel-card {
+  background: white; border: 1px solid #e2e8f0;
+  border-radius: 11px; padding: 18px;
+}
+.insight-card { display: flex; gap: 14px; }
+.insight-icon {
+  flex: 0 0 38px; height: 38px; display: grid; place-items: center;
+  border-radius: 10px; color: #6d28d9; background: #f3e8ff; font-size: 17px;
+}
+.insight-content { flex: 1; min-width: 0; }
+.insight-top strong { font-size: 13px; }
+.insight-content p, .info-modal-text { color: #64748b; font-size: 12px; line-height: 1.7; }
+.insight-content small { color: #94a3b8; font-size: 10px; }
+.text-action {
+  display: inline-block; margin-top: 12px; padding: 0;
+  border: 0; color: #2563eb; background: transparent;
+}
+.text-action:hover { text-decoration: underline; }
+
+.network-card-top { display: flex; justify-content: space-between; align-items: center; color: #2563eb; }
+.network-card h3, .outage-card h3, .crew-card h3 { font-size: 15px; margin: 14px 0 5px; }
+.network-card p, .outage-card p, .crew-card p { font-size: 12px; color: #64748b; margin: 0; }
+.network-meta {
+  display: flex; justify-content: space-between; margin-top: 16px;
+  padding-top: 12px; border-top: 1px solid #edf1f5;
+  color: #64748b; font-size: 11px;
+}
+.network-meta strong { color: #334155; }
+
+.outage-top strong { font-size: 12px; }
+.outage-details {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 9px; margin: 15px 0; font-size: 11px;
+}
+.outage-details span { color: #94a3b8; }
+.outage-details strong { text-align: right; }
+.progress-track, .bar-track {
+  background: #e8edf4; border-radius: 10px; height: 8px; overflow: hidden;
+}
+.progress-fill, .bar-fill { height: 100%; background: #2563eb; border-radius: 10px; }
+.outage-card &gt; small { display: block; color: #64748b; font-size: 10px; margin-top: 7px; }
+
+.crew-card { display: grid; grid-template-columns: 42px 1fr; gap: 12px; }
+.crew-avatar { width: 42px; height: 42px; }
+.crew-info h3 { margin: 2px 0 5px; }
+.crew-stats {
+  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr);
+  padding: 13px 0; border-top: 1px solid #edf1f5;
+}
+.crew-stats div { text-align: center; }
+.crew-stats strong, .crew-stats small { display: block; }
+.crew-stats strong { font-size: 18px; color: #1e293b; }
+.crew-stats small { font-size: 10px; color: #94a3b8; margin-top: 3px; }
+.crew-card .text-action { grid-column: 1 / -1; margin-top: 0; }
+
+.analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.panel-card h3 { margin: 0 0 18px; font-size: 14px; }
+.bar-row { margin: 15px 0; }
+.bar-label { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 7px; }
+.bar-label span { color: #64748b; }
+.bar-fill { background: #2563eb; transition: width .3s; }
+.bar-alt { background: #0d9488; }
+
+.activity-list {
+  background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 10px; padding: 8px 18px;
+}
+.activity-item { display: flex; gap: 13px; padding: 15px 0; border-bottom: 1px solid #edf1f5; }
+.activity-item:last-child { border-bottom: 0; }
+.activity-dot { width: 10px; height: 10px; border-radius: 50%; background: #2563eb; margin-top: 5px; flex-shrink: 0; }
+.activity-dot.success { background: #16a34a; }
+.activity-dot.danger { background: #dc2626; }
+.activity-body strong { font-size: 12px; }
+.activity-body p { font-size: 11px; color: #64748b; margin: 5px 0; }
+.activity-body small { font-size: 10px; color: #94a3b8; }
+
+.command-footer {
+  border-top: 1px solid #dbe2ea; padding: 18px 5px;
+  display: flex; justify-content: space-between; gap: 10px;
+  flex-wrap: wrap; color: #94a3b8; font-size: 10px;
+}
+.command-footer strong { color: #334155; }
+
+.modal-layer {
+  position: fixed; inset: 0; z-index: 10000;
+  background: rgba(15, 23, 42, .62);
+  display: flex; justify-content: center; align-items: center;
+  padding: 18px; overflow-y: auto;
+}
+.modal-panel {
+  width: 100%; max-width: 720px; max-height: 90vh;
+  overflow-y: auto; background: #fff; border-radius: 13px;
+  padding: 25px; box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+.modal-heading { border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 18px; }
+.modal-heading h2 { margin: 0; font-size: 20px; }
+.modal-close { border: 0; background: transparent; color: #64748b; font-size: 27px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.detail-grid div { background: #f8fafc; padding: 12px; border-radius: 8px; }
+.detail-grid small, .detail-grid strong { display: block; }
+.detail-grid small { color: #94a3b8; font-size: 10px; margin-bottom: 6px; }
+.detail-grid strong { font-size: 12px; }
+.detail-description, .ai-review { margin-top: 18px; padding: 15px; background: #f8fafc; border-radius: 9px; }
+.detail-description h3, .ai-review h3 { margin: 0 0 8px; font-size: 13px; }
+.detail-description p, .ai-review p { color: #64748b; font-size: 12px; line-height: 1.7; }
+.ai-review { background: #f3f0ff; border: 1px solid #e9ddff; }
+.ai-review h3 { color: #6d28d9; }
+.ai-review strong { font-size: 11px; color: #5b21b6; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+.btn-approve, .btn-reject {
+  border: 0; border-radius: 7px; color: white;
+  padding: 11px 16px; font-size: 12px; font-weight: 700;
+}
+.btn-approve { background: #15803d; }
+.btn-reject { background: #dc2626; }
+.btn-cancel { padding: 11px 16px; }
+.rejection-panel { max-width: 510px; }
+.rejection-panel label { display: block; font-size: 12px; font-weight: 700; margin: 18px 0 7px; }
+.rejection-panel label span { color: #dc2626; }
+.rejection-panel textarea {
+  width: 100%; padding: 12px; border: 1px solid #cbd5e1;
+  border-radius: 8px; resize: vertical; font-size: 13px;
+}
+.validation-error { color: #dc2626; font-size: 11px; }
+.notification-row { padding: 13px 0; border-bottom: 1px solid #edf1f5; }
+.notification-row strong { font-size: 12px; }
+.notification-row p { color: #64748b; font-size: 11px; margin: 5px 0; }
+.notification-row small { color: #94a3b8; font-size: 10px; }
+
+.fsnoc-toast {
+  position: fixed; right: 25px; bottom: 25px; z-index: 11000;
+  padding: 14px 20px; border-radius: 9px;
+  background: #166534; color: white; font-size: 13px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.18);
+}
+
+@media (max-width: 900px) {
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .fsnoc-command { padding: 12px; }
+  .command-header { padding: 17px; }
+  .header-right { width: 100%; justify-content: space-between; }
+  .welcome-strip { align-items: flex-start; flex-direction: column; }
+  .metric-grid, .intelligence-grid, .network-grid,
+  .outage-grid, .crew-grid, .analytics-grid { grid-template-columns: 1fr; }
+  .section-heading { align-items: flex-start; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .command-nav { gap: 17px; }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>fsnoc_head_officer_command_center</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>FSNOC Head Officer Command Center</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[
+(function() {
+
+    data.officer = {
+        name: "Operations Head",
+        initials: "OH"
+    };
+
+    data.currentDate = "11 December 2026";
+
+    // --------------------------------
+    // OVERVIEW STATISTICS
+    // --------------------------------
+    data.stats = {
+        total: 248,
+        pending: 18,
+        accepted: 186,
+        rejected: 24,
+        outages: 12,
+        inProgress: 32
+    };
+
+    // --------------------------------
+    // REQUESTS
+    // --------------------------------
+    data.requests = [
+        {
+            sys_id: "REQ001",
+            number: "UFSREQ1025",
+            category: "Power Outage",
+            subtype: "Complete Power Failure",
+            requester: "Ramesh Kumar",
+            area: "Gandhi Nagar",
+            substation: "Gandhi Nagar Substation",
+            transformer: "Gandhi Nagar Transformer 01",
+            priority: "Critical",
+            status: "Pending Acceptance",
+            date: "11 Dec 2026",
+            description: "Multiple customers have reported a complete power failure in Gandhi Nagar Main Street.",
+            aiAnalysis: "Multiple related complaints indicate a possible widespread interruption. The operational impact may be significant.",
+            aiPriority: "Critical"
+        },
+        {
+            sys_id: "REQ002",
+            number: "UFSREQ1026",
+            category: "New Connection",
+            subtype: "Residential Connection",
+            requester: "Suresh Reddy",
+            area: "Ramapuram",
+            substation: "Ramapuram Substation",
+            transformer: "Ramapuram Transformer 01",
+            priority: "Medium",
+            status: "Pending Acceptance",
+            date: "11 Dec 2026",
+            description: "Application for a new residential electricity connection.",
+            aiAnalysis: "The request contains the basic connection information. Site verification and capacity confirmation are recommended.",
+            aiPriority: "Medium"
+        },
+        {
+            sys_id: "REQ003",
+            number: "UFSREQ1027",
+            category: "Meter Fault",
+            subtype: "Meter Not Working",
+            requester: "Lakshmi Devi",
+            area: "Proddatur",
+            substation: "Proddatur Central Substation",
+            transformer: "Proddatur Transformer 01",
+            priority: "High",
+            status: "Pending Acceptance",
+            date: "10 Dec 2026",
+            description: "Customer reports that the electricity meter display is not functioning.",
+            aiAnalysis: "A meter inspection is recommended. The complaint may affect accurate consumption measurement.",
+            aiPriority: "High"
+        },
+        {
+            sys_id: "REQ004",
+            number: "UFSREQ1028",
+            category: "Utility Maintenance",
+            subtype: "Transformer Maintenance",
+            requester: "Field Operations",
+            area: "Gandhi Nagar",
+            substation: "Gandhi Nagar Substation",
+            transformer: "Gandhi Nagar Transformer 01",
+            priority: "High",
+            status: "Pending Acceptance",
+            date: "10 Dec 2026",
+            description: "Preventive maintenance has been requested for the transformer.",
+            aiAnalysis: "Preventive inspection is recommended to reduce the risk of an unplanned interruption.",
+            aiPriority: "High"
+        },
+        {
+            sys_id: "REQ005",
+            number: "UFSREQ1029",
+            category: "Power Outage",
+            subtype: "Partial Power Failure",
+            requester: "Anil Kumar",
+            area: "Ramapuram",
+            substation: "Ramapuram Substation",
+            transformer: "Ramapuram Transformer 01",
+            priority: "Low",
+            status: "Accepted",
+            date: "09 Dec 2026",
+            description: "Partial power interruption reported at a residential location.",
+            aiAnalysis: "A localized inspection is recommended.",
+            aiPriority: "Low"
+        },
+        {
+            sys_id: "REQ006",
+            number: "UFSREQ1030",
+            category: "Meter Fault",
+            subtype: "Incorrect Reading",
+            requester: "Kiran Kumar",
+            area: "Proddatur",
+            substation: "Proddatur Central Substation",
+            transformer: "Proddatur Transformer 02",
+            priority: "Medium",
+            status: "Rejected",
+            date: "08 Dec 2026",
+            description: "Customer reported an incorrect meter reading.",
+            aiAnalysis: "Additional meter reading evidence is required before further processing.",
+            aiPriority: "Medium",
+            rejectionReason: "Insufficient supporting information. Please provide a recent meter reading."
+        }
+    ];
+
+    // --------------------------------
+    // AI INSIGHTS
+    // --------------------------------
+    data.insights = [
+        {
+            title: "Potential widespread outage",
+            priority: "Critical",
+            description: "Several complaints from Gandhi Nagar indicate a possible common network interruption.",
+            reference: "Related to UFSREQ1025"
+        },
+        {
+            title: "Transformer inspection recommended",
+            priority: "High",
+            description: "Preventive maintenance may help reduce the risk of an unplanned service interruption.",
+            reference: "Related to UFSREQ1028"
+        },
+        {
+            title: "Meter verification required",
+            priority: "Medium",
+            description: "A meter complaint requires physical verification and supporting reading information.",
+            reference: "Related to UFSREQ1027"
+        },
+        {
+            title: "Connection capacity review",
+            priority: "Medium",
+            description: "The new connection application should undergo a site and capacity assessment.",
+            reference: "Related to UFSREQ1026"
+        }
+    ];
+
+    // --------------------------------
+    // NETWORK HEALTH
+    // --------------------------------
+    data.network = [
+        {
+            name: "Gandhi Nagar Substation",
+            area: "Gandhi Nagar",
+            type: "Substation",
+            status: "Attention Required",
+            statusClass: "warning",
+            metric: "Monitoring"
+        },
+        {
+            name: "Gandhi Nagar Feeder",
+            area: "Gandhi Nagar",
+            type: "Feeder",
+            status: "Operational",
+            statusClass: "healthy",
+            metric: "Normal"
+        },
+        {
+            name: "Ramapuram Substation",
+            area: "Ramapuram",
+            type: "Substation",
+            status: "Operational",
+            statusClass: "healthy",
+            metric: "Normal"
+        },
+        {
+            name: "Proddatur Central Substation",
+            area: "Proddatur",
+            type: "Substation",
+            status: "Monitoring",
+            statusClass: "warning",
+            metric: "Under Review"
+        }
+    ];
+
+    // --------------------------------
+    // OUTAGE MONITORING
+    // --------------------------------
+    data.outages = [
+        {
+            number: "OUT-2001",
+            location: "Gandhi Nagar",
+            affectedArea: "Gandhi Nagar Main Street",
+            affectedScope: "Multiple customers",
+            crew: "Gandhi Nagar Crew",
+            status: "Restoration in Progress",
+            statusClass: "warning",
+            progress: 65
+        },
+        {
+            number: "OUT-2002",
+            location: "Ramapuram",
+            affectedArea: "Ramapuram 2nd Street",
+            affectedScope: "Individual connection",
+            crew: "Ramapuram Crew",
+            status: "Crew Assigned",
+            statusClass: "active",
+            progress: 30
+        },
+        {
+            number: "OUT-2003",
+            location: "Proddatur",
+            affectedArea: "Proddatur Main Road",
+            affectedScope: "Multiple customers",
+            crew: "Proddatur Crew",
+            status: "Verification",
+            statusClass: "healthy",
+            progress: 90
+        }
+    ];
+
+    // --------------------------------
+    // CREW PERFORMANCE
+    // --------------------------------
+    data.crews = [
+        {
+            name: "Gandhi Nagar Crew Team",
+            area: "Gandhi Nagar",
+            assigned: 12,
+            completed: 28,
+            members: 6
+        },
+        {
+            name: "Ramapuram Crew Team",
+            area: "Ramapuram",
+            assigned: 8,
+            completed: 22,
+            members: 5
+        },
+        {
+            name: "Proddatur Crew Team",
+            area: "Proddatur",
+            assigned: 10,
+            completed: 31,
+            members: 7
+        }
+    ];
+
+    // --------------------------------
+    // CATEGORY ANALYTICS
+    // --------------------------------
+    data.categoryAnalytics = [
+        { name: "Power Outage", value: 82, percent: 100 },
+        { name: "New Connection", value: 68, percent: 83 },
+        { name: "Meter Fault", value: 57, percent: 70 },
+        { name: "Utility Maintenance", value: 41, percent: 50 }
+    ];
+
+    // --------------------------------
+    // AREA ANALYTICS
+    // --------------------------------
+    data.areaAnalytics = [
+        { name: "Gandhi Nagar", value: 96, percent: 100 },
+        { name: "Ramapuram", value: 84, percent: 88 },
+        { name: "Proddatur", value: 68, percent: 71 }
+    ];
+
+    // --------------------------------
+    // ACTIVITY HISTORY
+    // --------------------------------
+    data.activity = [
+        {
+            title: "Request submitted",
+            description: "UFSREQ1025 was submitted for review.",
+            time: "Today, 10:30 AM",
+            kind: "success"
+        },
+        {
+            title: "AI analysis completed",
+            description: "Priority assessment generated for UFSREQ1025.",
+            time: "Today, 10:15 AM",
+            kind: "success"
+        },
+        {
+            title: "Request awaiting approval",
+            description: "UFSREQ1026 is pending Head Officer review.",
+            time: "Today, 09:45 AM",
+            kind: "danger"
+        }
+    ];
+
+    // --------------------------------
+    // NOTIFICATIONS
+    // --------------------------------
+    data.notifications = [
+        {
+            title: "Critical outage alert",
+            message: "A possible widespread outage has been identified in Gandhi Nagar.",
+            time: "Today, 10:30 AM",
+            read: false
+        },
+        {
+            title: "Approval required",
+            message: "UFSREQ1026 is waiting for a decision.",
+            time: "Today, 09:45 AM",
+            read: false
+        },
+        {
+            title: "AI assessment available",
+            message: "Priority recommendations are available for UFSREQ1027.",
+            time: "Today, 09:20 AM",
+            read: true
+        }
+    ];
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 18:41:58</sys_created_on>
+        <sys_id>b9a8964e618193107f44e14ac8aea910</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>FSNOC Head Officer Command Center</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_b9a8964e618193107f44e14ac8aea910</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 07:00:50</sys_updated_on>
+        <template><![CDATA[
+<div class="fsnoc-command">
+
+  <!-- HEADER -->
+  <header class="command-header">
+    <div class="brand-area">
+      <div class="brand-icon"><i class="fa fa-bolt"></i></div>
+      <div>
+        <h1>FSNOC Command Center</h1>
+        <p>Field Service Network Operations Center</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="system-status"><span></span> Operations Online</span>
+      <button class="header-icon" ng-click="c.showNotifications()"
+              title="Notifications">
+        <i class="fa fa-bell"></i>
+        <b ng-if="c.unreadCount()">{{c.unreadCount()}}</b>
+      </button>
+      <div class="officer-profile">
+        <div class="avatar">{{c.data.officer.initials}}</div>
+        <div>
+          <strong>{{c.data.officer.name}}</strong>
+          <small>Head Officer</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="command-nav">
+    <a href="" ng-click="c.scrollTo('overview')">Overview</a>
+    <a href="" ng-click="c.scrollTo('approvals')">Approvals</a>
+    <a href="" ng-click="c.scrollTo('intelligence')">AI Intelligence</a>
+    <a href="" ng-click="c.scrollTo('network')">Network Health</a>
+    <a href="" ng-click="c.scrollTo('outages')">Outages</a>
+    <a href="" ng-click="c.scrollTo('crews')">Crew Performance</a>
+    <a href="" ng-click="c.scrollTo('analytics')">Analytics</a>
+    <a href="" ng-click="c.scrollTo('activity')">Activity</a>
+  </nav>
+
+  <!-- WELCOME -->
+  <section class="welcome-strip">
+    <div>
+      <span class="eyebrow">OPERATIONS MANAGEMENT</span>
+      <h2>Good day, {{c.data.officer.name}}</h2>
+      <p>Monitor utility operations, review requests and manage service decisions.</p>
+    </div>
+    <div class="welcome-date">
+      <i class="fa fa-calendar"></i>
+      {{c.data.currentDate}}
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">AT A GLANCE</span>
+        <h2>Operations Overview</h2>
+      </div>
+      <button class="btn-refresh" ng-click="c.refreshDashboard()">
+        <i class="fa fa-refresh"></i> Refresh
+      </button>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card metric-blue">
+        <div class="metric-top"><span>Total Requests</span><i class="fa fa-files-o"></i></div>
+        <strong>{{c.data.stats.total}}</strong>
+        <small>Requests received</small>
+      </div>
+      <div class="metric-card metric-orange">
+        <div class="metric-top"><span>Pending Approvals</span><i class="fa fa-clock-o"></i></div>
+        <strong>{{c.data.stats.pending}}</strong>
+        <small>Awaiting your decision</small>
+      </div>
+      <div class="metric-card metric-green">
+        <div class="metric-top"><span>Accepted</span><i class="fa fa-check-circle"></i></div>
+        <strong>{{c.data.stats.accepted}}</strong>
+        <small>Approved requests</small>
+      </div>
+      <div class="metric-card metric-red">
+        <div class="metric-top"><span>Rejected</span><i class="fa fa-times-circle"></i></div>
+        <strong>{{c.data.stats.rejected}}</strong>
+        <small>Rejected requests</small>
+      </div>
+      <div class="metric-card metric-purple">
+        <div class="metric-top"><span>Active Outages</span><i class="fa fa-bolt"></i></div>
+        <strong>{{c.data.stats.outages}}</strong>
+        <small>Under restoration</small>
+      </div>
+      <div class="metric-card metric-teal">
+        <div class="metric-top"><span>Work In Progress</span><i class="fa fa-wrench"></i></div>
+        <strong>{{c.data.stats.inProgress}}</strong>
+        <small>Field operations</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROVAL CENTER -->
+  <section id="approvals" class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">DECISION MANAGEMENT</span>
+        <h2>Request Approval Center</h2>
+        <p>Review requests and make approval decisions.</p>
+      </div>
+      <span class="count-pill">{{c.pendingCount()}} pending</span>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-box">
+        <i class="fa fa-search"></i>
+        <input type="text" ng-model="c.searchText"
+               placeholder="Search request number, area or category...">
+      </div>
+      <select ng-model="c.categoryFilter">
+        <option value="">All Categories</option>
+        <option value="New Connection">New Connection</option>
+        <option value="Meter Fault">Meter Fault</option>
+        <option value="Power Outage">Power Outage</option>
+        <option value="Utility Maintenance">Utility Maintenance</option>
+      </select>
+      <select ng-model="c.priorityFilter">
+        <option value="">All Priorities</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <select ng-model="c.statusFilter">
+        <option value="">All Statuses</option>
+        <option value="Pending Acceptance">Pending Acceptance</option>
+        <option value="Accepted">Accepted</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table class="request-table">
+        <thead>
+          <tr>
+            <th>Request</th>
+            <th>Category</th>
+            <th>Area</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="req in c.filteredRequests() track by req.sys_id">
+            <td>
+              <strong>{{req.number}}</strong>
+              <small>{{req.date}}</small>
+            </td>
+            <td>{{req.category}}<small>{{req.subtype}}</small></td>
+            <td>{{req.area}}</td>
+            <td><span class="priority-tag" ng-class="c.priorityClass(req.priority)">{{req.priority}}</span></td>
+            <td><span class="status-tag" ng-class="c.statusClass(req.status)">{{req.status}}</span></td>
+            <td>
+              <button class="btn-view" ng-click="c.viewRequest(req)">Review</button>
+            </td>
+          </tr>
+          <tr ng-if="c.filteredRequests().length === 0">
+            <td colspan="6" class="empty-state">No matching requests found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- AI INTELLIGENCE -->
+  <section id="intelligence" class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">DECISION SUPPORT</span>
+        <h2>AI Intelligence Center</h2>
+        <p>Complaint insights and priority recommendations.</p>
+      </div>
+    </div>
+
+    <div class="intelligence-grid">
+      <article class="insight-card" ng-repeat="insight in c.data.insights">
+        <div class="insight-icon"><i class="fa fa-lightbulb-o"></i></div>
+        <div class="insight-content">
+          <div class="insight-top">
+            <strong>{{insight.title}}</strong>
+            <span class="priority-tag" ng-class="c.priorityClass(insight.priority)">{{insight.priority}}</span>
+          </div>
+          <p>{{insight.description}}</p>
+          <small>{{insight.reference}}</small>
+          <button class="text-action" ng-click="c.openInsight(insight)">
+            View analysis <i class="fa fa-arrow-right"></i>
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- NETWORK HEALTH -->
+  <section id="network" class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">INFRASTRUCTURE MONITORING</span>
+        <h2>Network Health</h2>
+        <p>Area, substation, feeder and transformer overview.</p>
+      </div>
+    </div>
+
+    <div class="network-grid">
+      <div class="network-card" ng-repeat="item in c.data.network">
+        <div class="network-card-top">
+          <i class="fa fa-plug"></i>
+          <span class="status-tag" ng-class="item.statusClass">{{item.status}}</span>
+        </div>
+        <h3>{{item.name}}</h3>
+        <p>{{item.area}}</p>
+        <div class="network-meta">
+          <span>{{item.type}}</span>
+          <strong>{{item.metric}}</strong>
+        </div>
+        <button class="text-action" ng-click="c.viewNetwork(item)">View details</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTAGES -->
+  <section id="outages" class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">RESTORATION OPERATIONS</span>
+        <h2>Power Outage Monitoring</h2>
+        <p>Track outage complaints and restoration activity.</p>
+      </div>
+    </div>
+
+    <div class="outage-grid">
+      <div class="outage-card" ng-repeat="outage in c.data.outages">
+        <div class="outage-top">
+          <strong>{{outage.number}}</strong>
+          <span class="status-tag" ng-class="outage.statusClass">{{outage.status}}</span>
+        </div>
+        <h3>{{outage.location}}</h3>
+        <p>{{outage.affectedArea}}</p>
+        <div class="outage-details">
+          <span>Affected scope</span><strong>{{outage.affectedScope}}</strong>
+          <span>Assigned crew</span><strong>{{outage.crew}}</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" ng-style="{width: outage.progress + '%'}"></div>
+        </div>
+        <small>{{outage.progress}}% restoration progress</small>
+        <button class="text-action" ng-click="c.viewOutage(outage)">View outage details</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREW PERFORMANCE -->
+  <section id="crews" class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">FIELD OPERATIONS</span>
+        <h2>Crew Performance</h2>
+        <p>Monitor team workload and work order completion.</p>
+      </div>
+    </div>
+
+    <div class="crew-grid">
+      <div class="crew-card" ng-repeat="crew in c.data.crews">
+        <div class="crew-avatar"><i class="fa fa-users"></i></div>
+        <div class="crew-info">
+          <h3>{{crew.name}}</h3>
+          <p>{{crew.area}}</p>
+        </div>
+        <div class="crew-stats">
+          <div><strong>{{crew.assigned}}</strong><small>Assigned</small></div>
+          <div><strong>{{crew.completed}}</strong><small>Completed</small></div>
+          <div><strong>{{crew.members}}</strong><small>Members</small></div>
+        </div>
+        <button class="text-action" ng-click="c.viewCrew(crew)">View team</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALYTICS -->
+  <section id="analytics" class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">PERFORMANCE INSIGHTS</span>
+        <h2>Operational Analytics</h2>
+      </div>
+    </div>
+
+    <div class="analytics-grid">
+      <div class="panel-card">
+        <h3>Requests by Category</h3>
+        <div class="bar-row" ng-repeat="item in c.data.categoryAnalytics">
+          <div class="bar-label"><span>{{item.name}}</span><strong>{{item.value}}</strong></div>
+          <div class="bar-track"><div class="bar-fill" ng-style="{width:item.percent + '%'}"></div></div>
+        </div>
+      </div>
+      <div class="panel-card">
+        <h3>Area-wise Request Volume</h3>
+        <div class="bar-row" ng-repeat="item in c.data.areaAnalytics">
+          <div class="bar-label"><span>{{item.name}}</span><strong>{{item.value}}</strong></div>
+          <div class="bar-track"><div class="bar-fill bar-alt" ng-style="{width:item.percent + '%'}"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section id="activity" class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">AUDIT AND UPDATES</span>
+        <h2>Recent Decision Activity</h2>
+      </div>
+    </div>
+    <div class="activity-list">
+      <div class="activity-item" ng-repeat="item in c.data.activity">
+        <div class="activity-dot" ng-class="item.kind"></div>
+        <div class="activity-body">
+          <strong>{{item.title}}</strong>
+          <p>{{item.description}}</p>
+          <small>{{item.time}}</small>
+        </div>
+      </div>
+      <div class="empty-state" ng-if="!c.data.activity.length">No recent activity.</div>
+    </div>
+  </section>
+
+  <footer class="command-footer">
+    <strong>FSNOC</strong>
+    <span>Field Service Network Operations Center</span>
+    <span>Operational Management System</span>
+  </footer>
+
+  <!-- REQUEST DETAIL MODAL -->
+  <div class="modal-layer" ng-if="c.selectedRequest">
+    <div class="modal-panel">
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">REQUEST DETAILS</span>
+          <h2>{{c.selectedRequest.number}}</h2>
+        </div>
+        <button class="modal-close" ng-click="c.closeDetails()">&times;</button>
+      </div>
+
+      <div class="detail-grid">
+        <div><small>Category</small><strong>{{c.selectedRequest.category}}</strong></div>
+        <div><small>Subtype</small><strong>{{c.selectedRequest.subtype}}</strong></div>
+        <div><small>Requester</small><strong>{{c.selectedRequest.requester}}</strong></div>
+        <div><small>Area</small><strong>{{c.selectedRequest.area}}</strong></div>
+        <div><small>Substation</small><strong>{{c.selectedRequest.substation}}</strong></div>
+        <div><small>Transformer</small><strong>{{c.selectedRequest.transformer}}</strong></div>
+        <div><small>Priority</small><strong>{{c.selectedRequest.priority}}</strong></div>
+        <div><small>Status</small><strong>{{c.selectedRequest.status}}</strong></div>
+      </div>
+
+      <div class="detail-description">
+        <h3>Request Description</h3>
+        <p>{{c.selectedRequest.description}}</p>
+      </div>
+
+      <div class="ai-review">
+        <h3><i class="fa fa-lightbulb-o"></i> AI Assessment</h3>
+        <p>{{c.selectedRequest.aiAnalysis}}</p>
+        <strong>Recommended Priority: {{c.selectedRequest.aiPriority}}</strong>
+      </div>
+
+      <div class="detail-description" ng-if="c.selectedRequest.rejectionReason">
+        <h3>Rejection Reason</h3>
+        <p>{{c.selectedRequest.rejectionReason}}</p>
+      </div>
+
+      <div class="modal-actions"
+           ng-if="c.selectedRequest.status === 'Pending Acceptance'">
+        <button class="btn-approve" ng-click="c.acceptRequest()">
+          <i class="fa fa-check"></i> Accept Request
+        </button>
+        <button class="btn-reject" ng-click="c.openRejectModal()">
+          <i class="fa fa-times"></i> Reject Request
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REJECTION MODAL -->
+  <div class="modal-layer" ng-if="c.showRejectModal">
+    <div class="modal-panel rejection-panel">
+      <div class="modal-heading">
+        <h2>Reject Request</h2>
+        <button class="modal-close" ng-click="c.closeRejectModal()">&times;</button>
+      </div>
+      <p>You are rejecting {{c.selectedRequest.number}}.</p>
+      <label for="rejectReason">Rejection reason <span>*</span></label>
+      <textarea id="rejectReason" ng-model="c.rejectionReason"
+                maxlength="2000" rows="5"
+                placeholder="Explain why this request is being rejected..."></textarea>
+      <p class="validation-error" ng-if="c.rejectError">{{c.rejectError}}</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" ng-click="c.closeRejectModal()">Cancel</button>
+        <button class="btn-reject" ng-click="c.confirmReject()">Confirm Rejection</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFORMATION MODAL -->
+  <div class="modal-layer" ng-if="c.infoModal">
+    <div class="modal-panel">
+      <div class="modal-heading">
+        <h2>{{c.infoModal.title}}</h2>
+        <button class="modal-close" ng-click="c.infoModal = null">&times;</button>
+      </div>
+      <p class="info-modal-text">{{c.infoModal.description}}</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" ng-click="c.infoModal = null">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS PANEL -->
+  <div class="modal-layer" ng-if="c.notificationsOpen">
+    <div class="modal-panel">
+      <div class="modal-heading">
+        <h2>Notifications</h2>
+        <button class="modal-close" ng-click="c.notificationsOpen = false">&times;</button>
+      </div>
+      <div class="notification-row" ng-repeat="note in c.data.notifications">
+        <strong>{{note.title}}</strong>
+        <p>{{note.message}}</p>
+        <small>{{note.time}}</small>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" ng-click="c.markAllRead()">Mark all as read</button>
+        <button class="btn-view" ng-click="c.notificationsOpen = false">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="fsnoc-toast" ng-if="c.toastMessage">
+    <i class="fa fa-check-circle"></i> {{c.toastMessage}}
+  </div>
+
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

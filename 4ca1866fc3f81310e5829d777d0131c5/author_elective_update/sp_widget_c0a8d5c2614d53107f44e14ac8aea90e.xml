@@ -1,0 +1,2926 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="DELETE">
+        <category>custom</category>
+        <client_script><![CDATA[
+api.controller = function($scope, $window) {
+  var c = this;
+
+  c.searchTerm = '';
+  c.activeFilter = 'all';
+  c.selectedRequest = null;
+
+  c.filters = [
+    { label: 'All', value: 'all' },
+    { label: 'Submitted', value: 'submitted' },
+    { label: 'In Progress', value: 'progress' },
+    { label: 'Resolved', value: 'resolved' },
+    { label: 'Closed', value: 'closed' }
+  ];
+
+  c.filteredRequests = function() {
+    var requests = c.data.requests || [];
+    var search = (c.searchTerm || '').toLowerCase();
+
+    return requests.filter(function(request) {
+      var matchesSearch =
+        !search ||
+        (request.number || '').toLowerCase().indexOf(search) !== -1 ||
+        (request.category || '').toLowerCase().indexOf(search) !== -1;
+
+      var state = (request.state || '').toLowerCase();
+
+      var matchesFilter = true;
+
+      if (c.activeFilter === 'submitted') {
+        matchesFilter = state.indexOf('submitted') !== -1;
+      } else if (c.activeFilter === 'progress') {
+        matchesFilter =
+          state.indexOf('progress') !== -1 ||
+          state.indexOf('assigned') !== -1 ||
+          state.indexOf('review') !== -1 ||
+          state.indexOf('acceptance') !== -1 ||
+          state.indexOf('clarification') !== -1;
+      } else if (c.activeFilter === 'resolved') {
+        matchesFilter = state.indexOf('resolved') !== -1;
+      } else if (c.activeFilter === 'closed') {
+        matchesFilter = state.indexOf('closed') !== -1;
+      }
+
+      return matchesSearch && matchesFilter;
+    });
+  };
+
+  c.setFilter = function(value) {
+    c.activeFilter = value;
+  };
+
+  c.statusClass = function(status) {
+    var value = (status || '').toLowerCase();
+
+    if (value.indexOf('resolved') !== -1 ||
+        value.indexOf('closed') !== -1 ||
+        value.indexOf('active') !== -1) {
+      return 'status-green';
+    }
+
+    if (value.indexOf('reject') !== -1 ||
+        value.indexOf('cancel') !== -1 ||
+        value.indexOf('outage') !== -1) {
+      return 'status-red';
+    }
+
+    if (value.indexOf('progress') !== -1 ||
+        value.indexOf('assigned') !== -1 ||
+        value.indexOf('review') !== -1 ||
+        value.indexOf('pending') !== -1) {
+      return 'status-orange';
+    }
+
+    return 'status-blue';
+  };
+
+  c.viewRequest = function(request) {
+    c.selectedRequest = angular.copy(request);
+
+    if (!c.selectedRequest.timeline ||
+        !c.selectedRequest.timeline.length) {
+      c.selectedRequest.timeline = [
+        {
+          label: 'Submitted',
+          description: 'Your request has been submitted.',
+          completed: true
+        },
+        {
+          label: 'Under Review',
+          description: 'Your request is being reviewed.',
+          completed: false
+        },
+        {
+          label: 'Accepted',
+          description: 'Awaiting request acceptance.',
+          completed: false
+        },
+        {
+          label: 'Assigned',
+          description: 'Work assignment will be updated here.',
+          completed: false
+        },
+        {
+          label: 'Work in Progress',
+          description: 'Work progress will be updated here.',
+          completed: false
+        },
+        {
+          label: 'Resolved',
+          description: 'The request will be marked resolved after completion.',
+          completed: false
+        }
+      ];
+    }
+
+    var current = c.selectedRequest.state || '';
+    var currentIndex = 0;
+
+    c.selectedRequest.timeline.forEach(function(step, index) {
+      step.completed = false;
+      step.current = false;
+
+      if (current.toLowerCase().indexOf(
+          step.label.toLowerCase()) !== -1) {
+        currentIndex = index;
+      }
+    });
+
+    if (current.toLowerCase().indexOf('progress') !== -1) {
+      currentIndex = 4;
+    } else if (current.toLowerCase().indexOf('assigned') !== -1) {
+      currentIndex = 3;
+    } else if (current.toLowerCase().indexOf('resolved') !== -1) {
+      currentIndex = 5;
+    } else if (current.toLowerCase().indexOf('closed') !== -1) {
+      currentIndex = 5;
+    } else if (current.toLowerCase().indexOf('accepted') !== -1) {
+      currentIndex = 2;
+    } else if (current.toLowerCase().indexOf('review') !== -1) {
+      currentIndex = 1;
+    }
+
+    c.selectedRequest.timeline.forEach(function(step, index) {
+      step.completed = index < currentIndex;
+      step.current = index === currentIndex;
+    });
+
+    setTimeout(function() {
+      var element = document.getElementById('my-requests');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 100);
+  };
+
+  c.scrollToRequests = function() {
+    var element = document.getElementById('my-requests');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  c.openProducer = function(type) {
+    var producerId = '';
+
+    if (type === 'utility') {
+      producerId = '67572d7401924a348bf7c6d1f487ecf3';
+    } else if (type === 'outage') {
+      producerId = '7da174e518744aa08af508adf057ec64';
+    }
+
+    if (!producerId) {
+      return;
+    }
+
+    $window.location.href =
+      '?id=sc_cat_item&sys_id=' + producerId;
+  };
+
+  c.reportMeterFault = function() {
+    c.openProducer('utility');
+  };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+.fsnoc-user-dashboard {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #26364a;
+  padding: 22px;
+  background: #f5f7fb;
+}
+
+.fsnoc-user-dashboard * {
+  box-sizing: border-box;
+}
+
+.welcome-panel {
+  background: linear-gradient(120deg, #123b70, #1769aa);
+  color: #fff;
+  padding: 35px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  min-height: 190px;
+}
+
+.welcome-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  opacity: .8;
+  font-weight: 700;
+}
+
+.welcome-panel h1 {
+  font-size: 29px;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.welcome-panel p {
+  margin-bottom: 13px;
+  color: #e5efff;
+}
+
+.location-text {
+  font-size: 13px;
+  color: #e5efff;
+}
+
+.welcome-icon {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+}
+
+.demo-notice {
+  padding: 11px 15px;
+  background: #fff8e6;
+  color: #805b13;
+  border: 1px solid #f2dfad;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.summary-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 12px rgba(25,45,75,.05);
+  border: 1px solid #edf0f5;
+}
+
+.summary-icon,
+.action-icon,
+.connection-icon,
+.outage-icon,
+.notification-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summary-icon {
+  height: 48px;
+  width: 48px;
+  border-radius: 12px;
+  font-size: 21px;
+}
+
+.summary-card p {
+  margin: 0;
+  color: #69788c;
+  font-size: 13px;
+}
+
+.summary-card h2 {
+  font-size: 27px;
+  margin: 4px 0;
+  font-weight: 700;
+  color: #23364c;
+}
+
+.summary-card span {
+  font-size: 11px;
+  color: #8491a1;
+}
+
+.blue .summary-icon { background: #e7f0ff; color: #2470cb; }
+.orange .summary-icon { background: #fff0df; color: #e28a26; }
+.green .summary-icon { background: #e4f7ec; color: #22965a; }
+.red .summary-icon { background: #ffebeb; color: #dc4d4d; }
+
+.dashboard-section {
+  background: #fff;
+  padding: 24px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(25,45,75,.035);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  color: #203750;
+  font-weight: 700;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #8591a1;
+  font-size: 13px;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.action-card {
+  text-align: left;
+  background: #fff;
+  border: 1px solid #e9edf3;
+  border-radius: 11px;
+  padding: 18px;
+  cursor: pointer;
+  transition: .2s ease;
+  min-height: 190px;
+}
+
+.action-card:hover {
+  border-color: #7baee5;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(35,80,130,.09);
+}
+
+.action-icon {
+  height: 42px;
+  width: 42px;
+  border-radius: 10px;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.blue-bg { background: #e7f0ff; color: #2470cb; }
+.orange-bg { background: #fff0df; color: #e28a26; }
+.red-bg { background: #ffebeb; color: #dc4d4d; }
+.green-bg { background: #e4f7ec; color: #22965a; }
+
+.action-card strong,
+.action-card small,
+.action-arrow {
+  display: block;
+}
+
+.action-card strong {
+  font-size: 14px;
+  color: #263b53;
+  margin-bottom: 7px;
+}
+
+.action-card small {
+  color: #8491a1;
+  line-height: 1.5;
+  min-height: 38px;
+}
+
+.action-arrow {
+  color: #2470cb;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 13px;
+}
+
+.connection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.connection-card {
+  border: 1px solid #e9edf3;
+  border-radius: 11px;
+  padding: 19px;
+}
+
+.connection-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.connection-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  color: #2470cb;
+  background: #e7f0ff;
+  font-size: 19px;
+}
+
+.connection-card h3 {
+  font-size: 16px;
+  margin: 14px 0 4px;
+  color: #203750;
+  font-weight: 700;
+}
+
+.meter-number {
+  color: #8491a1;
+  font-size: 12px;
+}
+
+.connection-details {
+  border-top: 1px solid #edf0f5;
+  margin-top: 15px;
+  padding-top: 12px;
+}
+
+.connection-details div,
+.detail-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.connection-details span,
+.detail-summary span {
+  color: #8491a1;
+  font-size: 12px;
+}
+
+.connection-details strong,
+.detail-summary strong {
+  text-align: right;
+  color: #344b63;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #edf1f6;
+  color: #65758a;
+  white-space: nowrap;
+}
+
+.status-pill.status-green {
+  background: #e4f7ec;
+  color: #21864f;
+}
+
+.status-pill.status-orange {
+  background: #fff1df;
+  color: #b87520;
+}
+
+.status-pill.status-red {
+  background: #ffebeb;
+  color: #c23c3c;
+}
+
+.status-pill.status-blue {
+  background: #e7f0ff;
+  color: #2866ad;
+}
+
+.text-action,
+.view-button,
+.close-button {
+  border: 0;
+  background: transparent;
+  color: #2470cb;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.text-action {
+  margin-top: 12px;
+  padding: 0;
+  font-size: 12px;
+}
+
+.count-label {
+  background: #edf4ff;
+  color: #2866ad;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.search-box {
+  width: 240px;
+  border: 1px solid #dfe5ed;
+  border-radius: 7px;
+  padding: 10px 12px;
+  outline: none;
+  font-size: 12px;
+}
+
+.search-box:focus {
+  border-color: #438bd2;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.filter-row button {
+  padding: 7px 13px;
+  border: 1px solid #e3e9f0;
+  border-radius: 20px;
+  background: #fff;
+  color: #65758a;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.filter-row button.active-filter {
+  background: #1769aa;
+  border-color: #1769aa;
+  color: #fff;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.request-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.request-table th {
+  text-align: left;
+  color: #758398;
+  background: #f7f9fc;
+  padding: 13px 12px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.request-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 12px;
+  color: #53657a;
+}
+
+.request-number {
+  color: #1769aa !important;
+  font-weight: 700;
+}
+
+.view-button {
+  font-size: 12px;
+}
+
+.details-panel {
+  border-left: 4px solid #2470cb;
+}
+
+.close-button {
+  font-size: 18px;
+}
+
+.detail-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 20px;
+}
+
+.timeline-title {
+  font-size: 15px;
+  color: #203750;
+  margin: 25px 0 17px;
+}
+
+.timeline {
+  border-left: 2px solid #dce7f5;
+  margin-left: 8px;
+  padding-left: 22px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 20px;
+  color: #8793a2;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -29px;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d3dce8;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #d3dce8;
+}
+
+.timeline-item.completed .timeline-dot {
+  background: #25a568;
+  box-shadow: 0 0 0 1px #25a568;
+}
+
+.timeline-item.current .timeline-dot {
+  background: #2470cb;
+  box-shadow: 0 0 0 3px #d9eaff;
+}
+
+.timeline-item strong {
+  font-size: 13px;
+  color: #40546c;
+}
+
+.timeline-item p {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+
+.outage-list,
+.notification-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.outage-card,
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.outage-icon,
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #fff0e7;
+  color: #df792c;
+  font-size: 17px;
+}
+
+.outage-content {
+  flex: 1;
+}
+
+.outage-content strong,
+.notification-item strong {
+  color: #30465f;
+  font-size: 13px;
+}
+
+.outage-content p,
+.notification-item p {
+  color: #718095;
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.outage-content small,
+.notification-item small {
+  color: #9aa5b3;
+  font-size: 11px;
+}
+
+.linked-request {
+  color: #2470cb !important;
+}
+
+.notification-icon {
+  background: #eaf2ff;
+  color: #2470cb;
+}
+
+.empty-state {
+  padding: 28px;
+  text-align: center;
+  color: #8b98a8;
+  width: 100%;
+}
+
+.empty-state i {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.dashboard-footer {
+  display: flex;
+  justify-content: space-between;
+  color: #96a1af;
+  font-size: 11px;
+  padding: 8px 3px 20px;
+}
+
+@media (max-width: 900px) {
+  .summary-grid,
+  .action-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .fsnoc-user-dashboard { padding: 12px; }
+  .welcome-panel { padding: 22px; }
+  .welcome-panel h1 { font-size: 23px; }
+  .welcome-icon { display: none; }
+  .summary-grid,
+  .action-grid,
+  .connection-grid,
+  .detail-summary {
+    grid-template-columns: 1fr;
+  }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .search-box { width: 100%; }
+  .dashboard-section { padding: 17px; }
+  .dashboard-footer { flex-direction: column; gap: 6px; }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>fnsoc_existing_user__widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>FNsoc existing user  widget</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[
+(function() {
+
+  data.userName = gs.getUserDisplayName() || 'FSNOC Customer';
+  data.userId = gs.getUserID();
+
+  data.connections = [];
+  data.requests = [];
+  data.outages = [];
+  data.notifications = [];
+
+  data.isDemo = false;
+
+  data.stats = {
+    totalRequests: 0,
+    inProgress: 0,
+    resolved: 0,
+    activeOutages: 0
+  };
+
+  var userId = gs.getUserID();
+
+  // --------------------------------------------------
+  // HELPER: Check whether a field exists
+  // --------------------------------------------------
+
+  function validField(record, field) {
+    return record.isValidField(field);
+  }
+
+  // --------------------------------------------------
+  // 1. SERVICE CONNECTIONS
+  // Table: x_2335532_field_0_ufs_svc_conn
+  // Customer reference: customer -> sys_user
+  // --------------------------------------------------
+
+  var connectionGR = new GlideRecord(
+    'x_2335532_field_0_ufs_svc_conn'
+  );
+
+  if (connectionGR.isValid()) {
+
+    connectionGR.addQuery('customer', userId);
+    connectionGR.addQuery('active', true);
+    connectionGR.orderByDesc('sys_created_on');
+    connectionGR.setLimit(20);
+    connectionGR.query();
+
+    while (connectionGR.next()) {
+
+      var street = connectionGR.getDisplayValue('street');
+      var village = connectionGR.getDisplayValue('village');
+      var doorNumber = connectionGR.getValue('door_number');
+
+      var addressParts = [];
+
+      if (doorNumber) {
+        addressParts.push(doorNumber);
+      }
+
+      if (street) {
+        addressParts.push(street);
+      }
+
+      if (village && village !== street) {
+        addressParts.push(village);
+      }
+
+      data.connections.push({
+        number: connectionGR.getValue('number') || '',
+        meterNumber: connectionGR.getValue('meter_number') || '',
+        type: connectionGR.getDisplayValue('connection_type') || 'Not specified',
+        status: connectionGR.getDisplayValue('connection_status') || 'Not specified',
+        address: addressParts.join(', ') || 'Address not available',
+        transformer: connectionGR.getDisplayValue('transformer') || 'Not assigned'
+      });
+
+      if (!data.userLocation && village) {
+        data.userLocation = village;
+      }
+    }
+  }
+
+  // --------------------------------------------------
+  // 2. REQUESTS
+  // Table: x_2335532_field_0_ufs_request
+  // Ownership: opened_by OR userid
+  // --------------------------------------------------
+
+  var requestGR = new GlideRecord(
+    'x_2335532_field_0_ufs_request'
+  );
+
+  if (requestGR.isValid()) {
+
+    var hasOpenedBy = validField(requestGR, 'opened_by');
+    var hasUserId = validField(requestGR, 'userid');
+
+    if (hasOpenedBy && hasUserId) {
+      requestGR.addQuery('opened_by', userId)
+        .addOrCondition('userid', userId);
+    } else if (hasOpenedBy) {
+      requestGR.addQuery('opened_by', userId);
+    } else if (hasUserId) {
+      requestGR.addQuery('userid', userId);
+    }
+
+    requestGR.orderByDesc('sys_created_on');
+    requestGR.setLimit(50);
+    requestGR.query();
+
+    while (requestGR.next()) {
+
+      var requestState = requestGR.getDisplayValue('state') || 'Submitted';
+
+      var requestData = {
+        number: requestGR.getValue('number') || '',
+        category: requestGR.getDisplayValue('request_category') || 'Utility Request',
+        subtype: requestGR.getDisplayValue('request_subtype') || 'Not specified',
+        state: requestState,
+        priority: requestGR.getDisplayValue('priority') || 'Not specified',
+        openedAt: requestGR.getDisplayValue('opened_at') || '',
+        description: requestGR.getValue('description') || '',
+        timeline: []
+      };
+
+      data.requests.push(requestData);
+
+      var stateLower = requestState.toLowerCase();
+
+      if (stateLower.indexOf('resolved') !== -1 ||
+          stateLower.indexOf('closed') !== -1) {
+
+        data.stats.resolved++;
+
+      } else if (
+        stateLower.indexOf('progress') !== -1 ||
+        stateLower.indexOf('assigned') !== -1 ||
+        stateLower.indexOf('review') !== -1 ||
+        stateLower.indexOf('acceptance') !== -1 ||
+        stateLower.indexOf('clarification') !== -1
+      ) {
+
+        data.stats.inProgress++;
+      }
+    }
+  }
+
+  // --------------------------------------------------
+  // 3. OUTAGES
+  // Table: x_2335532_field_0_ufs_outage
+  // Ownership: reported_by -> sys_user
+  // --------------------------------------------------
+
+  var outageGR = new GlideRecord(
+    'x_2335532_field_0_ufs_outage'
+  );
+
+  if (outageGR.isValid()) {
+
+    outageGR.addQuery('reported_by', userId);
+    outageGR.orderByDesc('sys_created_on');
+    outageGR.setLimit(20);
+    outageGR.query();
+
+    while (outageGR.next()) {
+
+      var consolidatedNumber = '';
+      var outageStatus = 'Reported';
+
+      if (!outageGR.getValue('consolidated_request')) {
+        outageStatus = 'Awaiting Consolidation';
+      } else {
+
+        var linkedRequest = outageGR.consolidated_request.getRefRecord();
+
+        if (linkedRequest && linkedRequest.isValidRecord()) {
+          consolidatedNumber = linkedRequest.getValue('number') || '';
+          outageStatus = linkedRequest.getDisplayValue('state') || 'Under Review';
+        }
+      }
+
+      var outageStateLower = outageStatus.toLowerCase();
+
+      if (outageStateLower.indexOf('resolved') === -1 &&
+          outageStateLower.indexOf('closed') === -1) {
+        data.stats.activeOutages++;
+      }
+
+      data.outages.push({
+        number: outageGR.getValue('number') || '',
+        description: outageGR.getValue('description') || '',
+        area: outageGR.getDisplayValue('area') || 'Area not specified',
+        scope: outageGR.getDisplayValue('outage_scope') || 'Not specified',
+        consolidatedRequest: consolidatedNumber,
+        status: outageStatus
+      });
+    }
+  }
+
+  // --------------------------------------------------
+  // 4. SUMMARY COUNTS
+  // --------------------------------------------------
+
+  data.stats.totalRequests = data.requests.length;
+
+  // --------------------------------------------------
+  // 5. MOCK CONNECTIONS
+  // Only used when no real connections are returned.
+  // --------------------------------------------------
+
+  if (data.connections.length === 0) {
+
+    data.isDemo = true;
+
+    data.connections = [
+      {
+        number: 'SVCCON0002001',
+        meterNumber: 'MTR10001',
+        type: 'Domestic',
+        status: 'Active',
+        address: '12-45, Ramapuram Main Street, Ramapuram',
+        transformer: 'Ramapuram Transformer 01'
+      },
+      {
+        number: 'SVCCON0002002',
+        meterNumber: 'MTR10002',
+        type: 'Agricultural',
+        status: 'Active',
+        address: '4-22, Ramapuram Main Street, Ramapuram',
+        transformer: 'Ramapuram Transformer 01'
+      }
+    ];
+  }
+
+  // --------------------------------------------------
+  // 6. MOCK REQUESTS
+  // Only used when no real requests are returned.
+  // --------------------------------------------------
+
+  if (data.requests.length === 0) {
+
+    data.isDemo = true;
+
+    data.requests = [
+      {
+        number: 'UFSREQ0002050',
+        category: 'Power Outage',
+        subtype: 'Complete Power Failure',
+        state: 'Work in Progress',
+        priority: '2 - High',
+        openedAt: '10-Dec-2026',
+        description: 'Power interruption reported across the affected area.',
+        timeline: []
+      },
+      {
+        number: 'UFSREQ0002051',
+        category: 'Meter Fault',
+        subtype: 'Meter Not Working',
+        state: 'Under Review',
+        priority: '3 - Moderate',
+        openedAt: '09-Dec-2026',
+        description: 'Customer reported an issue with the electricity meter.',
+        timeline: []
+      },
+      {
+        number: 'UFSREQ0002052',
+        category: 'New Connection',
+        subtype: 'Domestic Connection',
+        state: 'Resolved',
+        priority: '4 - Low',
+        openedAt: '05-Dec-2026',
+        description: 'Application submitted for a new domestic connection.',
+        timeline: []
+      }
+    ];
+
+    data.stats.inProgress = 2;
+    data.stats.resolved = 1;
+  }
+
+  // --------------------------------------------------
+  // 7. MOCK OUTAGES
+  // Only used when no real outage reports are returned.
+  // --------------------------------------------------
+
+  if (data.outages.length === 0) {
+
+    data.isDemo = true;
+
+    data.outages = [
+      {
+        number: 'UFSOUT0002023',
+        description: 'Power interruption reported across Ramapuram.',
+        area: 'Ramapuram',
+        scope: 'Line General',
+        consolidatedRequest: 'UFSREQ0002050',
+        status: 'Work in Progress'
+      },
+      {
+        number: 'UFSOUT0002024',
+        description: 'Individual electricity interruption reported.',
+        area: 'Ramapuram',
+        scope: 'Individual',
+        consolidatedRequest: '',
+        status: 'Awaiting Consolidation'
+      }
+    ];
+
+    data.stats.activeOutages = 2;
+  }
+
+  // --------------------------------------------------
+  // 8. MOCK NOTIFICATIONS
+  // Notification table/integration not yet confirmed.
+  // --------------------------------------------------
+
+  data.notifications = [
+    {
+      title: 'Request Submitted',
+      message: 'Your utility service request has been successfully registered.',
+      date: 'Recent update',
+      icon: 'fa-file-text'
+    },
+    {
+      title: 'Request Under Review',
+      message: 'Your submitted request is being reviewed by the Request Checking Team.',
+      date: 'Recent update',
+      icon: 'fa-search'
+    },
+    {
+      title: 'Outage Update',
+      message: 'Your reported power outage is being processed by the field operations team.',
+      date: 'Recent update',
+      icon: 'fa-bolt'
+    }
+  ];
+
+  // Notifications are demonstration data until a real
+  // notification source is connected.
+  data.isDemo = true;
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 14:01:18</sys_created_on>
+        <sys_id>c0a8d5c2614d53107f44e14ac8aea90e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>FNsoc existing user  widget</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_c0a8d5c2614d53107f44e14ac8aea90e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 14:13:27</sys_updated_on>
+        <template><![CDATA[
+<div class="fsnoc-user-dashboard">
+
+  <!-- Welcome -->
+  <section class="welcome-panel">
+    <div>
+      <span class="welcome-label">FIELD SERVICE NETWORK OPERATIONS CENTER</span>
+      <h1>Welcome back, {{c.data.userName}}</h1>
+      <p>Manage your utility services, track requests and stay updated.</p>
+      <span class="location-text">
+        <i class="fa fa-map-marker"></i>
+        {{c.data.userLocation || 'Your service location'}}
+      </span>
+    </div>
+    <div class="welcome-icon">
+      <i class="fa fa-bolt"></i>
+    </div>
+  </section>
+
+  <div class="demo-notice" ng-if="c.data.isDemo">
+    <i class="fa fa-info-circle"></i>
+    Demonstration data is being displayed where live records are unavailable.
+  </div>
+
+  <!-- Summary cards -->
+  <section class="summary-grid">
+    <div class="summary-card blue">
+      <div class="summary-icon"><i class="fa fa-file-text"></i></div>
+      <div>
+        <p>My Requests</p>
+        <h2>{{c.data.stats.totalRequests}}</h2>
+        <span>Submitted requests</span>
+      </div>
+    </div>
+
+    <div class="summary-card orange">
+      <div class="summary-icon"><i class="fa fa-spinner"></i></div>
+      <div>
+        <p>In Progress</p>
+        <h2>{{c.data.stats.inProgress}}</h2>
+        <span>Being processed</span>
+      </div>
+    </div>
+
+    <div class="summary-card green">
+      <div class="summary-icon"><i class="fa fa-check-circle"></i></div>
+      <div>
+        <p>Resolved</p>
+        <h2>{{c.data.stats.resolved}}</h2>
+        <span>Successfully completed</span>
+      </div>
+    </div>
+
+    <div class="summary-card red">
+      <div class="summary-icon"><i class="fa fa-bolt"></i></div>
+      <div>
+        <p>Active Outages</p>
+        <h2>{{c.data.stats.activeOutages}}</h2>
+        <span>Outage reports</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Actions -->
+  <section class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <h2>Quick Actions</h2>
+        <p>Access your utility services quickly.</p>
+      </div>
+    </div>
+
+    <div class="action-grid">
+      <button class="action-card" ng-click="c.openProducer('utility')">
+        <span class="action-icon blue-bg"><i class="fa fa-plug"></i></span>
+        <strong>New Connection</strong>
+        <small>Apply for a new electricity connection</small>
+        <span class="action-arrow">Apply now <i class="fa fa-arrow-right"></i></span>
+      </button>
+
+      <button class="action-card" ng-click="c.openProducer('utility')">
+        <span class="action-icon orange-bg"><i class="fa fa-tachometer"></i></span>
+        <strong>Report Meter Fault</strong>
+        <small>Report an issue with your electricity meter</small>
+        <span class="action-arrow">Report now <i class="fa fa-arrow-right"></i></span>
+      </button>
+
+      <button class="action-card" ng-click="c.openProducer('outage')">
+        <span class="action-icon red-bg"><i class="fa fa-bolt"></i></span>
+        <strong>Report Power Outage</strong>
+        <small>Report an electricity interruption</small>
+        <span class="action-arrow">Report now <i class="fa fa-arrow-right"></i></span>
+      </button>
+
+      <button class="action-card" ng-click="c.scrollToRequests()">
+        <span class="action-icon green-bg"><i class="fa fa-search"></i></span>
+        <strong>Track Requests</strong>
+        <small>Check the status of your submitted requests</small>
+        <span class="action-arrow">Track now <i class="fa fa-arrow-right"></i></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Service Connections -->
+  <section class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <h2>My Service Connections</h2>
+        <p>View your registered electricity connections.</p>
+      </div>
+      <span class="count-label">{{c.data.connections.length}} Connections</span>
+    </div>
+
+    <div class="connection-grid">
+      <div class="connection-card"
+           ng-repeat="connection in c.data.connections track by $index">
+        <div class="connection-top">
+          <div class="connection-icon"><i class="fa fa-plug"></i></div>
+          <span class="status-pill"
+                ng-class="c.statusClass(connection.status)">
+            {{connection.status}}
+          </span>
+        </div>
+
+        <h3>{{connection.number}}</h3>
+        <p class="meter-number">Meter: {{connection.meterNumber}}</p>
+
+        <div class="connection-details">
+          <div><span>Connection Type</span><strong>{{connection.type}}</strong></div>
+          <div><span>Address</span><strong>{{connection.address}}</strong></div>
+          <div><span>Transformer</span><strong>{{connection.transformer}}</strong></div>
+        </div>
+
+        <button class="text-action"
+                ng-click="c.reportMeterFault()">
+          Report Meter Fault <i class="fa fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="empty-state" ng-if="!c.data.connections.length">
+        <i class="fa fa-plug"></i>
+        <p>No service connections found.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- My Requests -->
+  <section class="dashboard-section" id="my-requests">
+    <div class="section-heading">
+      <div>
+        <h2>My Requests</h2>
+        <p>Monitor your submitted service requests.</p>
+      </div>
+      <input class="search-box"
+             type="text"
+             ng-model="c.searchTerm"
+             placeholder="Search request number or category">
+    </div>
+
+    <div class="filter-row">
+      <button ng-repeat="filter in c.filters"
+              ng-class="{'active-filter': c.activeFilter === filter.value}"
+              ng-click="c.setFilter(filter.value)">
+        {{filter.label}}
+      </button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="request-table">
+        <thead>
+          <tr>
+            <th>Request Number</th>
+            <th>Category</th>
+            <th>Submitted</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="request in c.filteredRequests() track by $index">
+            <td class="request-number">{{request.number}}</td>
+            <td>{{request.category}}</td>
+            <td>{{request.openedAt}}</td>
+            <td>
+              <span class="status-pill"
+                    ng-class="c.statusClass(request.state)">
+                {{request.state}}
+              </span>
+            </td>
+            <td>{{request.priority}}</td>
+            <td>
+              <button class="view-button"
+                      ng-click="c.viewRequest(request)">
+                View Details
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" ng-if="!c.filteredRequests().length">
+      <i class="fa fa-folder-open"></i>
+      <p>No requests match your search or filter.</p>
+    </div>
+  </section>
+
+  <!-- Selected Request Details -->
+  <section class="dashboard-section details-panel"
+           ng-if="c.selectedRequest">
+    <div class="section-heading">
+      <div>
+        <h2>Request Details</h2>
+        <p>{{c.selectedRequest.number}}</p>
+      </div>
+      <button class="close-button" ng-click="c.selectedRequest = null">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+
+    <div class="detail-summary">
+      <div><span>Category</span><strong>{{c.selectedRequest.category}}</strong></div>
+      <div><span>Subtype</span><strong>{{c.selectedRequest.subtype}}</strong></div>
+      <div><span>Current Status</span><strong>{{c.selectedRequest.state}}</strong></div>
+      <div><span>Priority</span><strong>{{c.selectedRequest.priority}}</strong></div>
+      <div><span>Description</span><strong>{{c.selectedRequest.description}}</strong></div>
+    </div>
+
+    <h3 class="timeline-title">Request Progress</h3>
+    <div class="timeline">
+      <div class="timeline-item"
+           ng-repeat="step in c.selectedRequest.timeline track by $index"
+           ng-class="{'completed': step.completed, 'current': step.current}">
+        <div class="timeline-dot"></div>
+        <div>
+          <strong>{{step.label}}</strong>
+          <p>{{step.description}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Outage Updates -->
+  <section class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <h2>Power Outage Updates</h2>
+        <p>Track your reported electricity interruptions.</p>
+      </div>
+    </div>
+
+    <div class="outage-list">
+      <div class="outage-card"
+           ng-repeat="outage in c.data.outages track by $index">
+        <div class="outage-icon"><i class="fa fa-bolt"></i></div>
+        <div class="outage-content">
+          <strong>{{outage.number}}</strong>
+          <p>{{outage.description}}</p>
+          <small>{{outage.area}} | {{outage.scope}}</small>
+          <p class="linked-request" ng-if="outage.consolidatedRequest">
+            Consolidated Request: {{outage.consolidatedRequest}}
+          </p>
+        </div>
+        <span class="status-pill"
+              ng-class="c.statusClass(outage.status)">
+          {{outage.status}}
+        </span>
+      </div>
+
+      <div class="empty-state" ng-if="!c.data.outages.length">
+        <i class="fa fa-bolt"></i>
+        <p>No outage reports available.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notifications -->
+  <section class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <h2>Notifications</h2>
+        <p>Recent updates about your utility services.</p>
+      </div>
+      <span class="count-label">{{c.data.notifications.length}} Updates</span>
+    </div>
+
+    <div class="notification-list">
+      <div class="notification-item"
+           ng-repeat="notification in c.data.notifications track by $index">
+        <div class="notification-icon">
+          <i class="fa" ng-class="notification.icon"></i>
+        </div>
+        <div>
+          <strong>{{notification.title}}</strong>
+          <p>{{notification.message}}</p>
+          <small>{{notification.date}}</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="dashboard-footer">
+    <span>FSNOC | Field Service Network Operations Center</span>
+    <span>Utility Service Management</span>
+  </footer>
+
+</div>
+]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="DELETE">
+        <id>c0a8d5c2614d53107f44e14ac8aea90e</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 14:01:18</sys_created_on>
+        <sys_id>d8a81dc2614d53107f44e14ac8aea99b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 14:01:18</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>e105706197b0175007d2fd81c153af81</instance_id>
+        <instance_name>sya-nov-3729-0016</instance_name>
+        <name>sp_widget_c0a8d5c2614d53107f44e14ac8aea90e</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_widget"&gt;&lt;sp_widget action="INSERT_OR_UPDATE"&gt;&lt;category&gt;custom&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[
+api.controller = function($scope, $window) {
+  var c = this;
+
+  c.searchTerm = '';
+  c.activeFilter = 'all';
+  c.selectedRequest = null;
+
+  c.filters = [
+    { label: 'All', value: 'all' },
+    { label: 'Submitted', value: 'submitted' },
+    { label: 'In Progress', value: 'progress' },
+    { label: 'Resolved', value: 'resolved' },
+    { label: 'Closed', value: 'closed' }
+  ];
+
+  c.filteredRequests = function() {
+    var requests = c.data.requests || [];
+    var search = (c.searchTerm || '').toLowerCase();
+
+    return requests.filter(function(request) {
+      var matchesSearch =
+        !search ||
+        (request.number || '').toLowerCase().indexOf(search) !== -1 ||
+        (request.category || '').toLowerCase().indexOf(search) !== -1;
+
+      var state = (request.state || '').toLowerCase();
+
+      var matchesFilter = true;
+
+      if (c.activeFilter === 'submitted') {
+        matchesFilter = state.indexOf('submitted') !== -1;
+      } else if (c.activeFilter === 'progress') {
+        matchesFilter =
+          state.indexOf('progress') !== -1 ||
+          state.indexOf('assigned') !== -1 ||
+          state.indexOf('review') !== -1 ||
+          state.indexOf('acceptance') !== -1 ||
+          state.indexOf('clarification') !== -1;
+      } else if (c.activeFilter === 'resolved') {
+        matchesFilter = state.indexOf('resolved') !== -1;
+      } else if (c.activeFilter === 'closed') {
+        matchesFilter = state.indexOf('closed') !== -1;
+      }
+
+      return matchesSearch &amp;&amp; matchesFilter;
+    });
+  };
+
+  c.setFilter = function(value) {
+    c.activeFilter = value;
+  };
+
+  c.statusClass = function(status) {
+    var value = (status || '').toLowerCase();
+
+    if (value.indexOf('resolved') !== -1 ||
+        value.indexOf('closed') !== -1 ||
+        value.indexOf('active') !== -1) {
+      return 'status-green';
+    }
+
+    if (value.indexOf('reject') !== -1 ||
+        value.indexOf('cancel') !== -1 ||
+        value.indexOf('outage') !== -1) {
+      return 'status-red';
+    }
+
+    if (value.indexOf('progress') !== -1 ||
+        value.indexOf('assigned') !== -1 ||
+        value.indexOf('review') !== -1 ||
+        value.indexOf('pending') !== -1) {
+      return 'status-orange';
+    }
+
+    return 'status-blue';
+  };
+
+  c.viewRequest = function(request) {
+    c.selectedRequest = angular.copy(request);
+
+    if (!c.selectedRequest.timeline ||
+        !c.selectedRequest.timeline.length) {
+      c.selectedRequest.timeline = [
+        {
+          label: 'Submitted',
+          description: 'Your request has been submitted.',
+          completed: true
+        },
+        {
+          label: 'Under Review',
+          description: 'Your request is being reviewed.',
+          completed: false
+        },
+        {
+          label: 'Accepted',
+          description: 'Awaiting request acceptance.',
+          completed: false
+        },
+        {
+          label: 'Assigned',
+          description: 'Work assignment will be updated here.',
+          completed: false
+        },
+        {
+          label: 'Work in Progress',
+          description: 'Work progress will be updated here.',
+          completed: false
+        },
+        {
+          label: 'Resolved',
+          description: 'The request will be marked resolved after completion.',
+          completed: false
+        }
+      ];
+    }
+
+    var current = c.selectedRequest.state || '';
+    var currentIndex = 0;
+
+    c.selectedRequest.timeline.forEach(function(step, index) {
+      step.completed = false;
+      step.current = false;
+
+      if (current.toLowerCase().indexOf(
+          step.label.toLowerCase()) !== -1) {
+        currentIndex = index;
+      }
+    });
+
+    if (current.toLowerCase().indexOf('progress') !== -1) {
+      currentIndex = 4;
+    } else if (current.toLowerCase().indexOf('assigned') !== -1) {
+      currentIndex = 3;
+    } else if (current.toLowerCase().indexOf('resolved') !== -1) {
+      currentIndex = 5;
+    } else if (current.toLowerCase().indexOf('closed') !== -1) {
+      currentIndex = 5;
+    } else if (current.toLowerCase().indexOf('accepted') !== -1) {
+      currentIndex = 2;
+    } else if (current.toLowerCase().indexOf('review') !== -1) {
+      currentIndex = 1;
+    }
+
+    c.selectedRequest.timeline.forEach(function(step, index) {
+      step.completed = index &lt; currentIndex;
+      step.current = index === currentIndex;
+    });
+
+    setTimeout(function() {
+      var element = document.getElementById('my-requests');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 100);
+  };
+
+  c.scrollToRequests = function() {
+    var element = document.getElementById('my-requests');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  c.openProducer = function(type) {
+    var producerId = '';
+
+    if (type === 'utility') {
+      producerId = '67572d7401924a348bf7c6d1f487ecf3';
+    } else if (type === 'outage') {
+      producerId = '7da174e518744aa08af508adf057ec64';
+    }
+
+    if (!producerId) {
+      return;
+    }
+
+    $window.location.href =
+      '?id=sc_cat_item&amp;sys_id=' + producerId;
+  };
+
+  c.reportMeterFault = function() {
+    c.openProducer('utility');
+  };
+};
+]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;
+.fsnoc-user-dashboard {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #26364a;
+  padding: 22px;
+  background: #f5f7fb;
+}
+
+.fsnoc-user-dashboard * {
+  box-sizing: border-box;
+}
+
+.welcome-panel {
+  background: linear-gradient(120deg, #123b70, #1769aa);
+  color: #fff;
+  padding: 35px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  min-height: 190px;
+}
+
+.welcome-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  opacity: .8;
+  font-weight: 700;
+}
+
+.welcome-panel h1 {
+  font-size: 29px;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.welcome-panel p {
+  margin-bottom: 13px;
+  color: #e5efff;
+}
+
+.location-text {
+  font-size: 13px;
+  color: #e5efff;
+}
+
+.welcome-icon {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+}
+
+.demo-notice {
+  padding: 11px 15px;
+  background: #fff8e6;
+  color: #805b13;
+  border: 1px solid #f2dfad;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.summary-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 12px rgba(25,45,75,.05);
+  border: 1px solid #edf0f5;
+}
+
+.summary-icon,
+.action-icon,
+.connection-icon,
+.outage-icon,
+.notification-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summary-icon {
+  height: 48px;
+  width: 48px;
+  border-radius: 12px;
+  font-size: 21px;
+}
+
+.summary-card p {
+  margin: 0;
+  color: #69788c;
+  font-size: 13px;
+}
+
+.summary-card h2 {
+  font-size: 27px;
+  margin: 4px 0;
+  font-weight: 700;
+  color: #23364c;
+}
+
+.summary-card span {
+  font-size: 11px;
+  color: #8491a1;
+}
+
+.blue .summary-icon { background: #e7f0ff; color: #2470cb; }
+.orange .summary-icon { background: #fff0df; color: #e28a26; }
+.green .summary-icon { background: #e4f7ec; color: #22965a; }
+.red .summary-icon { background: #ffebeb; color: #dc4d4d; }
+
+.dashboard-section {
+  background: #fff;
+  padding: 24px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(25,45,75,.035);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  color: #203750;
+  font-weight: 700;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #8591a1;
+  font-size: 13px;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.action-card {
+  text-align: left;
+  background: #fff;
+  border: 1px solid #e9edf3;
+  border-radius: 11px;
+  padding: 18px;
+  cursor: pointer;
+  transition: .2s ease;
+  min-height: 190px;
+}
+
+.action-card:hover {
+  border-color: #7baee5;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(35,80,130,.09);
+}
+
+.action-icon {
+  height: 42px;
+  width: 42px;
+  border-radius: 10px;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.blue-bg { background: #e7f0ff; color: #2470cb; }
+.orange-bg { background: #fff0df; color: #e28a26; }
+.red-bg { background: #ffebeb; color: #dc4d4d; }
+.green-bg { background: #e4f7ec; color: #22965a; }
+
+.action-card strong,
+.action-card small,
+.action-arrow {
+  display: block;
+}
+
+.action-card strong {
+  font-size: 14px;
+  color: #263b53;
+  margin-bottom: 7px;
+}
+
+.action-card small {
+  color: #8491a1;
+  line-height: 1.5;
+  min-height: 38px;
+}
+
+.action-arrow {
+  color: #2470cb;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 13px;
+}
+
+.connection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.connection-card {
+  border: 1px solid #e9edf3;
+  border-radius: 11px;
+  padding: 19px;
+}
+
+.connection-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.connection-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  color: #2470cb;
+  background: #e7f0ff;
+  font-size: 19px;
+}
+
+.connection-card h3 {
+  font-size: 16px;
+  margin: 14px 0 4px;
+  color: #203750;
+  font-weight: 700;
+}
+
+.meter-number {
+  color: #8491a1;
+  font-size: 12px;
+}
+
+.connection-details {
+  border-top: 1px solid #edf0f5;
+  margin-top: 15px;
+  padding-top: 12px;
+}
+
+.connection-details div,
+.detail-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.connection-details span,
+.detail-summary span {
+  color: #8491a1;
+  font-size: 12px;
+}
+
+.connection-details strong,
+.detail-summary strong {
+  text-align: right;
+  color: #344b63;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #edf1f6;
+  color: #65758a;
+  white-space: nowrap;
+}
+
+.status-pill.status-green {
+  background: #e4f7ec;
+  color: #21864f;
+}
+
+.status-pill.status-orange {
+  background: #fff1df;
+  color: #b87520;
+}
+
+.status-pill.status-red {
+  background: #ffebeb;
+  color: #c23c3c;
+}
+
+.status-pill.status-blue {
+  background: #e7f0ff;
+  color: #2866ad;
+}
+
+.text-action,
+.view-button,
+.close-button {
+  border: 0;
+  background: transparent;
+  color: #2470cb;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.text-action {
+  margin-top: 12px;
+  padding: 0;
+  font-size: 12px;
+}
+
+.count-label {
+  background: #edf4ff;
+  color: #2866ad;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.search-box {
+  width: 240px;
+  border: 1px solid #dfe5ed;
+  border-radius: 7px;
+  padding: 10px 12px;
+  outline: none;
+  font-size: 12px;
+}
+
+.search-box:focus {
+  border-color: #438bd2;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.filter-row button {
+  padding: 7px 13px;
+  border: 1px solid #e3e9f0;
+  border-radius: 20px;
+  background: #fff;
+  color: #65758a;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.filter-row button.active-filter {
+  background: #1769aa;
+  border-color: #1769aa;
+  color: #fff;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.request-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.request-table th {
+  text-align: left;
+  color: #758398;
+  background: #f7f9fc;
+  padding: 13px 12px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.request-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 12px;
+  color: #53657a;
+}
+
+.request-number {
+  color: #1769aa !important;
+  font-weight: 700;
+}
+
+.view-button {
+  font-size: 12px;
+}
+
+.details-panel {
+  border-left: 4px solid #2470cb;
+}
+
+.close-button {
+  font-size: 18px;
+}
+
+.detail-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 20px;
+}
+
+.timeline-title {
+  font-size: 15px;
+  color: #203750;
+  margin: 25px 0 17px;
+}
+
+.timeline {
+  border-left: 2px solid #dce7f5;
+  margin-left: 8px;
+  padding-left: 22px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 20px;
+  color: #8793a2;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -29px;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d3dce8;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #d3dce8;
+}
+
+.timeline-item.completed .timeline-dot {
+  background: #25a568;
+  box-shadow: 0 0 0 1px #25a568;
+}
+
+.timeline-item.current .timeline-dot {
+  background: #2470cb;
+  box-shadow: 0 0 0 3px #d9eaff;
+}
+
+.timeline-item strong {
+  font-size: 13px;
+  color: #40546c;
+}
+
+.timeline-item p {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+
+.outage-list,
+.notification-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.outage-card,
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.outage-icon,
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #fff0e7;
+  color: #df792c;
+  font-size: 17px;
+}
+
+.outage-content {
+  flex: 1;
+}
+
+.outage-content strong,
+.notification-item strong {
+  color: #30465f;
+  font-size: 13px;
+}
+
+.outage-content p,
+.notification-item p {
+  color: #718095;
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.outage-content small,
+.notification-item small {
+  color: #9aa5b3;
+  font-size: 11px;
+}
+
+.linked-request {
+  color: #2470cb !important;
+}
+
+.notification-icon {
+  background: #eaf2ff;
+  color: #2470cb;
+}
+
+.empty-state {
+  padding: 28px;
+  text-align: center;
+  color: #8b98a8;
+  width: 100%;
+}
+
+.empty-state i {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.dashboard-footer {
+  display: flex;
+  justify-content: space-between;
+  color: #96a1af;
+  font-size: 11px;
+  padding: 8px 3px 20px;
+}
+
+@media (max-width: 900px) {
+  .summary-grid,
+  .action-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .fsnoc-user-dashboard { padding: 12px; }
+  .welcome-panel { padding: 22px; }
+  .welcome-panel h1 { font-size: 23px; }
+  .welcome-icon { display: none; }
+  .summary-grid,
+  .action-grid,
+  .connection-grid,
+  .detail-summary {
+    grid-template-columns: 1fr;
+  }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .search-box { width: 100%; }
+  .dashboard-section { padding: 17px; }
+  .dashboard-footer { flex-direction: column; gap: 6px; }
+}
+&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data/&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list/&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;fnsoc_existing_user__widget&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {  }]]&gt;&lt;/link&gt;&lt;name&gt;FNsoc existing user  widget&lt;/name&gt;&lt;option_schema/&gt;&lt;public&gt;false&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[
+(function() {
+
+  data.userName = gs.getUserDisplayName() || 'FSNOC Customer';
+  data.userId = gs.getUserID();
+
+  data.connections = [];
+  data.requests = [];
+  data.outages = [];
+  data.notifications = [];
+
+  data.isDemo = false;
+
+  data.stats = {
+    totalRequests: 0,
+    inProgress: 0,
+    resolved: 0,
+    activeOutages: 0
+  };
+
+  var userId = gs.getUserID();
+
+  // --------------------------------------------------
+  // HELPER: Check whether a field exists
+  // --------------------------------------------------
+
+  function validField(record, field) {
+    return record.isValidField(field);
+  }
+
+  // --------------------------------------------------
+  // 1. SERVICE CONNECTIONS
+  // Table: x_2335532_field_0_ufs_svc_conn
+  // Customer reference: customer -&gt; sys_user
+  // --------------------------------------------------
+
+  var connectionGR = new GlideRecord(
+    'x_2335532_field_0_ufs_svc_conn'
+  );
+
+  if (connectionGR.isValid()) {
+
+    connectionGR.addQuery('customer', userId);
+    connectionGR.addQuery('active', true);
+    connectionGR.orderByDesc('sys_created_on');
+    connectionGR.setLimit(20);
+    connectionGR.query();
+
+    while (connectionGR.next()) {
+
+      var street = connectionGR.getDisplayValue('street');
+      var village = connectionGR.getDisplayValue('village');
+      var doorNumber = connectionGR.getValue('door_number');
+
+      var addressParts = [];
+
+      if (doorNumber) {
+        addressParts.push(doorNumber);
+      }
+
+      if (street) {
+        addressParts.push(street);
+      }
+
+      if (village &amp;&amp; village !== street) {
+        addressParts.push(village);
+      }
+
+      data.connections.push({
+        number: connectionGR.getValue('number') || '',
+        meterNumber: connectionGR.getValue('meter_number') || '',
+        type: connectionGR.getDisplayValue('connection_type') || 'Not specified',
+        status: connectionGR.getDisplayValue('connection_status') || 'Not specified',
+        address: addressParts.join(', ') || 'Address not available',
+        transformer: connectionGR.getDisplayValue('transformer') || 'Not assigned'
+      });
+
+      if (!data.userLocation &amp;&amp; village) {
+        data.userLocation = village;
+      }
+    }
+  }
+
+  // --------------------------------------------------
+  // 2. REQUESTS
+  // Table: x_2335532_field_0_ufs_request
+  // Ownership: opened_by OR userid
+  // --------------------------------------------------
+
+  var requestGR = new GlideRecord(
+    'x_2335532_field_0_ufs_request'
+  );
+
+  if (requestGR.isValid()) {
+
+    var hasOpenedBy = validField(requestGR, 'opened_by');
+    var hasUserId = validField(requestGR, 'userid');
+
+    if (hasOpenedBy &amp;&amp; hasUserId) {
+      requestGR.addQuery('opened_by', userId)
+        .addOrCondition('userid', userId);
+    } else if (hasOpenedBy) {
+      requestGR.addQuery('opened_by', userId);
+    } else if (hasUserId) {
+      requestGR.addQuery('userid', userId);
+    }
+
+    requestGR.orderByDesc('sys_created_on');
+    requestGR.setLimit(50);
+    requestGR.query();
+
+    while (requestGR.next()) {
+
+      var requestState = requestGR.getDisplayValue('state') || 'Submitted';
+
+      var requestData = {
+        number: requestGR.getValue('number') || '',
+        category: requestGR.getDisplayValue('request_category') || 'Utility Request',
+        subtype: requestGR.getDisplayValue('request_subtype') || 'Not specified',
+        state: requestState,
+        priority: requestGR.getDisplayValue('priority') || 'Not specified',
+        openedAt: requestGR.getDisplayValue('opened_at') || '',
+        description: requestGR.getValue('description') || '',
+        timeline: []
+      };
+
+      data.requests.push(requestData);
+
+      var stateLower = requestState.toLowerCase();
+
+      if (stateLower.indexOf('resolved') !== -1 ||
+          stateLower.indexOf('closed') !== -1) {
+
+        data.stats.resolved++;
+
+      } else if (
+        stateLower.indexOf('progress') !== -1 ||
+        stateLower.indexOf('assigned') !== -1 ||
+        stateLower.indexOf('review') !== -1 ||
+        stateLower.indexOf('acceptance') !== -1 ||
+        stateLower.indexOf('clarification') !== -1
+      ) {
+
+        data.stats.inProgress++;
+      }
+    }
+  }
+
+  // --------------------------------------------------
+  // 3. OUTAGES
+  // Table: x_2335532_field_0_ufs_outage
+  // Ownership: reported_by -&gt; sys_user
+  // --------------------------------------------------
+
+  var outageGR = new GlideRecord(
+    'x_2335532_field_0_ufs_outage'
+  );
+
+  if (outageGR.isValid()) {
+
+    outageGR.addQuery('reported_by', userId);
+    outageGR.orderByDesc('sys_created_on');
+    outageGR.setLimit(20);
+    outageGR.query();
+
+    while (outageGR.next()) {
+
+      var consolidatedNumber = '';
+      var outageStatus = 'Reported';
+
+      if (!outageGR.getValue('consolidated_request')) {
+        outageStatus = 'Awaiting Consolidation';
+      } else {
+
+        var linkedRequest = outageGR.consolidated_request.getRefRecord();
+
+        if (linkedRequest &amp;&amp; linkedRequest.isValidRecord()) {
+          consolidatedNumber = linkedRequest.getValue('number') || '';
+          outageStatus = linkedRequest.getDisplayValue('state') || 'Under Review';
+        }
+      }
+
+      var outageStateLower = outageStatus.toLowerCase();
+
+      if (outageStateLower.indexOf('resolved') === -1 &amp;&amp;
+          outageStateLower.indexOf('closed') === -1) {
+        data.stats.activeOutages++;
+      }
+
+      data.outages.push({
+        number: outageGR.getValue('number') || '',
+        description: outageGR.getValue('description') || '',
+        area: outageGR.getDisplayValue('area') || 'Area not specified',
+        scope: outageGR.getDisplayValue('outage_scope') || 'Not specified',
+        consolidatedRequest: consolidatedNumber,
+        status: outageStatus
+      });
+    }
+  }
+
+  // --------------------------------------------------
+  // 4. SUMMARY COUNTS
+  // --------------------------------------------------
+
+  data.stats.totalRequests = data.requests.length;
+
+  // --------------------------------------------------
+  // 5. MOCK CONNECTIONS
+  // Only used when no real connections are returned.
+  // --------------------------------------------------
+
+  if (data.connections.length === 0) {
+
+    data.isDemo = true;
+
+    data.connections = [
+      {
+        number: 'SVCCON0002001',
+        meterNumber: 'MTR10001',
+        type: 'Domestic',
+        status: 'Active',
+        address: '12-45, Ramapuram Main Street, Ramapuram',
+        transformer: 'Ramapuram Transformer 01'
+      },
+      {
+        number: 'SVCCON0002002',
+        meterNumber: 'MTR10002',
+        type: 'Agricultural',
+        status: 'Active',
+        address: '4-22, Ramapuram Main Street, Ramapuram',
+        transformer: 'Ramapuram Transformer 01'
+      }
+    ];
+  }
+
+  // --------------------------------------------------
+  // 6. MOCK REQUESTS
+  // Only used when no real requests are returned.
+  // --------------------------------------------------
+
+  if (data.requests.length === 0) {
+
+    data.isDemo = true;
+
+    data.requests = [
+      {
+        number: 'UFSREQ0002050',
+        category: 'Power Outage',
+        subtype: 'Complete Power Failure',
+        state: 'Work in Progress',
+        priority: '2 - High',
+        openedAt: '10-Dec-2026',
+        description: 'Power interruption reported across the affected area.',
+        timeline: []
+      },
+      {
+        number: 'UFSREQ0002051',
+        category: 'Meter Fault',
+        subtype: 'Meter Not Working',
+        state: 'Under Review',
+        priority: '3 - Moderate',
+        openedAt: '09-Dec-2026',
+        description: 'Customer reported an issue with the electricity meter.',
+        timeline: []
+      },
+      {
+        number: 'UFSREQ0002052',
+        category: 'New Connection',
+        subtype: 'Domestic Connection',
+        state: 'Resolved',
+        priority: '4 - Low',
+        openedAt: '05-Dec-2026',
+        description: 'Application submitted for a new domestic connection.',
+        timeline: []
+      }
+    ];
+
+    data.stats.inProgress = 2;
+    data.stats.resolved = 1;
+  }
+
+  // --------------------------------------------------
+  // 7. MOCK OUTAGES
+  // Only used when no real outage reports are returned.
+  // --------------------------------------------------
+
+  if (data.outages.length === 0) {
+
+    data.isDemo = true;
+
+    data.outages = [
+      {
+        number: 'UFSOUT0002023',
+        description: 'Power interruption reported across Ramapuram.',
+        area: 'Ramapuram',
+        scope: 'Line General',
+        consolidatedRequest: 'UFSREQ0002050',
+        status: 'Work in Progress'
+      },
+      {
+        number: 'UFSOUT0002024',
+        description: 'Individual electricity interruption reported.',
+        area: 'Ramapuram',
+        scope: 'Individual',
+        consolidatedRequest: '',
+        status: 'Awaiting Consolidation'
+      }
+    ];
+
+    data.stats.activeOutages = 2;
+  }
+
+  // --------------------------------------------------
+  // 8. MOCK NOTIFICATIONS
+  // Notification table/integration not yet confirmed.
+  // --------------------------------------------------
+
+  data.notifications = [
+    {
+      title: 'Request Submitted',
+      message: 'Your utility service request has been successfully registered.',
+      date: 'Recent update',
+      icon: 'fa-file-text'
+    },
+    {
+      title: 'Request Under Review',
+      message: 'Your submitted request is being reviewed by the Request Checking Team.',
+      date: 'Recent update',
+      icon: 'fa-search'
+    },
+    {
+      title: 'Outage Update',
+      message: 'Your reported power outage is being processed by the field operations team.',
+      date: 'Recent update',
+      icon: 'fa-bolt'
+    }
+  ];
+
+  // Notifications are demonstration data until a real
+  // notification source is connected.
+  data.isDemo = true;
+
+})();
+]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 14:01:18&lt;/sys_created_on&gt;&lt;sys_id&gt;c0a8d5c2614d53107f44e14ac8aea90e&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;FNsoc existing user  widget&lt;/sys_name&gt;&lt;sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0"&gt;4ca1866fc3f81310e5829d777d0131c5&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Field Service Network Operations Center"&gt;4ca1866fc3f81310e5829d777d0131c5&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_c0a8d5c2614d53107f44e14ac8aea90e&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 14:13:27&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[
+&lt;div class="fsnoc-user-dashboard"&gt;
+
+  &lt;!-- Welcome --&gt;
+  &lt;section class="welcome-panel"&gt;
+    &lt;div&gt;
+      &lt;span class="welcome-label"&gt;FIELD SERVICE NETWORK OPERATIONS CENTER&lt;/span&gt;
+      &lt;h1&gt;Welcome back, {{c.data.userName}}&lt;/h1&gt;
+      &lt;p&gt;Manage your utility services, track requests and stay updated.&lt;/p&gt;
+      &lt;span class="location-text"&gt;
+        &lt;i class="fa fa-map-marker"&gt;&lt;/i&gt;
+        {{c.data.userLocation || 'Your service location'}}
+      &lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="welcome-icon"&gt;
+      &lt;i class="fa fa-bolt"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;div class="demo-notice" ng-if="c.data.isDemo"&gt;
+    &lt;i class="fa fa-info-circle"&gt;&lt;/i&gt;
+    Demonstration data is being displayed where live records are unavailable.
+  &lt;/div&gt;
+
+  &lt;!-- Summary cards --&gt;
+  &lt;section class="summary-grid"&gt;
+    &lt;div class="summary-card blue"&gt;
+      &lt;div class="summary-icon"&gt;&lt;i class="fa fa-file-text"&gt;&lt;/i&gt;&lt;/div&gt;
+      &lt;div&gt;
+        &lt;p&gt;My Requests&lt;/p&gt;
+        &lt;h2&gt;{{c.data.stats.totalRequests}}&lt;/h2&gt;
+        &lt;span&gt;Submitted requests&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="summary-card orange"&gt;
+      &lt;div class="summary-icon"&gt;&lt;i class="fa fa-spinner"&gt;&lt;/i&gt;&lt;/div&gt;
+      &lt;div&gt;
+        &lt;p&gt;In Progress&lt;/p&gt;
+        &lt;h2&gt;{{c.data.stats.inProgress}}&lt;/h2&gt;
+        &lt;span&gt;Being processed&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="summary-card green"&gt;
+      &lt;div class="summary-icon"&gt;&lt;i class="fa fa-check-circle"&gt;&lt;/i&gt;&lt;/div&gt;
+      &lt;div&gt;
+        &lt;p&gt;Resolved&lt;/p&gt;
+        &lt;h2&gt;{{c.data.stats.resolved}}&lt;/h2&gt;
+        &lt;span&gt;Successfully completed&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="summary-card red"&gt;
+      &lt;div class="summary-icon"&gt;&lt;i class="fa fa-bolt"&gt;&lt;/i&gt;&lt;/div&gt;
+      &lt;div&gt;
+        &lt;p&gt;Active Outages&lt;/p&gt;
+        &lt;h2&gt;{{c.data.stats.activeOutages}}&lt;/h2&gt;
+        &lt;span&gt;Outage reports&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- Quick Actions --&gt;
+  &lt;section class="dashboard-section"&gt;
+    &lt;div class="section-heading"&gt;
+      &lt;div&gt;
+        &lt;h2&gt;Quick Actions&lt;/h2&gt;
+        &lt;p&gt;Access your utility services quickly.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="action-grid"&gt;
+      &lt;button class="action-card" ng-click="c.openProducer('utility')"&gt;
+        &lt;span class="action-icon blue-bg"&gt;&lt;i class="fa fa-plug"&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;strong&gt;New Connection&lt;/strong&gt;
+        &lt;small&gt;Apply for a new electricity connection&lt;/small&gt;
+        &lt;span class="action-arrow"&gt;Apply now &lt;i class="fa fa-arrow-right"&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/button&gt;
+
+      &lt;button class="action-card" ng-click="c.openProducer('utility')"&gt;
+        &lt;span class="action-icon orange-bg"&gt;&lt;i class="fa fa-tachometer"&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;strong&gt;Report Meter Fault&lt;/strong&gt;
+        &lt;small&gt;Report an issue with your electricity meter&lt;/small&gt;
+        &lt;span class="action-arrow"&gt;Report now &lt;i class="fa fa-arrow-right"&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/button&gt;
+
+      &lt;button class="action-card" ng-click="c.openProducer('outage')"&gt;
+        &lt;span class="action-icon red-bg"&gt;&lt;i class="fa fa-bolt"&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;strong&gt;Report Power Outage&lt;/strong&gt;
+        &lt;small&gt;Report an electricity interruption&lt;/small&gt;
+        &lt;span class="action-arrow"&gt;Report now &lt;i class="fa fa-arrow-right"&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/button&gt;
+
+      &lt;button class="action-card" ng-click="c.scrollToRequests()"&gt;
+        &lt;span class="action-icon green-bg"&gt;&lt;i class="fa fa-search"&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;strong&gt;Track Requests&lt;/strong&gt;
+        &lt;small&gt;Check the status of your submitted requests&lt;/small&gt;
+        &lt;span class="action-arrow"&gt;Track now &lt;i class="fa fa-arrow-right"&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- Service Connections --&gt;
+  &lt;section class="dashboard-section"&gt;
+    &lt;div class="section-heading"&gt;
+      &lt;div&gt;
+        &lt;h2&gt;My Service Connections&lt;/h2&gt;
+        &lt;p&gt;View your registered electricity connections.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;span class="count-label"&gt;{{c.data.connections.length}} Connections&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="connection-grid"&gt;
+      &lt;div class="connection-card"
+           ng-repeat="connection in c.data.connections track by $index"&gt;
+        &lt;div class="connection-top"&gt;
+          &lt;div class="connection-icon"&gt;&lt;i class="fa fa-plug"&gt;&lt;/i&gt;&lt;/div&gt;
+          &lt;span class="status-pill"
+                ng-class="c.statusClass(connection.status)"&gt;
+            {{connection.status}}
+          &lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;h3&gt;{{connection.number}}&lt;/h3&gt;
+        &lt;p class="meter-number"&gt;Meter: {{connection.meterNumber}}&lt;/p&gt;
+
+        &lt;div class="connection-details"&gt;
+          &lt;div&gt;&lt;span&gt;Connection Type&lt;/span&gt;&lt;strong&gt;{{connection.type}}&lt;/strong&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;span&gt;Address&lt;/span&gt;&lt;strong&gt;{{connection.address}}&lt;/strong&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;span&gt;Transformer&lt;/span&gt;&lt;strong&gt;{{connection.transformer}}&lt;/strong&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;button class="text-action"
+                ng-click="c.reportMeterFault()"&gt;
+          Report Meter Fault &lt;i class="fa fa-arrow-right"&gt;&lt;/i&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class="empty-state" ng-if="!c.data.connections.length"&gt;
+        &lt;i class="fa fa-plug"&gt;&lt;/i&gt;
+        &lt;p&gt;No service connections found.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- My Requests --&gt;
+  &lt;section class="dashboard-section" id="my-requests"&gt;
+    &lt;div class="section-heading"&gt;
+      &lt;div&gt;
+        &lt;h2&gt;My Requests&lt;/h2&gt;
+        &lt;p&gt;Monitor your submitted service requests.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;input class="search-box"
+             type="text"
+             ng-model="c.searchTerm"
+             placeholder="Search request number or category"&gt;
+    &lt;/div&gt;
+
+    &lt;div class="filter-row"&gt;
+      &lt;button ng-repeat="filter in c.filters"
+              ng-class="{'active-filter': c.activeFilter === filter.value}"
+              ng-click="c.setFilter(filter.value)"&gt;
+        {{filter.label}}
+      &lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div class="table-responsive"&gt;
+      &lt;table class="request-table"&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th&gt;Request Number&lt;/th&gt;
+            &lt;th&gt;Category&lt;/th&gt;
+            &lt;th&gt;Submitted&lt;/th&gt;
+            &lt;th&gt;Status&lt;/th&gt;
+            &lt;th&gt;Priority&lt;/th&gt;
+            &lt;th&gt;Action&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr ng-repeat="request in c.filteredRequests() track by $index"&gt;
+            &lt;td class="request-number"&gt;{{request.number}}&lt;/td&gt;
+            &lt;td&gt;{{request.category}}&lt;/td&gt;
+            &lt;td&gt;{{request.openedAt}}&lt;/td&gt;
+            &lt;td&gt;
+              &lt;span class="status-pill"
+                    ng-class="c.statusClass(request.state)"&gt;
+                {{request.state}}
+              &lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td&gt;{{request.priority}}&lt;/td&gt;
+            &lt;td&gt;
+              &lt;button class="view-button"
+                      ng-click="c.viewRequest(request)"&gt;
+                View Details
+              &lt;/button&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+
+    &lt;div class="empty-state" ng-if="!c.filteredRequests().length"&gt;
+      &lt;i class="fa fa-folder-open"&gt;&lt;/i&gt;
+      &lt;p&gt;No requests match your search or filter.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- Selected Request Details --&gt;
+  &lt;section class="dashboard-section details-panel"
+           ng-if="c.selectedRequest"&gt;
+    &lt;div class="section-heading"&gt;
+      &lt;div&gt;
+        &lt;h2&gt;Request Details&lt;/h2&gt;
+        &lt;p&gt;{{c.selectedRequest.number}}&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;button class="close-button" ng-click="c.selectedRequest = null"&gt;
+        &lt;i class="fa fa-times"&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div class="detail-summary"&gt;
+      &lt;div&gt;&lt;span&gt;Category&lt;/span&gt;&lt;strong&gt;{{c.selectedRequest.category}}&lt;/strong&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span&gt;Subtype&lt;/span&gt;&lt;strong&gt;{{c.selectedRequest.subtype}}&lt;/strong&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span&gt;Current Status&lt;/span&gt;&lt;strong&gt;{{c.selectedRequest.state}}&lt;/strong&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span&gt;Priority&lt;/span&gt;&lt;strong&gt;{{c.selectedRequest.priority}}&lt;/strong&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span&gt;Description&lt;/span&gt;&lt;strong&gt;{{c.selectedRequest.description}}&lt;/strong&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;h3 class="timeline-title"&gt;Request Progress&lt;/h3&gt;
+    &lt;div class="timeline"&gt;
+      &lt;div class="timeline-item"
+           ng-repeat="step in c.selectedRequest.timeline track by $index"
+           ng-class="{'completed': step.completed, 'current': step.current}"&gt;
+        &lt;div class="timeline-dot"&gt;&lt;/div&gt;
+        &lt;div&gt;
+          &lt;strong&gt;{{step.label}}&lt;/strong&gt;
+          &lt;p&gt;{{step.description}}&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- Outage Updates --&gt;
+  &lt;section class="dashboard-section"&gt;
+    &lt;div class="section-heading"&gt;
+      &lt;div&gt;
+        &lt;h2&gt;Power Outage Updates&lt;/h2&gt;
+        &lt;p&gt;Track your reported electricity interruptions.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="outage-list"&gt;
+      &lt;div class="outage-card"
+           ng-repeat="outage in c.data.outages track by $index"&gt;
+        &lt;div class="outage-icon"&gt;&lt;i class="fa fa-bolt"&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;div class="outage-content"&gt;
+          &lt;strong&gt;{{outage.number}}&lt;/strong&gt;
+          &lt;p&gt;{{outage.description}}&lt;/p&gt;
+          &lt;small&gt;{{outage.area}} | {{outage.scope}}&lt;/small&gt;
+          &lt;p class="linked-request" ng-if="outage.consolidatedRequest"&gt;
+            Consolidated Request: {{outage.consolidatedRequest}}
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;span class="status-pill"
+              ng-class="c.statusClass(outage.status)"&gt;
+          {{outage.status}}
+        &lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class="empty-state" ng-if="!c.data.outages.length"&gt;
+        &lt;i class="fa fa-bolt"&gt;&lt;/i&gt;
+        &lt;p&gt;No outage reports available.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- Notifications --&gt;
+  &lt;section class="dashboard-section"&gt;
+    &lt;div class="section-heading"&gt;
+      &lt;div&gt;
+        &lt;h2&gt;Notifications&lt;/h2&gt;
+        &lt;p&gt;Recent updates about your utility services.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;span class="count-label"&gt;{{c.data.notifications.length}} Updates&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="notification-list"&gt;
+      &lt;div class="notification-item"
+           ng-repeat="notification in c.data.notifications track by $index"&gt;
+        &lt;div class="notification-icon"&gt;
+          &lt;i class="fa" ng-class="notification.icon"&gt;&lt;/i&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;strong&gt;{{notification.title}}&lt;/strong&gt;
+          &lt;p&gt;{{notification.message}}&lt;/p&gt;
+          &lt;small&gt;{{notification.date}}&lt;/small&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;footer class="dashboard-footer"&gt;
+    &lt;span&gt;FSNOC | Field Service Network Operations Center&lt;/span&gt;
+    &lt;span&gt;Utility Service Management&lt;/span&gt;
+  &lt;/footer&gt;
+
+&lt;/div&gt;
+]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;c0a8d5c2614d53107f44e14ac8aea90e&lt;/id&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 14:01:18&lt;/sys_created_on&gt;&lt;sys_id&gt;d8a81dc2614d53107f44e14ac8aea99b&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 14:01:18&lt;/sys_updated_on&gt;&lt;table&gt;sp_widget&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-2029051733</payload_hash>
+        <record_name>FNsoc existing user  widget</record_name>
+        <reverted_from/>
+        <source>673eca2f787013107f4444fcee1adc39</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 14:13:27</sys_created_on>
+        <sys_id>de6bd94a614d53107f44e14ac8aea9ac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2604d48c50000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 14:13:27</sys_updated_on>
+        <type>Widget</type>
+        <update_guid>526bd94abd4d53103c760cb5ab60a6ac</update_guid>
+        <update_guid_history>526bd94abd4d53103c760cb5ab60a6ac:-2029051733,d4a8d5c2e14d5310e62c3ed6f79bbf10:5737543</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="FNsoc existing user  widget">9e1ae14e618d53107f44e14ac8aea964</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 15:17:38</sys_created_on>
+        <sys_db_object display_value="" name="sp_widget">sp_widget</sys_db_object>
+        <sys_id>021d710692a443b4879da27f66b56110</sys_id>
+        <sys_metadata>c0a8d5c2614d53107f44e14ac8aea90e</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FNsoc existing user  widget</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>sp_widget_c0a8d5c2614d53107f44e14ac8aea90e</sys_update_name>
+        <sys_update_version display_value="sp_widget_c0a8d5c2614d53107f44e14ac8aea90e">de6bd94a614d53107f44e14ac8aea9ac</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 15:17:38</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

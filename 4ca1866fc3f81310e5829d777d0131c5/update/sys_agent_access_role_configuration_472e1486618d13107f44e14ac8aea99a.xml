@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_agent_access_role_configuration">
+    <sys_agent_access_role_configuration action="INSERT_OR_UPDATE">
+        <action>limit_to_roles</action>
+        <agent>87dd5846618d13107f44e14ac8aea9d5</agent>
+        <agent_table>sn_aia_agent</agent_table>
+        <allow_all_session_roles>false</allow_all_session_roles>
+        <description/>
+        <name>87dd5846618d13107f44e14ac8aea9d5</name>
+        <role_list/>
+        <sys_class_name>sys_agent_access_role_configuration</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 09:45:54</sys_created_on>
+        <sys_id>472e1486618d13107f44e14ac8aea99a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>87dd5846618d13107f44e14ac8aea9d5</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_agent_access_role_configuration_472e1486618d13107f44e14ac8aea99a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 09:45:54</sys_updated_on>
+    </sys_agent_access_role_configuration>
+</record_update>

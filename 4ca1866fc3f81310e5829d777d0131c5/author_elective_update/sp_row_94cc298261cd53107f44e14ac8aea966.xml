@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_row">
+    <sp_row action="DELETE">
+        <aria_label/>
+        <class_name/>
+        <order>1</order>
+        <semantic_tag/>
+        <sp_column/>
+        <sp_container display_value="FSNOC existing_user page - Container 1">82f9610a61cd53107f44e14ac8aea9b3</sp_container>
+        <sys_class_name>sp_row</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 15:29:14</sys_created_on>
+        <sys_id>94cc298261cd53107f44e14ac8aea966</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>1</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_row_94cc298261cd53107f44e14ac8aea966</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 15:29:14</sys_updated_on>
+    </sp_row>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</application>
+        <file_path/>
+        <instance_id>e105706197b0175007d2fd81c153af81</instance_id>
+        <instance_name>sya-nov-3729-0016</instance_name>
+        <name>sp_row_94cc298261cd53107f44e14ac8aea966</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_row"><sp_row action="INSERT_OR_UPDATE"><aria_label/><class_name/><order>1</order><semantic_tag/><sp_column/><sp_container display_value="FSNOC existing_user page - Container 1">82f9610a61cd53107f44e14ac8aea9b3</sp_container><sys_class_name>sp_row</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-10 15:29:14</sys_created_on><sys_id>94cc298261cd53107f44e14ac8aea966</sys_id><sys_mod_count>0</sys_mod_count><sys_name>1</sys_name><sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package><sys_policy/><sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope><sys_update_name>sp_row_94cc298261cd53107f44e14ac8aea966</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-10 15:29:14</sys_updated_on></sp_row></record_update>]]></payload>
+        <payload_hash>-273242678</payload_hash>
+        <record_name>1</record_name>
+        <reverted_from/>
+        <source>673eca2f787013107f4444fcee1adc39</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 15:29:14</sys_created_on>
+        <sys_id>10cc298261cd53107f44e14ac8aea969</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a26092abb60000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 15:29:14</sys_updated_on>
+        <type>Row</type>
+        <update_guid>14cc2982c0cd5310cb22de242871ae68</update_guid>
+        <update_guid_history>14cc2982c0cd5310cb22de242871ae68:-273242678</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="1">a0dced4e61cd53107f44e14ac8aea90a</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 15:29:32</sys_created_on>
+        <sys_db_object display_value="" name="sp_row">sp_row</sys_db_object>
+        <sys_id>4b04e9e070364f44a878f477bc102610</sys_id>
+        <sys_metadata>94cc298261cd53107f44e14ac8aea966</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>1</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_scope_delete display_value="">46a9d88a4b7b464faed44b30a6811de1</sys_scope_delete>
+        <sys_update_name>sp_row_94cc298261cd53107f44e14ac8aea966</sys_update_name>
+        <sys_update_version display_value="sp_row_94cc298261cd53107f44e14ac8aea966">10cc298261cd53107f44e14ac8aea969</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 15:29:32</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

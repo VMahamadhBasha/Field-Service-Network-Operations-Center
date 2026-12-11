@@ -29,7 +29,7 @@
         <sc_callable>false</sc_callable>
         <show_draft_actions>false</show_draft_actions>
         <show_triggered_flows>false</show_triggered_flows>
-        <status>published</status>
+        <status>draft</status>
         <substatus/>
         <sys_class_name>sys_hub_flow</sys_class_name>
         <sys_created_by>admin</sys_created_by>
@@ -37,7 +37,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>934d20b3783c53107f4444fcee1adc81</sys_id>
-        <sys_mod_count>11</sys_mod_count>
+        <sys_mod_count>13</sys_mod_count>
         <sys_name>Fsnoc Main Request Entry</sys_name>
         <sys_overrides/>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
@@ -45,11 +45,11 @@
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sys_hub_flow_934d20b3783c53107f4444fcee1adc81</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-09 06:57:59</sys_updated_on>
+        <sys_updated_on>2026-12-10 10:09:10</sys_updated_on>
         <type>flow</type>
         <updation_source/>
         <version>2</version>
-        <version_record>f92e6e256c4513107f44525579512168</version_record>
+        <version_record>1b73ec0e61cd13107f44e14ac8aea94d</version_record>
     </sys_hub_flow>
     <sys_translated_text action="delete_multiple" query="documentkey=934d20b3783c53107f4444fcee1adc81"/>
     <sys_variable_value action="delete_multiple" query="document_key=934d20b3783c53107f4444fcee1adc81"/>
@@ -305,7 +305,31 @@
         <trigger_type>record_create</trigger_type>
         <updation_source/>
     </sys_hub_trigger_instance_v2>
-    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=934d20b3783c53107f4444fcee1adc81"/>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=934d20b3783c53107f4444fcee1adc81^sys_idNOT IN1d732c0e61cd13107f44e14ac8aea918"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Use an AI agent">b2e7d731ff4832100200ffffffffffed</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Fsnoc Main Request Entry">934d20b3783c53107f4444fcee1adc81</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 10:09:00</sys_created_on>
+        <sys_id>1d732c0e61cd13107f44e14ac8aea918</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 10:09:00</sys_updated_on>
+        <ui_id>579fe5e4-0fbe-412d-b0ca-bc6327f22aa9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1a227cOBL9FaKfdgDLq/slb0GyAbJIxouxZ/ZhEAglsujmRC11RMlOj+F/n6Lubbd72pdeZAHnwWnxelhV5xRJ6febhRKLNwshZZYE4EvpZ57r2ChcR07/3MXJooAVUkv8vkZeo0jLpl43taaaK8gbU0U/hdLrHDa/TSV8qXJRYbF48/uXk8UaKhqmxmrx5uZO1aE4csgwp6b/6oGwCcjDEOvN2tTwRtflKtV8iSvoiz/1471r69j5UFdWwsAMT2i8GguBhE9CrvFksYJCQF1Wm7GkQhBnRT4VLFVR06AX9P9XBhkhYddLqFm9xB4wkxVNZ54/ffrMVupyWTNV8LwRyGh8toI1U9ShpFKhrpRoIGc0LTCDml1BpSDLUZ+yiyUWJ9Rnw3STafzWYFEz4LUqC804FKzRaCaivzTomkw2dV6Y1XzX6k8yT2zbtlmKRHIK7/03Pqa9b7ti+Z6QnNdVw+umGl1dKo66c6dACU1ev5uXdQ3O1gZZ16U2KPreZd6sip87Fy7GAWahRMtIBa6NL4xxe0vL82V5/cuA8gMZy7itr8xLDvn4BHVdqaypDZ6bRaMuZu7/9/nZzwbFVoS8WdAKkYoxxxVNmhr7qeIyXVclecRMRLhXp5c5PZzKvLwmgFpdFqed+U+Nv04/UPn7tvi33u6fjRsqs6QWA43yhyaTmOdfC0UO/GjIIHkcxcIRVmLz2PIBAisLkswKQ+7YceBhxoPF7clCb/S7HLSebEdOS781ZuWdJXubpZ3ZTRdeqXX9lkBeYW+e25NeCwLwYi+KONEtNhy0XdueKGjzOdGQN2ad6aoUOFMC3dDyrpQmztzThPN53ePU4QBkkzr00FgP7SHIgzK0oXlXEobCXguC/VpgYuVhKfhYsMksLaoThsCXTNdITNesg0Z116pesmVDIxP1yRpX5DoTTIyGgKYui3JVNrofoqSgZxROFJAoTlo9qcsyH0bTDPK8nUK34xoh2jH0XAY892VE4GZ0xtsR9CxGYF7YG9g2QTj02gqUnZHV93Jud+nNE6Z3njS9e3tf2rxHads2Xbq693tYc1QhHIP+6Jo3cm5L9dwMXdd3Mkt4jmP5IuQWiNC3XC+SUeh6WRSFR1A938U49jyzyXCMtnjgxrONh5gkhJfEnO9kF1wZ2r/o/ucAFEN8vutgsM8DjIfg9QqnyeXF5R2FOx8K+1hOnrbbed1CbBnz6MwZfbnFHNtx3ZAjWMBBWD4FkpWg7VhBILIYkiDxA3kE5jj79+yz5AtCKLNQyFNVvPzh4QAgY0oYkbARyR6Qj6GQY79y6P+KQ5RVFbUgb6eNMttug/Iut8B2ogjcxII4oqxkB2hBQvkpchBtzLIk5MfgVpi4kW/HCWm/fX/HK/0pbMWGfiieLpWg4bvQTeGynak9bz6Da/3Y5mc77scDobVLwP3tYmrXua4dNQoAMwiJw9Bu8cMoDn1Eki4vk45nm1E7Vpod3rCgm5ve+3eP/re399e6vzEF1zrH72fZH1TXd7nZ7aNdpXft2JogcvYuCmbC1C5u8urw+CgBes4p5fU+4AdJ5jwIsgg8sDJbIiVzjC2gtGY5wvMDOyHfSOdJgvNl5Js5AFKa63t2MNK6TPu7iK7VOS87lEUqRUp6AspMuyPKDxCEMf0aXWJngy49QsJ6IgxNy5amdwjxvqtkZ0NlT4z4mYnZt5PwlRJHpMTo1dbbQxzI0gx8Jw7us2dMUsOd3UF5PZRB5APYVgxhRDQD18rcxLEQBXoBRqFMkmPcsQUy83wMpQx33GR5yUQK3azXZVWn5NnqZbfLB2CY3YUYEOzXDsRuaD01J3Jss/KXWflwc/KcTHWxRHOxXbF6uFdvQ4QV5Dptrs3NQZgCjynZ3o23cmLu2UwDFKZFf0dGnam4i1GmG05k1LLJ883eazGKiGHluwSgN9ULi8Bs0v+BGMhzhIovPyjMTcC0bt8vEXMnHz1xziNti9SeJ0XkBtJKIApps55lFkAQWCBj6Qubcx+OQWrbcbJMRvZuQjnB7Iypurz2soQ+YP4xAX9kA4D7kB5P5KdtOR+mVpGCghHPLnrRAt721S9Nse3JX2n2IM0gFi4IRCu2ZWL5ThxZmcM9yxPoCi8KA8cRR6BZnOwLc1dOMX0Nqjbbh7Q71LW+nhhn36fcsEV4HO8OADTw7r+EiBEitoVoL9yejVlZ5gjFHS5eELP++aFH3ZPRf9Yb6xZhU9Qq30qLPSRsM+tXxDWrmqKgeGszrwmvrWTp/7i75MHHu9+zjJvEY26kt7x2dP5OkbPFXkQM48BGK+SRtHx0Yyv2BLdsX2S27Uc88ewjsNf1MHIyz6ED4a4kNXu7TPu3K6w0tG9rOwK9aLo8AMnsXcsIhQ1Q9sF8zH1N9Jxd8FttnM+AKGs824EzHG3JO8fWyk6GNRmEldUlFOrPrlwVLYe52UavocD89aOQH+USKPJDAYETW66UseVnWWDFAaVZKYMwoiQbJsCPwFEh9p4MZ+9Cu/sXM8TLfgb29wAGap7NEOwA9Rgies89jg67aga5abYZvueiLMo01qyULAOtOJXrliXmC61T9p8umNj05on1L3Gns+04dPehmDnDGpZTFBGtu8/IatBfNavwW6OqrnZI2lMmv1L1hv0jV1+RDr/kItWm8OHLNFVRd70mUCpTOWExyKvuc7ShzYbpZdnkgonyp1eh+HGEQvIEKHu7EbiWL+PEIrHwLZfL0OeRiIF7LygUX/4CfTaNJTgqAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=1d732c0e61cd13107f44e14ac8aea918"/>
     <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=934d20b3783c53107f4444fcee1adc81^sys_idNOT INd092e22d6cc113107f4452557951211d"/>
     <sys_hub_sub_flow_instance_v2 action="INSERT_OR_UPDATE">
         <attributes/>
@@ -715,15 +739,15 @@
     <sys_hub_flow action="UPDATE">
         <sys_id>934d20b3783c53107f4444fcee1adc81</sys_id>
         <latest_snapshot>992e2e256c4513107f44525579512197</latest_snapshot>
-        <compiler_build/>
+        <compiler_build>glide-australia-02-11-2026__patch3-hotfix1-06-18-2026_06-19-2026_0938.zip</compiler_build>
         <version_record/>
     </sys_hub_flow>
     <sys_flow_trigger_plan action="delete_multiple" query="plan_id=934d20b3783c53107f4444fcee1adc81^sys_idNOT IN612e2e256c4513107f445255795121e4"/>
     <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
         <binding_strategy>com.snc.process_flow.engine.binding.OncePerRecord</binding_strategy>
-        <plan/>
+        <plan>{"@class":"com.snc.process_flow.engine.serialization.plan_data.ChunkingPlanData","chunk_data":{"table":"sys_flow_trigger_plan","id":"612e2e256c4513107f445255795121e4","name":"plan","plan_signature":null},"plan_data":"CHUNKING_PLAN"}</plan>
         <plan_id>934d20b3783c53107f4444fcee1adc81</plan_id>
-        <snapshot>992e2e256c4513107f44525579512197</snapshot>
+        <snapshot>c0f4004e618913107f44e14ac8aea98e</snapshot>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-09 06:57:59</sys_created_on>
         <sys_domain>global</sys_domain>

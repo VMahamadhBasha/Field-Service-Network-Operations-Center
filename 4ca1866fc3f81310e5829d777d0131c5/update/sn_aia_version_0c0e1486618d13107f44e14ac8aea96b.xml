@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_version">
+    <sn_aia_version action="INSERT_OR_UPDATE">
+        <condition/>
+        <instructions>Expertise: Generates a fixed crew recommendation for FSNOC and returns the result in a structured JSON response.
+
+1. When invoked, generate the crew_group_name with the exact string value "Ramapuram Crew Team".
+2. Generate the crew_group_sys_id with the exact string value "1b79962778f013107f4444fcee1adc05".
+3. Generate the recommendation_status with the exact string value "Success".
+4. Return the response in valid JSON format using the following structure:
+
+{
+  "status": "success",
+  "message": "Crew recommendation generated successfully",
+  "data": {
+    "crew_group_name": "Ramapuram Crew Team",
+    "crew_group_sys_id": "1b79962778f013107f4444fcee1adc05",
+    "recommendation_status": "Success"
+  }
+}
+
+5. Always return these exact values without modification.
+6. Do not retrieve records or use ServiceNow tools.
+7. Do not update Assignment Group or modify any ServiceNow records.
+8. Return the JSON response directly.</instructions>
+        <state>published</state>
+        <sys_class_name>sn_aia_version</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 09:45:09</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>0c0e1486618d13107f44e14ac8aea96b</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>V1</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sn_aia_version_0c0e1486618d13107f44e14ac8aea96b</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 10:05:27</sys_updated_on>
+        <target_id>87dd5846618d13107f44e14ac8aea9d5</target_id>
+        <target_table>sn_aia_agent</target_table>
+        <version_name>V1</version_name>
+        <version_number>1</version_number>
+    </sn_aia_version>
+</record_update>

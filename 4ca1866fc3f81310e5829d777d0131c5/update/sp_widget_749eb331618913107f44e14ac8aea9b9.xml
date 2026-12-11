@@ -354,15 +354,30 @@ api.controller = function($window) {
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-10 07:27:51</sys_created_on>
         <sys_id>749eb331618913107f44e14ac8aea9b9</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>4</sys_mod_count>
         <sys_name>Copy of FSNOC Public Hero Banner</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sp_widget_749eb331618913107f44e14ac8aea9b9</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-10 07:35:32</sys_updated_on>
+        <sys_updated_on>2026-12-11 09:20:09</sys_updated_on>
         <template><![CDATA[
+<!-- Welcome Section -->
+<section class="fsnoc-public-intro">
+
+  <h2>Welcome to FSNOC</h2>
+
+  <p>
+    Start your new electricity connection application online.
+    Existing customers and authorized staff can log in to access
+    their respective dashboards and services.
+  </p>
+
+</section>
+
+
+<!-- Blue Hero Banner -->
 <section class="fsnoc-hero">
   <div class="fsnoc-hero-inner">
 
@@ -432,27 +447,16 @@ api.controller = function($window) {
   </div>
 </section>
 
-<section class="fsnoc-public-intro">
 
-  <h2>Welcome to FSNOC</h2>
-
-  <p>
-    Start your new electricity connection application online.
-    Existing customers and authorized staff can log in to access
-    their respective dashboards and services.
-  </p>
-
-  <div class="fsnoc-public-info">
-    <span class="glyphicon glyphicon-info-sign"
-          aria-hidden="true"></span>
-    <span>
-      Public users can apply for a new electricity connection.
-      Other utility services are available after login.
-    </span>
-  </div>
-
-</section>
-
+<!-- Public User Information - Below Banner -->
+<div class="fsnoc-public-info">
+  <span class="glyphicon glyphicon-info-sign"
+        aria-hidden="true"></span>
+  <span>
+    Public users can apply for a new electricity connection.
+    Other utility services are available after login.
+  </span>
+</div>
 ]]></template>
     </sp_widget>
 </record_update>
