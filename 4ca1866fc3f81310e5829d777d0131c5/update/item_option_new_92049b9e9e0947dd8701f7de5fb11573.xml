@@ -23,7 +23,7 @@
         <dynamic_value_field/>
         <enable_also_request_for>false</enable_also_request_for>
         <example_text/>
-        <field/>
+        <field>substation</field>
         <global>false</global>
         <help_tag>More information</help_tag>
         <help_text/>
@@ -40,11 +40,10 @@
         <lookup_table/>
         <lookup_unique>false</lookup_unique>
         <lookup_value/>
-        <lux_widget/>
         <macro/>
         <macroponent/>
         <mandatory>false</mandatory>
-        <map_to_field>false</map_to_field>
+        <map_to_field>true</map_to_field>
         <mask_use_confirmation>false</mask_use_confirmation>
         <mask_use_encryption>false</mask_use_encryption>
         <name>substation</name>
@@ -85,14 +84,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-11 17:06:10</sys_created_on>
         <sys_id>92049b9e9e0947dd8701f7de5fb11573</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>Substation (auto-populated)</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>item_option_new_92049b9e9e0947dd8701f7de5fb11573</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-11 17:06:10</sys_updated_on>
+        <sys_updated_on>2026-12-12 08:32:54</sys_updated_on>
         <table/>
         <tooltip/>
         <topic_block/>
