@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_producer">
+    <sc_cat_item_producer action="INSERT_OR_UPDATE">
+        <access_type>restricted</access_type>
+        <active>true</active>
+        <allow_edit>false</allow_edit>
+        <availability>on_desktop</availability>
+        <billable>false</billable>
+        <can_cancel>false</can_cancel>
+        <category display_value="FSNOC Utility Services">5c5b1ebe262340e29d9ca66df2dcd82b</category>
+        <cc_render_type>system</cc_render_type>
+        <checked_out/>
+        <cost>0</cost>
+        <custom_cart/>
+        <delivery_plan/>
+        <delivery_plan_script/>
+        <delivery_time>1970-01-03 00:00:00</delivery_time>
+        <description><![CDATA[Report an individual power outage complaint. Select your Service Connection and the customer and affected asset details are populated automatically. Consolidation of complaints is handled by the existing FSNOC outage correlation process.]]></description>
+        <display_price_property>non_zero</display_price_property>
+        <entitlement_script/>
+        <flow_designer_flow/>
+        <fulfillment_automation_level>unspecified</fulfillment_automation_level>
+        <group/>
+        <hide_sp>false</hide_sp>
+        <icon/>
+        <ignore_price>false</ignore_price>
+        <image/>
+        <location/>
+        <make_item_non_conversational>false</make_item_non_conversational>
+        <mandatory_attachment>false</mandatory_attachment>
+        <meta/>
+        <mobile_hide_price>false</mobile_hide_price>
+        <mobile_picture/>
+        <mobile_picture_type>use_desktop_picture</mobile_picture_type>
+        <model/>
+        <name>FSNOC - Report Power Outage</name>
+        <no_attachment_v2>false</no_attachment_v2>
+        <no_cart>false</no_cart>
+        <no_cart_v2>false</no_cart_v2>
+        <no_delivery_time_v2>false</no_delivery_time_v2>
+        <no_order>false</no_order>
+        <no_order_now>false</no_order_now>
+        <no_proceed_checkout>false</no_proceed_checkout>
+        <no_quantity>false</no_quantity>
+        <no_quantity_v2>false</no_quantity_v2>
+        <no_save_as_draft>false</no_save_as_draft>
+        <no_search>false</no_search>
+        <no_wishlist_v2>false</no_wishlist_v2>
+        <omit_price>false</omit_price>
+        <order>0</order>
+        <ordered_item_link/>
+        <owner/>
+        <picture/>
+        <post_insert_script><![CDATA[/**
+* This script is executed after the record is generated. 
+* `current` Is the GlideRecord produced by Record Producer. Use `current.update()` to update the record
+* To access the variables, use `producer.var1` where var1 is the name of the variable
+* To access the Record Producer use `cat_item`
+*/]]></post_insert_script>
+        <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=6433922422d8442989e512e2af50e5cf&amp;sysparm_preview=true", "summary");</preview>
+        <price>0</price>
+        <published_ref/>
+        <recurring_frequency/>
+        <redirect_url>generated_record</redirect_url>
+        <request_method/>
+        <roles/>
+        <save_options/>
+        <save_script><![CDATA[/**
+* This script is executed at every step save in Catalog Builder. 
+* This script is executed before `Script` is executed.
+* `current` Is the GlideRecord produced by Record Producer. 
+* To access the variables, use `producer.var1` where var1 is the name of the variable
+* To access the Record Producer use `cat_item`
+*/]]></save_script>
+        <sc_catalogs>e0d08b13c3330100c8b837659bba8fb4</sc_catalogs>
+        <sc_ic_item_staging/>
+        <sc_ic_version/>
+        <sc_template/>
+        <script><![CDATA[/**
+ * FSNOC - Report Power Outage
+ * Creates a single individual Outage record in x_2335532_field_0_ufs_outage.
+ *
+ * Consolidation is deliberately NOT handled here: the existing
+ * "Process FSNOC Outage" business rule / FSNOCOutageProcessor owns the
+ * correlation and sets consolidated_request.
+ */
+;(function executeProducerScript(current, producer) {
+    function val(v) {
+        return v === null || v === undefined ? '' : ('' + v).trim()
+    }
+
+    var scId = val(producer.service_connection)
+
+    var customerName = ''
+    var meterNumber = ''
+    var serviceNumber = ''
+    var streetId = ''
+    var doorNumber = ''
+    var areaId = ''
+    var transformerName = ''
+    var feederName = ''
+    var substationName = ''
+
+    if (scId) {
+        var sc = new GlideRecord('x_2335532_field_0_ufs_svc_conn')
+        if (sc.get(scId)) {
+            customerName = sc.getDisplayValue('customer') || sc.getValue('contact_name') || ''
+            meterNumber = sc.getValue('meter_number') || ''
+            serviceNumber = sc.getValue('service_number') || ''
+            streetId = sc.getValue('street') || ''
+            doorNumber = sc.getValue('door_number') || ''
+
+            var transformerId = sc.getValue('transformer') || ''
+            if (transformerId) {
+                var xf = new GlideRecord('x_2335532_field_0_ufs_xfrmr')
+                if (xf.get(transformerId)) {
+                    transformerName = xf.getValue('name') || ''
+                    areaId = xf.getValue('area') || ''
+
+                    var feederId = xf.getValue('feeder') || ''
+                    if (feederId) {
+                        var fd = new GlideRecord('x_2335532_field_0_ufs_feeder')
+                        if (fd.get(feederId)) {
+                            feederName = fd.getValue('name') || ''
+
+                            var substationId = fd.getValue('substation') || ''
+                            if (substationId) {
+                                var sb = new GlideRecord('x_2335532_field_0_ufs_substn')
+                                if (sb.get(substationId)) {
+                                    substationName = sb.getValue('name') || ''
+                                    if (!areaId) areaId = sb.getValue('area') || ''
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (!areaId) areaId = sc.getValue('village') || ''
+        }
+    }
+
+    current.setValue('reported_by', gs.getUserID())
+    current.setValue('service_connection', scId)
+    current.setValue('request_type', val(producer.request_type) || 'power_outage')
+    current.setValue('request_subtype', val(producer.request_subtype))
+    current.setValue('outage_scope', val(producer.outage_scope))
+
+    current.setValue('area', areaId)
+    current.setValue('street', streetId)
+    current.setValue('door_number', doorNumber)
+
+    // The Outage dictionary has no affected asset fields, so the affected
+    // asset details are preserved in the description.
+    var lines = []
+    lines.push(val(producer.description))
+    lines.push('')
+    lines.push('Reported customer details')
+    lines.push('Customer: ' + customerName)
+    lines.push('Service Number: ' + serviceNumber)
+    lines.push('Meter Number: ' + meterNumber)
+    lines.push('Door Number: ' + doorNumber)
+    lines.push('')
+    lines.push('Affected asset details')
+    lines.push('Affected Asset Type: ' + val(producer.affected_asset_type))
+    lines.push('Affected Transformer: ' + transformerName)
+    lines.push('Affected Feeder: ' + feederName)
+    lines.push('Affected Substation: ' + substationName)
+
+    current.setValue('description', lines.join('\n'))
+})(current, producer)
+]]></script>
+        <secondary_owners/>
+        <short_description>Report a power outage affecting your connection.</short_description>
+        <show_variable_help_on_load>false</show_variable_help_on_load>
+        <start_closed>false</start_closed>
+        <state/>
+        <sys_class_name>sc_cat_item_producer</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 17:06:15</sys_created_on>
+        <sys_id>6433922422d8442989e512e2af50e5cf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC - Report Power Outage</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sc_cat_item_producer_6433922422d8442989e512e2af50e5cf</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 17:06:15</sys_updated_on>
+        <table_name>x_2335532_field_0_ufs_outage</table_name>
+        <taxonomy_topic/>
+        <template/>
+        <template_manager_roles/>
+        <type>item</type>
+        <use_sc_layout>true</use_sc_layout>
+        <vendor/>
+        <version>1</version>
+        <view/>
+        <visible_bundle>true</visible_bundle>
+        <visible_guide>true</visible_guide>
+        <visible_standalone>true</visible_standalone>
+        <workflow/>
+    </sc_cat_item_producer>
+    <sys_translated_text action="delete_multiple" query="documentkey=6433922422d8442989e512e2af50e5cf"/>
+    <fx_price action="delete_multiple" query="id=6433922422d8442989e512e2af50e5cf"/>
+    <fx_price action="INSERT_OR_UPDATE">
+        <amount>0</amount>
+        <currency display_value="USD">USD</currency>
+        <field>price</field>
+        <id>6433922422d8442989e512e2af50e5cf</id>
+        <parent/>
+        <reference_amount>0</reference_amount>
+        <reference_currency display_value="USD">USD</reference_currency>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 17:06:15</sys_created_on>
+        <sys_id>578c0316c3851750e5829d777d0131b6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 17:06:15</sys_updated_on>
+        <table>sc_cat_item_producer</table>
+        <type>calculated</type>
+    </fx_price>
+</record_update>

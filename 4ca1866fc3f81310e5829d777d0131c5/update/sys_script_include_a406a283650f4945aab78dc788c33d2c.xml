@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_2335532_field_0.FSNOCDataFetchUtils</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description>Client callable AJAX processor used by the FSNOC Record Producers to read Service Connection, Transformer, Feeder, Substation and Area details.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>FSNOCDataFetchUtils</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var FSNOCDataFetchUtils = Class.create()
+
+FSNOCDataFetchUtils.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+    TBL_SVC_CONN: 'x_2335532_field_0_ufs_svc_conn',
+    TBL_XFRMR: 'x_2335532_field_0_ufs_xfrmr',
+    TBL_FEEDER: 'x_2335532_field_0_ufs_feeder',
+    TBL_SUBSTN: 'x_2335532_field_0_ufs_substn',
+    TBL_AREA: 'x_2335532_field_0_ufs_area',
+
+    // ------------------------------------------------------------------ //
+    // Helpers
+    // ------------------------------------------------------------------ //
+
+    // Reference value: sys_id + display value, so GlideAjax callers can
+    // populate reference variables correctly.
+    _ref: function (gr, field) {
+        return {
+            sys_id: gr.getValue(field) || '',
+            display: gr.getDisplayValue(field) || '',
+        }
+    },
+
+    _emptyRef: function () {
+        return { sys_id: '', display: '' }
+    },
+
+    _self: function (gr) {
+        return { sys_id: gr.getUniqueValue(), display: gr.getDisplayValue() }
+    },
+
+    _str: function (gr, field) {
+        return gr.getValue(field) || ''
+    },
+
+    _get: function (table, sysId) {
+        if (!sysId || sysId.length !== 32) return null
+        var gr = new GlideRecord(table)
+        if (!gr.get(sysId)) return null
+        return gr
+    },
+
+    _ok: function (data) {
+        return JSON.stringify({ success: true, message: '', data: data })
+    },
+
+    _fail: function (message) {
+        return JSON.stringify({ success: false, message: message, data: null })
+    },
+
+    // Transformer -> Feeder -> Substation -> Area
+    _transformerHierarchy: function (xf) {
+        var out = {
+            transformer: this._self(xf),
+            feeder: this._ref(xf, 'feeder'),
+            substation: this._emptyRef(),
+            area: this._ref(xf, 'area'),
+        }
+
+        var fd = this._get(this.TBL_FEEDER, xf.getValue('feeder'))
+        if (fd) {
+            out.substation = this._ref(fd, 'substation')
+
+            if (!out.area.sys_id) {
+                var sb = this._get(this.TBL_SUBSTN, fd.getValue('substation'))
+                if (sb) out.area = this._ref(sb, 'area')
+            }
+        }
+
+        return out
+    },
+
+    // ------------------------------------------------------------------ //
+    // 1. Service Connection
+    // ------------------------------------------------------------------ //
+    getServiceConnectionDetails: function () {
+        var sc = this._get(this.TBL_SVC_CONN, this.getParameter('sysparm_service_connection'))
+        if (!sc) return this._fail('Service Connection not found.')
+
+        var data = {
+            service_connection: this._self(sc),
+            customer: this._ref(sc, 'customer'),
+            contact_name: this._str(sc, 'contact_name'),
+            contact_phone: this._str(sc, 'contact_phone'),
+            connection_status: this._str(sc, 'connection_status'),
+            connection_status_display: sc.getDisplayValue('connection_status') || '',
+            connection_type: this._str(sc, 'connection_type'),
+            connection_type_display: sc.getDisplayValue('connection_type') || '',
+            door_number: this._str(sc, 'door_number'),
+            meter_number: this._str(sc, 'meter_number'),
+            service_number: this._str(sc, 'service_number'),
+            street: this._ref(sc, 'street'),
+            village: this._ref(sc, 'village'),
+            transformer: this._ref(sc, 'transformer'),
+            feeder: this._emptyRef(),
+            substation: this._emptyRef(),
+            area: this._emptyRef(),
+        }
+
+        // Follow the existing references: Transformer -> Feeder -> Substation -> Area
+        var xf = this._get(this.TBL_XFRMR, sc.getValue('transformer'))
+        if (xf) {
+            var h = this._transformerHierarchy(xf)
+            data.transformer = h.transformer
+            data.feeder = h.feeder
+            data.substation = h.substation
+            data.area = h.area
+        }
+
+        // Last resort for Area: the village the connection belongs to.
+        if (!data.area.sys_id) data.area = data.village
+
+        return this._ok(data)
+    },
+
+    // ------------------------------------------------------------------ //
+    // 2. Transformer
+    // ------------------------------------------------------------------ //
+    getTransformerDetails: function () {
+        var xf = this._get(this.TBL_XFRMR, this.getParameter('sysparm_transformer'))
+        if (!xf) return this._fail('Transformer not found.')
+
+        var h = this._transformerHierarchy(xf)
+
+        return this._ok({
+            transformer: h.transformer,
+            name: this._str(xf, 'name'),
+            number: this._str(xf, 'number'),
+            capacity_kva: this._str(xf, 'capacity_kva'),
+            area: h.area,
+            feeder: h.feeder,
+            substation: h.substation,
+        })
+    },
+
+    // ------------------------------------------------------------------ //
+    // 3. Feeder
+    // ------------------------------------------------------------------ //
+    getFeederDetails: function () {
+        var fd = this._get(this.TBL_FEEDER, this.getParameter('sysparm_feeder'))
+        if (!fd) return this._fail('Feeder not found.')
+
+        var area = this._emptyRef()
+        var sb = this._get(this.TBL_SUBSTN, fd.getValue('substation'))
+        if (sb) area = this._ref(sb, 'area')
+
+        return this._ok({
+            feeder: this._self(fd),
+            name: this._str(fd, 'name'),
+            number: this._str(fd, 'number'),
+            feeder_type: this._str(fd, 'feeder_type'),
+            feeder_type_display: fd.getDisplayValue('feeder_type') || '',
+            voltage_kv: this._str(fd, 'voltage_kv'),
+            length_km: this._str(fd, 'length_km'),
+            substation: this._ref(fd, 'substation'),
+            area: area,
+        })
+    },
+
+    // ------------------------------------------------------------------ //
+    // 4. Substation
+    // ------------------------------------------------------------------ //
+    getSubstationDetails: function () {
+        var sb = this._get(this.TBL_SUBSTN, this.getParameter('sysparm_substation'))
+        if (!sb) return this._fail('Substation not found.')
+
+        return this._ok({
+            substation: this._self(sb),
+            name: this._str(sb, 'name'),
+            number: this._str(sb, 'number'),
+            voltage_kv: this._str(sb, 'voltage_kv'),
+            capacity_mva: this._str(sb, 'capacity_mva'),
+            area: this._ref(sb, 'area'),
+        })
+    },
+
+    // ------------------------------------------------------------------ //
+    // 5. Area
+    // ------------------------------------------------------------------ //
+    getAreaDetails: function () {
+        var ar = this._get(this.TBL_AREA, this.getParameter('sysparm_area'))
+        if (!ar) return this._fail('Area not found.')
+
+        return this._ok({
+            area: this._self(ar),
+            name: this._str(ar, 'name'),
+            number: this._str(ar, 'number'),
+            area_type: this._str(ar, 'area_type'),
+            area_type_display: ar.getDisplayValue('area_type') || '',
+            pincode: this._str(ar, 'pincode'),
+            parent: this._ref(ar, 'parent'),
+        })
+    },
+
+    type: 'FSNOCDataFetchUtils',
+})
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 17:06:15</sys_created_on>
+        <sys_id>a406a283650f4945aab78dc788c33d2c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOCDataFetchUtils</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_script_include_a406a283650f4945aab78dc788c33d2c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 17:06:15</sys_updated_on>
+    </sys_script_include>
+</record_update>

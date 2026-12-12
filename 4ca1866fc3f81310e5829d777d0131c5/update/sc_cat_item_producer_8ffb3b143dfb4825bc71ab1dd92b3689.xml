@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_producer">
+    <sc_cat_item_producer action="INSERT_OR_UPDATE">
+        <access_type>restricted</access_type>
+        <active>true</active>
+        <allow_edit>false</allow_edit>
+        <availability>on_desktop</availability>
+        <billable>false</billable>
+        <can_cancel>false</can_cancel>
+        <category display_value="FSNOC Utility Services">5c5b1ebe262340e29d9ca66df2dcd82b</category>
+        <cc_render_type>system</cc_render_type>
+        <checked_out/>
+        <cost>0</cost>
+        <custom_cart/>
+        <delivery_plan/>
+        <delivery_plan_script/>
+        <delivery_time>1970-01-03 00:00:00</delivery_time>
+        <description><![CDATA[Raise a maintenance request for a Transformer, Feeder or Substation. Select the asset type, then the asset; the remaining hierarchy and the Area are populated automatically.]]></description>
+        <display_price_property>non_zero</display_price_property>
+        <entitlement_script/>
+        <flow_designer_flow/>
+        <fulfillment_automation_level>unspecified</fulfillment_automation_level>
+        <group/>
+        <hide_sp>false</hide_sp>
+        <icon/>
+        <ignore_price>false</ignore_price>
+        <image/>
+        <location/>
+        <make_item_non_conversational>false</make_item_non_conversational>
+        <mandatory_attachment>false</mandatory_attachment>
+        <meta/>
+        <mobile_hide_price>false</mobile_hide_price>
+        <mobile_picture/>
+        <mobile_picture_type>use_desktop_picture</mobile_picture_type>
+        <model/>
+        <name>FSNOC - Utility Maintenance</name>
+        <no_attachment_v2>false</no_attachment_v2>
+        <no_cart>false</no_cart>
+        <no_cart_v2>false</no_cart_v2>
+        <no_delivery_time_v2>false</no_delivery_time_v2>
+        <no_order>false</no_order>
+        <no_order_now>false</no_order_now>
+        <no_proceed_checkout>false</no_proceed_checkout>
+        <no_quantity>false</no_quantity>
+        <no_quantity_v2>false</no_quantity_v2>
+        <no_save_as_draft>false</no_save_as_draft>
+        <no_search>false</no_search>
+        <no_wishlist_v2>false</no_wishlist_v2>
+        <omit_price>false</omit_price>
+        <order>0</order>
+        <ordered_item_link/>
+        <owner/>
+        <picture/>
+        <post_insert_script><![CDATA[/**
+* This script is executed after the record is generated. 
+* `current` Is the GlideRecord produced by Record Producer. Use `current.update()` to update the record
+* To access the variables, use `producer.var1` where var1 is the name of the variable
+* To access the Record Producer use `cat_item`
+*/]]></post_insert_script>
+        <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=8ffb3b143dfb4825bc71ab1dd92b3689&amp;sysparm_preview=true", "summary");</preview>
+        <price>0</price>
+        <published_ref/>
+        <recurring_frequency/>
+        <redirect_url>generated_record</redirect_url>
+        <request_method/>
+        <roles/>
+        <save_options/>
+        <save_script><![CDATA[/**
+* This script is executed at every step save in Catalog Builder. 
+* This script is executed before `Script` is executed.
+* `current` Is the GlideRecord produced by Record Producer. 
+* To access the variables, use `producer.var1` where var1 is the name of the variable
+* To access the Record Producer use `cat_item`
+*/]]></save_script>
+        <sc_catalogs>e0d08b13c3330100c8b837659bba8fb4</sc_catalogs>
+        <sc_ic_item_staging/>
+        <sc_ic_version/>
+        <sc_template/>
+        <script><![CDATA[/**
+ * FSNOC - Utility Maintenance
+ * Creates a Request record in x_2335532_field_0_ufs_request.
+ * The asset hierarchy is derived on the server from the selected asset.
+ */
+;(function executeProducerScript(current, producer) {
+    function val(v) {
+        return v === null || v === undefined ? '' : ('' + v).trim()
+    }
+
+    var assetType = val(producer.asset_type)
+
+    var transformerId = ''
+    var feederId = ''
+    var substationId = ''
+    var areaId = ''
+    var assetLabel = ''
+
+    if (assetType === 'transformer') {
+        transformerId = val(producer.transformer)
+        if (transformerId) {
+            var xf = new GlideRecord('x_2335532_field_0_ufs_xfrmr')
+            if (xf.get(transformerId)) {
+                assetLabel = xf.getValue('name') || ''
+                areaId = xf.getValue('area') || ''
+                feederId = xf.getValue('feeder') || ''
+            }
+        }
+    } else if (assetType === 'feeder') {
+        feederId = val(producer.feeder)
+    } else if (assetType === 'substation') {
+        substationId = val(producer.substation)
+    }
+
+    if (feederId) {
+        var fd = new GlideRecord('x_2335532_field_0_ufs_feeder')
+        if (fd.get(feederId)) {
+            if (assetType === 'feeder') assetLabel = fd.getValue('name') || ''
+            substationId = fd.getValue('substation') || ''
+        }
+    }
+
+    if (substationId) {
+        var sb = new GlideRecord('x_2335532_field_0_ufs_substn')
+        if (sb.get(substationId)) {
+            if (assetType === 'substation') assetLabel = sb.getValue('name') || ''
+            if (!areaId) areaId = sb.getValue('area') || ''
+        }
+    }
+
+    if (!areaId) areaId = val(producer.area)
+
+    current.setValue('request_category', 'utility_maintenance')
+    current.setValue('request_subtype', val(producer.maintenance_type))
+    current.setValue('request_source', 'utility_staff')
+
+    current.setValue('asset_type', assetType)
+    current.setValue('transformer', transformerId)
+    current.setValue('feeder', feederId)
+    current.setValue('substation', substationId)
+    current.setValue('area', areaId)
+
+    var lines = []
+    lines.push('Utility Maintenance request submitted through the Service Catalog.')
+    lines.push('Asset Type: ' + assetType)
+    lines.push('Selected Asset: ' + assetLabel)
+    lines.push('')
+    lines.push('Maintenance description:')
+    lines.push(val(producer.maintenance_description))
+
+    current.setValue('description', lines.join('\n'))
+})(current, producer)
+]]></script>
+        <secondary_owners/>
+        <short_description>Raise a maintenance request for a utility asset.</short_description>
+        <show_variable_help_on_load>false</show_variable_help_on_load>
+        <start_closed>false</start_closed>
+        <state/>
+        <sys_class_name>sc_cat_item_producer</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 17:06:15</sys_created_on>
+        <sys_id>8ffb3b143dfb4825bc71ab1dd92b3689</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC - Utility Maintenance</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sc_cat_item_producer_8ffb3b143dfb4825bc71ab1dd92b3689</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 17:06:15</sys_updated_on>
+        <table_name>x_2335532_field_0_ufs_request</table_name>
+        <taxonomy_topic/>
+        <template/>
+        <template_manager_roles/>
+        <type>item</type>
+        <use_sc_layout>true</use_sc_layout>
+        <vendor/>
+        <version>1</version>
+        <view/>
+        <visible_bundle>true</visible_bundle>
+        <visible_guide>true</visible_guide>
+        <visible_standalone>true</visible_standalone>
+        <workflow/>
+    </sc_cat_item_producer>
+    <sys_translated_text action="delete_multiple" query="documentkey=8ffb3b143dfb4825bc71ab1dd92b3689"/>
+    <fx_price action="delete_multiple" query="id=8ffb3b143dfb4825bc71ab1dd92b3689"/>
+    <fx_price action="INSERT_OR_UPDATE">
+        <amount>0</amount>
+        <currency display_value="USD">USD</currency>
+        <field>price</field>
+        <id>8ffb3b143dfb4825bc71ab1dd92b3689</id>
+        <parent/>
+        <reference_amount>0</reference_amount>
+        <reference_currency display_value="USD">USD</reference_currency>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 17:06:15</sys_created_on>
+        <sys_id>1f8c0316c3851750e5829d777d0131c4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 17:06:15</sys_updated_on>
+        <table>sc_cat_item_producer</table>
+        <type>calculated</type>
+    </fx_price>
+</record_update>

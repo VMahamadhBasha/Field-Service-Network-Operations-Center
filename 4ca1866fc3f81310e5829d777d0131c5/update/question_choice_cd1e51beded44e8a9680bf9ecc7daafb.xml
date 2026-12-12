@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="question_choice">
+    <question_choice action="INSERT_OR_UPDATE">
+        <inactive>false</inactive>
+        <order>4</order>
+        <published_ref/>
+        <question display_value="Connection Type">1957a078a59f4745bee9763c0e91a216</question>
+        <sys_class_name>question_choice</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 17:06:14</sys_created_on>
+        <sys_id>cd1e51beded44e8a9680bf9ecc7daafb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Industrial</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>question_choice_cd1e51beded44e8a9680bf9ecc7daafb</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 17:06:14</sys_updated_on>
+        <text>Industrial</text>
+        <value>industrial</value>
+    </question_choice>
+    <fx_price action="delete_multiple" query="id=cd1e51beded44e8a9680bf9ecc7daafb"/>
+</record_update>
