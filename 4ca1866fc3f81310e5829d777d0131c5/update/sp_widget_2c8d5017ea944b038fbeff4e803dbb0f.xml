@@ -1,0 +1,1347 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function ($scope, spUtil, $window, $timeout) {
+    var c = this;
+
+    c.uid = 'fsnoff' + $scope.$id;
+    c.loading = false;
+    c.busy = false;
+    c.alert = null;
+    c.modal = null;
+    c.pages = { page: 1, decided_page: 1, wo_page: 1 };
+
+    var VIEW_KEYS = { detail: 'detail', customer: 'customer', asset: 'asset', permit: 'permit' };
+
+    function showResult(r) {
+        if (r && r.message) {
+            c.alert = { type: r.success ? 'success' : 'error', message: r.message };
+        }
+    }
+
+    function applyData(d) {
+        c.data.authorized = d.authorized;
+        c.data.canAct = d.canAct;
+        c.data.summary = d.summary;
+        c.data.attention = d.attention;
+        c.data.decided = d.decided;
+        c.data.workOrders = d.workOrders;
+        c.data.permits = d.permits;
+        if (d.result) { showResult(d.result); }
+        if (d.attention) { c.pages.page = d.attention.page; }
+        if (d.decided) { c.pages.decided_page = d.decided.page; }
+        if (d.workOrders) { c.pages.wo_page = d.workOrders.page; }
+    }
+
+    if (c.data.result) { showResult(c.data.result); }
+
+    c.load = function () {
+        if (c.loading) { return; }
+        c.loading = true;
+        return c.server.get({
+            action: 'load',
+            page: c.pages.page,
+            decided_page: c.pages.decided_page,
+            wo_page: c.pages.wo_page
+        }).then(function (r) {
+            applyData(r.data);
+        }, function () {
+            c.alert = { type: 'error', message: 'Unable to reach the server. Please try again.' };
+        })['finally'](function () {
+            c.loading = false;
+        });
+    };
+
+    c.refresh = function () {
+        c.alert = null;
+        c.load();
+    };
+
+    c.goPage = function (key, list, p) {
+        if (!list || p < 1 || p > list.pages) { return; }
+        c.pages[key] = p;
+        c.load();
+    };
+
+    c.dismissAlert = function () { c.alert = null; };
+
+    function focusModal() {
+        $timeout(function () {
+            var el = $window.document.getElementById(c.uid + '-modal');
+            if (el) { el.focus(); }
+        }, 0);
+    }
+
+    c.view = function (action, sysId, title) {
+        if (c.busy || !VIEW_KEYS[action]) { return; }
+        c.busy = true;
+        c.modal = { type: action, title: title, loading: true, error: '', payload: null };
+        focusModal();
+        c.server.get({ action: action, sys_id: sysId }).then(function (r) {
+            var res = r.data.result || { success: false, message: 'Unexpected response.' };
+            if (!c.modal) { return; }
+            c.modal.loading = false;
+            if (res.success) {
+                c.modal.payload = r.data[VIEW_KEYS[action]];
+            } else {
+                c.modal.error = res.message;
+            }
+        }, function () {
+            if (c.modal) {
+                c.modal.loading = false;
+                c.modal.error = 'Unable to reach the server. Please try again.';
+            }
+        })['finally'](function () {
+            c.busy = false;
+        });
+    };
+
+    c.confirmDecision = function (row, approve) {
+        if (c.busy || !row.can_decide) { return; }
+        c.modal = {
+            type: approve ? 'approve' : 'reject',
+            title: (approve ? 'Accept Request ' : 'Reject Request ') + row.number,
+            row: row,
+            reason: '',
+            reasonError: '',
+            loading: false,
+            error: ''
+        };
+        focusModal();
+    };
+
+    c.submitDecision = function () {
+        if (c.busy || !c.modal || !c.modal.row) { return; }
+        var approve = c.modal.type === 'approve';
+        var reason = (c.modal.reason || '').replace(/^\s+|\s+$/g, '');
+        if (!approve && reason.length < 5) {
+            c.modal.reasonError = 'Please enter a rejection reason of at least 5 characters.';
+            return;
+        }
+        c.modal.reasonError = '';
+        c.busy = true;
+        c.server.get({
+            action: approve ? 'approve' : 'reject',
+            sys_id: c.modal.row.sys_id,
+            reason: reason
+        }).then(function (r) {
+            var res = r.data.result || { success: false, message: 'Unexpected response.' };
+            c.modal = null;
+            showResult(res);
+            c.busy = false;
+            c.load();
+        }, function () {
+            c.busy = false;
+            if (c.modal) { c.modal.error = 'Unable to reach the server. Please try again.'; }
+        });
+    };
+
+    c.closeModal = function () {
+        if (c.busy && c.modal && (c.modal.type === 'approve' || c.modal.type === 'reject')) { return; }
+        c.modal = null;
+    };
+
+    c.onModalKey = function (e) {
+        if (e && (e.keyCode === 27 || e.key === 'Escape')) { c.closeModal(); }
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ==========================================================================
+   FSNOC v2 shared design vocabulary (.fsn-*)
+   Duplicated verbatim in every fsnoc_v2_* widget so each widget is
+   self-contained. Keep all copies in sync when editing.
+   ========================================================================== */
+$fsn-navy: #102B46;
+$fsn-blue: #1769AA;
+$fsn-blue2: #2878B5;
+$fsn-teal: #0F766E;
+$fsn-bg: #F4F7FB;
+$fsn-card: #FFFFFF;
+$fsn-text: #26384A;
+$fsn-muted: #718096;
+/* #718096 is ~4.0:1 on white; small muted text uses a darker step of the
+   same hue to keep WCAG AA 4.5:1. #718096 is still used for borders/icons. */
+$fsn-muted-text: #5A6A7E;
+$fsn-border: #DCE4ED;
+$fsn-success: #237A45;
+$fsn-warning: #D99A24;
+$fsn-error: #B42318;
+
+.fsn-root {
+  color: $fsn-text;
+  background-color: $fsn-bg;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.fsn-root * {
+  box-sizing: border-box;
+}
+
+.fsn-root.fsn-flush {
+  padding: 0;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+/* ---------- focus ---------- */
+.fsn-root a:focus-visible,
+.fsn-root button:focus-visible,
+.fsn-root input:focus-visible,
+.fsn-root select:focus-visible,
+.fsn-root textarea:focus-visible,
+.fsn-root [tabindex]:focus-visible {
+  outline: 3px solid $fsn-blue2;
+  outline-offset: 2px;
+}
+
+/* ---------- typography ---------- */
+.fsn-root .fsn-h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: $fsn-navy;
+  margin: 0 0 8px;
+}
+
+.fsn-root .fsn-h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: $fsn-navy;
+  margin: 0 0 12px;
+}
+
+.fsn-root .fsn-h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: $fsn-navy;
+  margin: 16px 0 8px;
+}
+
+.fsn-root .fsn-muted {
+  color: $fsn-muted-text;
+}
+
+.fsn-root .fsn-help {
+  color: $fsn-muted-text;
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+/* ---------- cards &amp; grid ---------- */
+.fsn-root .fsn-card {
+  background-color: $fsn-card;
+  border: 1px solid $fsn-border;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(16, 43, 70, 0.08);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.fsn-root .fsn-card-head .fsn-h2 {
+  margin: 0;
+}
+
+.fsn-root .fsn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-grid-wide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-stat {
+  background-color: $fsn-card;
+  border: 1px solid $fsn-border;
+  border-top: 4px solid $fsn-blue;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(16, 43, 70, 0.08);
+  padding: 16px;
+}
+
+.fsn-root .fsn-stat-warning { border-top-color: $fsn-warning; }
+.fsn-root .fsn-stat-success { border-top-color: $fsn-success; }
+.fsn-root .fsn-stat-error { border-top-color: $fsn-error; }
+.fsn-root .fsn-stat-teal { border-top-color: $fsn-teal; }
+.fsn-root .fsn-stat-navy { border-top-color: $fsn-navy; }
+
+.fsn-root .fsn-stat-label {
+  display: block;
+  color: $fsn-muted-text;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fsn-root .fsn-stat-value {
+  display: block;
+  color: $fsn-navy;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* ---------- buttons ---------- */
+.fsn-root .fsn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fsn-root .fsn-btn {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid $fsn-blue;
+  background-color: $fsn-blue;
+  color: #FFFFFF;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fsn-root .fsn-btn:hover,
+.fsn-root .fsn-btn:focus {
+  background-color: $fsn-navy;
+  border-color: $fsn-navy;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.fsn-root .fsn-btn-secondary {
+  background-color: #FFFFFF;
+  color: $fsn-blue;
+  border-color: $fsn-blue;
+}
+
+.fsn-root .fsn-btn-secondary:hover,
+.fsn-root .fsn-btn-secondary:focus {
+  background-color: $fsn-bg;
+  color: $fsn-navy;
+  border-color: $fsn-navy;
+}
+
+.fsn-root .fsn-btn-teal { background-color: $fsn-teal; border-color: $fsn-teal; }
+.fsn-root .fsn-btn-success { background-color: $fsn-success; border-color: $fsn-success; }
+.fsn-root .fsn-btn-danger { background-color: $fsn-error; border-color: $fsn-error; }
+
+.fsn-root .fsn-btn-sm {
+  font-size: 13px;
+  padding: 4px 10px;
+  margin: 2px 4px 2px 0;
+}
+
+.fsn-root .fsn-btn[disabled],
+.fsn-root .fsn-btn[disabled]:hover,
+.fsn-root .fsn-btn[disabled]:focus {
+  background-color: $fsn-border;
+  border-color: $fsn-border;
+  color: $fsn-text;
+  cursor: not-allowed;
+}
+
+/* ---------- tables ---------- */
+.fsn-root .fsn-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.fsn-root .fsn-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  background-color: $fsn-card;
+}
+
+.fsn-root .fsn-table th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: $fsn-navy;
+  background-color: $fsn-bg;
+  border-bottom: 2px solid $fsn-border;
+  padding: 10px 8px;
+  white-space: nowrap;
+}
+
+.fsn-root .fsn-table td {
+  border-bottom: 1px solid $fsn-border;
+  padding: 10px 8px;
+  vertical-align: top;
+}
+
+.fsn-root .fsn-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ---------- badges ---------- */
+.fsn-root .fsn-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 3px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+  background-color: $fsn-border;
+  color: $fsn-text;
+}
+
+.fsn-root .fsn-badge-warning { background-color: $fsn-warning; color: $fsn-text; }
+.fsn-root .fsn-badge-success { background-color: $fsn-success; color: #FFFFFF; }
+.fsn-root .fsn-badge-error { background-color: $fsn-error; color: #FFFFFF; }
+.fsn-root .fsn-badge-blue { background-color: $fsn-blue; color: #FFFFFF; }
+.fsn-root .fsn-badge-neutral { background-color: $fsn-border; color: $fsn-text; }
+
+/* ---------- alerts / states ---------- */
+.fsn-root .fsn-alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid $fsn-border;
+  border-left: 4px solid $fsn-blue;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-alert-success { border-left-color: $fsn-success; }
+.fsn-root .fsn-alert-error { border-left-color: $fsn-error; }
+.fsn-root .fsn-alert-info { border-left-color: $fsn-blue; }
+.fsn-root .fsn-alert-warning { border-left-color: $fsn-warning; }
+
+.fsn-root .fsn-alert-close {
+  background-color: transparent;
+  border: 1px solid $fsn-border;
+  border-radius: 6px;
+  color: $fsn-text;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.fsn-root .fsn-empty {
+  text-align: center;
+  color: $fsn-muted-text;
+  padding: 20px 8px;
+  margin: 0;
+}
+
+.fsn-root .fsn-note {
+  color: $fsn-muted-text;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.fsn-root .fsn-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $fsn-muted-text;
+  font-weight: 600;
+  padding: 8px 0;
+}
+
+.fsn-root .fsn-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid $fsn-border;
+  border-top-color: $fsn-blue;
+  border-radius: 50%;
+  animation: fsn-spin 0.8s linear infinite;
+}
+
+@keyframes fsn-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fsn-root .fsn-spinner { animation-duration: 2.4s; }
+}
+
+.fsn-root .fsn-denied {
+  text-align: center;
+  border-top: 4px solid $fsn-error;
+}
+
+/* ---------- definition list / stepper ---------- */
+.fsn-root .fsn-dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.fsn-root .fsn-dl dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: $fsn-muted-text;
+}
+
+.fsn-root .fsn-dl dd {
+  margin: 2px 0 0;
+  word-break: break-word;
+}
+
+.fsn-root .fsn-stepper {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.fsn-root .fsn-step {
+  border: 1px solid $fsn-border;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background-color: #FFFFFF;
+  font-size: 13px;
+}
+
+.fsn-root .fsn-step-done { border-color: $fsn-success; color: $fsn-success; font-weight: 600; }
+.fsn-root .fsn-step-current { background-color: $fsn-blue; border-color: $fsn-blue; color: #FFFFFF; font-weight: 700; }
+.fsn-root .fsn-step-error { background-color: $fsn-error; border-color: $fsn-error; color: #FFFFFF; font-weight: 700; }
+.fsn-root .fsn-step-na { color: $fsn-muted-text; border-style: dashed; }
+
+/* ---------- forms ---------- */
+.fsn-root .fsn-field {
+  margin-bottom: 12px;
+}
+
+.fsn-root .fsn-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.fsn-root .fsn-input,
+.fsn-root .fsn-textarea,
+.fsn-root .fsn-select {
+  width: 100%;
+  border: 1px solid $fsn-muted;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: $fsn-text;
+  background-color: #FFFFFF;
+}
+
+.fsn-root .fsn-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.fsn-root .fsn-error-text {
+  color: $fsn-error;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+/* ---------- modal ---------- */
+.fsn-root .fsn-modal-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1050;
+  background-color: rgba(16, 43, 70, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.fsn-root .fsn-modal {
+  background-color: #FFFFFF;
+  color: $fsn-text;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(16, 43, 70, 0.25);
+}
+
+.fsn-root .fsn-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  border-bottom: 1px solid $fsn-border;
+}
+
+.fsn-root .fsn-modal-header .fsn-h2 {
+  margin: 0;
+}
+
+.fsn-root .fsn-modal-body {
+  padding: 16px 20px;
+}
+
+.fsn-root .fsn-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid $fsn-border;
+}
+
+.fsn-root .fsn-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fsn-root .fsn-list li {
+  border-bottom: 1px solid $fsn-border;
+  padding: 8px 0;
+}
+
+/* ---------- header / footer chrome ---------- */
+.fsn-root .fsn-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: $fsn-navy;
+  color: #FFFFFF;
+  padding: 14px 20px;
+  border-radius: 10px 10px 0 0;
+}
+
+.fsn-root .fsn-brand {
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fsn-root .fsn-brand:hover,
+.fsn-root .fsn-brand:focus {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.fsn-root .fsn-topnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.fsn-root .fsn-toplink {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.fsn-root .fsn-toplink:hover,
+.fsn-root .fsn-toplink:focus {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.fsn-root .fsn-topbar a:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.fsn-root .fsn-titlebar {
+  background-color: $fsn-card;
+  border: 1px solid $fsn-border;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-titlebar .fsn-h1 {
+  margin: 0;
+}
+
+.fsn-root .fsn-titlebar p {
+  margin: 4px 0 0;
+}
+
+.fsn-root .fsn-footer {
+  background-color: $fsn-navy;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.fsn-root .fsn-footer a {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.fsn-root .fsn-footer a:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.fsn-root .fsn-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.fsn-root .fsn-footer h2 {
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.fsn-root .fsn-footer p {
+  margin: 0 0 4px;
+}
+
+.fsn-root .fsn-copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  margin-top: 16px;
+  padding-top: 12px;
+  font-size: 13px;
+}
+
+.fsn-root .fsn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .fsn-root { padding: 10px; }
+  .fsn-root .fsn-card { padding: 14px; }
+  .fsn-root .fsn-stat-value { font-size: 22px; }
+  .fsn-root .fsn-topbar { padding: 12px 14px; }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Head Officer dashboard: requests requiring attention, approval decisions, work orders and permits.</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>fsnoc_v2_officer</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>FSNOC v2 Head Officer Dashboard</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+    var T_REQ = 'x_2335532_field_0_ufs_request';
+    var T_PERMIT = 'x_2335532_field_0_ufs_permit';
+    var T_CONN = 'x_2335532_field_0_ufs_svc_conn';
+    var T_XFRMR = 'x_2335532_field_0_ufs_xfrmr';
+    var T_FEEDER = 'x_2335532_field_0_ufs_feeder';
+    var T_SUBSTN = 'x_2335532_field_0_ufs_substn';
+    var R_HO = 'x_2335532_field_0.ufs_head_officer';
+    var R_ADMIN = 'x_2335532_field_0.ufs_admin';
+    var PAGE_SIZE = 20;
+    var EMPTY = '\u2014';
+
+    var STATE_CLASS = {
+        '1': 'fsn-badge-warning', '2': 'fsn-badge-warning', '3': 'fsn-badge-warning', '4': 'fsn-badge-warning',
+        '5': 'fsn-badge-success', '6': 'fsn-badge-error', '7': 'fsn-badge-blue', '8': 'fsn-badge-blue',
+        '9': 'fsn-badge-success', '10': 'fsn-badge-success'
+    };
+    var PERMIT_CLASS = {
+        '1': 'fsn-badge-neutral', '2': 'fsn-badge-warning', '3': 'fsn-badge-warning', '4': 'fsn-badge-success',
+        '5': 'fsn-badge-error', '6': 'fsn-badge-blue', '7': 'fsn-badge-success', '8': 'fsn-badge-success'
+    };
+
+    data.authorized = false;
+    data.result = null;
+
+    /* 1. Role check first */
+    if (!(gs.hasRole(R_HO) || gs.hasRole(R_ADMIN))) {
+        data.authorized = false;
+        return;
+    }
+    data.authorized = true;
+    var me = gs.getUserID();
+
+    function str(v) {
+        return (v === null || v === undefined) ? '' : String(v);
+    }
+    function trim(v) {
+        return str(v).replace(/^\s+|\s+$/g, '');
+    }
+    function isSysId(v) {
+        return /^[0-9a-f]{32}$/.test(str(v));
+    }
+    function dv(gr, f) {
+        var v = gr.getDisplayValue(f);
+        return (v === null || v === undefined || String(v) === '') ? EMPTY : String(v);
+    }
+    function toPage(v) {
+        var n = parseInt(v, 10);
+        return (isNaN(n) || n < 1) ? 1 : n;
+    }
+    function res(ok, msg) {
+        return { success: ok, message: msg };
+    }
+    /* Explicit (non-admin-override) role holding: platform/app admins without the
+       head officer role are read-only on this dashboard. */
+    function holdsRole(userId, roleName) {
+        var r = new GlideRecord('sys_user_has_role');
+        r.addQuery('user', userId);
+        r.addQuery('role.name', roleName);
+        r.addQuery('state', 'active');
+        r.setLimit(1);
+        r.query();
+        return r.hasNext();
+    }
+    var canAct = holdsRole(me, R_HO);
+    data.canAct = canAct;
+
+    function countWhere(applyFn) {
+        var ga = new GlideAggregate(T_REQ);
+        applyFn(ga);
+        ga.addAggregate('COUNT');
+        ga.query();
+        return ga.next() ? (parseInt(ga.getAggregate('COUNT'), 10) || 0) : 0;
+    }
+    function fAttention(gr) { gr.addQuery('state', 'IN', '1,2,3,4'); }
+    function fDecided(gr) { gr.addQuery('state', 'IN', '5,6'); }
+    function fActiveWo(gr) { gr.addNotNullQuery('assignment_group'); gr.addQuery('state', 'IN', '7,8'); }
+
+    function loadSummary() {
+        var s = { pendingAcceptance: 0, accepted: 0, rejected: 0, activeWo: 0 };
+        var ga = new GlideAggregate(T_REQ);
+        ga.addQuery('state', 'IN', '4,5,6');
+        ga.addAggregate('COUNT');
+        ga.groupBy('state');
+        ga.query();
+        while (ga.next()) {
+            var st = str(ga.getValue('state'));
+            var n = parseInt(ga.getAggregate('COUNT'), 10) || 0;
+            if (st === '4') { s.pendingAcceptance = n; }
+            else if (st === '5') { s.accepted = n; }
+            else if (st === '6') { s.rejected = n; }
+        }
+        s.activeWo = countWhere(fActiveWo);
+        return s;
+    }
+
+    function pendingApprovalMap(ids) {
+        var map = {};
+        if (!ids.length) { return map; }
+        var ap = new GlideRecord('sysapproval_approver');
+        var q = ap.addQuery('sysapproval', 'IN', ids.join(','));
+        q.addOrCondition('document_id', 'IN', ids.join(','));
+        ap.addQuery('approver', me);
+        ap.addQuery('state', 'requested');
+        ap.query();
+        while (ap.next()) {
+            var a = str(ap.getValue('sysapproval'));
+            var b = str(ap.getValue('document_id'));
+            if (a) { map[a] = true; }
+            if (b) { map[b] = true; }
+        }
+        return map;
+    }
+
+    function loadRequests(applyFn, page, withDecision) {
+        var total = countWhere(applyFn);
+        var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (page > pages) { page = pages; }
+        var rows = [];
+        var ids = [];
+        var gr = new GlideRecordSecure(T_REQ);
+        applyFn(gr);
+        gr.orderByDesc('sys_created_on');
+        gr.chooseWindow((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+        gr.query();
+        while (gr.next()) {
+            var st = str(gr.getValue('state'));
+            ids.push(gr.getUniqueValue());
+            rows.push({
+                sys_id: gr.getUniqueValue(),
+                number: dv(gr, 'number'),
+                category: dv(gr, 'request_category'),
+                subtype: dv(gr, 'request_subtype'),
+                area: dv(gr, 'area'),
+                substation: dv(gr, 'substation'),
+                priority: dv(gr, 'priority'),
+                state: dv(gr, 'state'),
+                stateValue: st,
+                stateClass: STATE_CLASS[st] || 'fsn-badge-neutral',
+                created: dv(gr, 'sys_created_on'),
+                assignmentGroup: dv(gr, 'assignment_group'),
+                assignedTo: dv(gr, 'assigned_to'),
+                can_decide: false
+            });
+        }
+        if (withDecision) {
+            var map = pendingApprovalMap(ids);
+            for (var i = 0; i < rows.length; i++) {
+                rows[i].can_decide = !!(canAct && rows[i].stateValue === '4' && map[rows[i].sys_id]);
+            }
+        }
+        return { rows: rows, total: total, page: page, pages: pages };
+    }
+
+    function loadPermits() {
+        var rows = [];
+        var gr = new GlideRecordSecure(T_PERMIT);
+        gr.orderByDesc('sys_created_on');
+        gr.setLimit(20);
+        gr.query();
+        while (gr.next()) {
+            var st = str(gr.getValue('state'));
+            rows.push({
+                sys_id: gr.getUniqueValue(),
+                number: dv(gr, 'number'),
+                request: dv(gr, 'ufs_request'),
+                substation: dv(gr, 'substation'),
+                state: dv(gr, 'state'),
+                stateClass: PERMIT_CLASS[st] || 'fsn-badge-neutral',
+                start: dv(gr, 'allocated_start_time'),
+                end: dv(gr, 'allocated_end_time')
+            });
+        }
+        return rows;
+    }
+
+    /* Step 1 of every action: valid id + record exists (and readable). */
+    function getRequest(sysId) {
+        if (!isSysId(sysId)) { return null; }
+        var gr = new GlideRecordSecure(T_REQ);
+        if (!gr.get(str(sysId))) { return null; }
+        return gr;
+    }
+
+    function fieldsOf(gr, defs) {
+        var out = [];
+        for (var i = 0; i < defs.length; i++) {
+            out.push({ label: defs[i][1], value: dv(gr, defs[i][0]) });
+        }
+        return out;
+    }
+
+    function actDetail(sysId) {
+        var gr = getRequest(sysId);
+        if (!gr) { data.result = res(false, 'Request not found or you do not have access to it.'); return; }
+        data.detail = {
+            number: dv(gr, 'number'),
+            fields: fieldsOf(gr, [
+                ['number', 'Number'], ['request_category', 'Category'], ['request_subtype', 'Subtype'],
+                ['description', 'Description'], ['state', 'State'], ['priority', 'Priority'],
+                ['area', 'Area'], ['street', 'Street'], ['door_number', 'Door Number'],
+                ['transformer', 'Transformer'], ['feeder', 'Feeder'], ['substation', 'Substation'],
+                ['assignment_group', 'Assignment Group'], ['assigned_to', 'Assigned To'],
+                ['sys_created_on', 'Created'], ['sys_updated_on', 'Updated']
+            ])
+        };
+        data.result = res(true, '');
+    }
+
+    function actCustomer(sysId) {
+        var gr = getRequest(sysId);
+        if (!gr) { data.result = res(false, 'Request not found or you do not have access to it.'); return; }
+        data.customer = { number: dv(gr, 'number'), linked: false, fields: [] };
+        var connId = str(gr.getValue('service_connection'));
+        if (isSysId(connId)) {
+            var sc = new GlideRecordSecure(T_CONN);
+            if (sc.get(connId)) {
+                data.customer.linked = true;
+                data.customer.fields = fieldsOf(sc, [
+                    ['number', 'Number'], ['service_number', 'Service Number'], ['contact_name', 'Contact Name'],
+                    ['contact_phone', 'Contact Phone'], ['connection_type', 'Connection Type'],
+                    ['connection_status', 'Connection Status'], ['meter_number', 'Meter Number'],
+                    ['door_number', 'Door Number']
+                ]);
+            }
+        }
+        data.result = res(true, '');
+    }
+
+    function assetBlock(table, id, title, defs) {
+        var block = { title: title, found: false, fields: [] };
+        if (isSysId(id)) {
+            var a = new GlideRecordSecure(table);
+            if (a.get(id)) {
+                block.found = true;
+                block.fields = fieldsOf(a, defs);
+            }
+        }
+        return block;
+    }
+
+    function actAsset(sysId) {
+        var gr = getRequest(sysId);
+        if (!gr) { data.result = res(false, 'Request not found or you do not have access to it.'); return; }
+        data.asset = {
+            number: dv(gr, 'number'),
+            blocks: [
+                assetBlock(T_XFRMR, str(gr.getValue('transformer')), 'Transformer', [
+                    ['name', 'Name'], ['number', 'Number'], ['status', 'Status'], ['capacity_kva', 'Capacity (kVA)'], ['phase_type', 'Phase Type']
+                ]),
+                assetBlock(T_FEEDER, str(gr.getValue('feeder')), 'Feeder', [
+                    ['name', 'Name'], ['number', 'Number'], ['status', 'Status'], ['voltage_kv', 'Voltage (kV)'], ['length_km', 'Length (km)']
+                ]),
+                assetBlock(T_SUBSTN, str(gr.getValue('substation')), 'Substation', [
+                    ['name', 'Name'], ['number', 'Number'], ['status', 'Status'], ['capacity_mva', 'Capacity (MVA)'], ['voltage_kv', 'Voltage (kV)']
+                ])
+            ]
+        };
+        data.result = res(true, '');
+    }
+
+    function actPermit(sysId) {
+        if (!isSysId(sysId)) { data.result = res(false, 'Invalid work permit id.'); return; }
+        var p = new GlideRecordSecure(T_PERMIT);
+        if (!p.get(str(sysId))) { data.result = res(false, 'Work permit not found or you do not have access to it.'); return; }
+        data.permit = {
+            number: dv(p, 'number'),
+            fields: fieldsOf(p, [
+                ['number', 'Number'], ['ufs_request', 'Related Request'], ['substation', 'Substation'], ['state', 'State'],
+                ['allocated_start_time', 'Allocated Start'], ['allocated_end_time', 'Allocated End'],
+                ['approved_by', 'Approved By'], ['approval_date', 'Approval Date'], ['approval_notes', 'Approval Notes'],
+                ['safety_precautions', 'Safety Precautions']
+            ])
+        };
+        data.result = res(true, '');
+    }
+
+    function actDecide(sysId, approve, reason) {
+        /* 1. id + existence */
+        var gr = getRequest(sysId);
+        if (!gr) { data.result = res(false, 'Request not found or you do not have access to it.'); return; }
+        /* 2. role + access (only explicit head officers may act; admins are read-only) */
+        if (!canAct) { data.result = res(false, 'Only Head Officers can accept or reject requests.'); return; }
+        /* 3. state + inputs */
+        if (str(gr.getValue('state')) !== '4') {
+            data.result = res(false, 'Request ' + dv(gr, 'number') + ' is no longer pending acceptance.');
+            return;
+        }
+        var text = trim(reason);
+        if (!approve && text.length < 5) {
+            data.result = res(false, 'A rejection reason of at least 5 characters is required.');
+            return;
+        }
+        if (text.length > 4000) { text = text.substring(0, 4000); }
+        var ap = new GlideRecord('sysapproval_approver');
+        var q = ap.addQuery('sysapproval', gr.getUniqueValue());
+        q.addOrCondition('document_id', gr.getUniqueValue());
+        ap.addQuery('approver', me);
+        ap.addQuery('state', 'requested');
+        ap.setLimit(1);
+        ap.query();
+        if (!ap.next()) {
+            data.result = res(false, 'No pending approval assigned to you for ' + dv(gr, 'number') + '.');
+            return;
+        }
+        /* 4. operation: the existing "Ask For Approval" flow owns the request state change. */
+        ap.setValue('state', approve ? 'approved' : 'rejected');
+        ap.comments = approve ? 'Accepted via FSNOC Head Officer Dashboard' : text;
+        var ok = ap.update();
+        if (!ok) {
+            data.result = res(false, 'The approval could not be updated. Please try again or contact an administrator.');
+            return;
+        }
+        data.result = res(true, 'Request ' + dv(gr, 'number') + (approve ? ' accepted.' : ' rejected.') +
+            ' The request status will update once the approval flow processes the decision.');
+    }
+
+    var action = (input && input.action) ? str(input.action) : 'load';
+
+    try {
+        if (action === 'detail') { actDetail(input.sys_id); return; }
+        if (action === 'customer') { actCustomer(input.sys_id); return; }
+        if (action === 'asset') { actAsset(input.sys_id); return; }
+        if (action === 'permit') { actPermit(input.sys_id); return; }
+        if (action === 'approve') { actDecide(input.sys_id, true, ''); return; }
+        if (action === 'reject') { actDecide(input.sys_id, false, input.reason); return; }
+        if (action !== 'load') { data.result = res(false, 'Unknown action.'); return; }
+
+        data.summary = loadSummary();
+        data.attention = loadRequests(fAttention, toPage(input && input.page), true);
+        data.decided = loadRequests(fDecided, toPage(input && input.decided_page), false);
+        data.workOrders = loadRequests(fActiveWo, toPage(input && input.wo_page), false);
+        data.permits = loadPermits();
+    } catch (e) {
+        gs.error('fsnoc_v2_officer: ' + e);
+        data.result = res(false, 'Something went wrong while processing your request. Please try again later.');
+    }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 09:54:06</sys_created_on>
+        <sys_id>2c8d5017ea944b038fbeff4e803dbb0f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC v2 Head Officer Dashboard</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_2c8d5017ea944b038fbeff4e803dbb0f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 09:54:06</sys_updated_on>
+        <template><![CDATA[<div class="fsn-root">
+  <div ng-if="!c.data.authorized" class="fsn-card fsn-denied" role="alert">
+    <h2 class="fsn-h2">Access restricted</h2>
+    <p class="fsn-muted">You need the FSNOC Head Officer role to view this dashboard.</p>
+  </div>
+
+  <div ng-if="c.data.authorized">
+    <div ng-if="c.alert" class="fsn-alert" ng-class="'fsn-alert-' + c.alert.type" role="alert">
+      <span>{{c.alert.message}}</span>
+      <button type="button" class="fsn-alert-close" ng-click="c.dismissAlert()" aria-label="Dismiss message">Close</button>
+    </div>
+    <div ng-if="!c.data.canAct" class="fsn-alert fsn-alert-info" role="alert">
+      <span>Read-only view: only Head Officers can accept or reject requests.</span>
+    </div>
+
+    <div class="fsn-card-head">
+      <div ng-if="c.loading" class="fsn-loading" role="status" aria-live="polite"><span class="fsn-spinner" aria-hidden="true"></span><span>Loading&hellip;</span></div>
+      <span ng-if="!c.loading"></span>
+      <button type="button" class="fsn-btn fsn-btn-secondary" ng-click="c.refresh()" ng-disabled="c.loading">Refresh</button>
+    </div>
+
+    <section aria-label="Head officer summary" class="fsn-grid">
+      <div class="fsn-stat fsn-stat-warning"><span class="fsn-stat-label">Pending Acceptance</span><span class="fsn-stat-value">{{c.data.summary.pendingAcceptance || 0}}</span></div>
+      <div class="fsn-stat fsn-stat-success"><span class="fsn-stat-label">Accepted</span><span class="fsn-stat-value">{{c.data.summary.accepted || 0}}</span></div>
+      <div class="fsn-stat fsn-stat-error"><span class="fsn-stat-label">Rejected</span><span class="fsn-stat-value">{{c.data.summary.rejected || 0}}</span></div>
+      <div class="fsn-stat"><span class="fsn-stat-label">Active Work Orders</span><span class="fsn-stat-value">{{c.data.summary.activeWo || 0}}</span></div>
+    </section>
+
+    <!-- Requests Requiring Attention -->
+    <section class="fsn-card" aria-labelledby="{{c.uid}}-att">
+      <div class="fsn-card-head">
+        <h2 class="fsn-h2" id="{{c.uid}}-att">Requests Requiring Attention</h2>
+        <span class="fsn-muted">{{c.data.attention.total || 0}} total</span>
+      </div>
+      <p class="fsn-empty" ng-if="!c.data.attention.rows.length">No requests currently require attention.</p>
+      <div class="fsn-table-wrap" ng-if="c.data.attention.rows.length">
+        <table class="fsn-table">
+          <caption class="fsn-sr-only">Requests requiring attention</caption>
+          <thead><tr>
+            <th scope="col">Number</th><th scope="col">Category</th><th scope="col">Subtype</th><th scope="col">Area</th>
+            <th scope="col">Substation</th><th scope="col">Priority</th><th scope="col">State</th><th scope="col">Created</th><th scope="col">Action</th>
+          </tr></thead>
+          <tbody>
+            <tr ng-repeat="r in c.data.attention.rows track by r.sys_id">
+              <td>{{r.number}}</td><td>{{r.category}}</td><td>{{r.subtype}}</td><td>{{r.area}}</td>
+              <td>{{r.substation}}</td><td>{{r.priority}}</td>
+              <td><span class="fsn-badge" ng-class="r.stateClass">{{r.state}}</span></td>
+              <td>{{r.created}}</td>
+              <td>
+                <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-success" ng-if="r.can_decide" ng-click="c.confirmDecision(r, true)" ng-disabled="c.busy">Accept</button>
+                <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-danger" ng-if="r.can_decide" ng-click="c.confirmDecision(r, false)" ng-disabled="c.busy">Reject</button>
+                <span class="fsn-note" ng-if="!r.can_decide">No pending approval assigned to you</span><br ng-if="!r.can_decide">
+                <button type="button" class="fsn-btn fsn-btn-sm" ng-click="c.view('detail', r.sys_id, 'Request ' + r.number)" ng-disabled="c.busy">View Request</button>
+                <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.view('customer', r.sys_id, 'Customer for ' + r.number)" ng-disabled="c.busy">View Customer</button>
+                <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.view('asset', r.sys_id, 'Assets for ' + r.number)" ng-disabled="c.busy">View Asset</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fsn-pager" ng-if="c.data.attention.pages > 1">
+        <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.goPage('page', c.data.attention, c.data.attention.page - 1)" ng-disabled="c.loading || c.data.attention.page <= 1">Previous</button>
+        <span>Page {{c.data.attention.page}} of {{c.data.attention.pages}}</span>
+        <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.goPage('page', c.data.attention, c.data.attention.page + 1)" ng-disabled="c.loading || c.data.attention.page >= c.data.attention.pages">Next</button>
+      </div>
+    </section>
+
+    <!-- Accepted / Rejected -->
+    <section class="fsn-card" aria-labelledby="{{c.uid}}-dec">
+      <div class="fsn-card-head">
+        <h2 class="fsn-h2" id="{{c.uid}}-dec">Accepted / Rejected Requests</h2>
+        <span class="fsn-muted">{{c.data.decided.total || 0}} total</span>
+      </div>
+      <p class="fsn-empty" ng-if="!c.data.decided.rows.length">No accepted or rejected requests.</p>
+      <div class="fsn-table-wrap" ng-if="c.data.decided.rows.length">
+        <table class="fsn-table">
+          <caption class="fsn-sr-only">Accepted and rejected requests</caption>
+          <thead><tr>
+            <th scope="col">Number</th><th scope="col">Category</th><th scope="col">Subtype</th><th scope="col">Area</th>
+            <th scope="col">Substation</th><th scope="col">Priority</th><th scope="col">State</th><th scope="col">Created</th><th scope="col">Action</th>
+          </tr></thead>
+          <tbody>
+            <tr ng-repeat="r in c.data.decided.rows track by r.sys_id">
+              <td>{{r.number}}</td><td>{{r.category}}</td><td>{{r.subtype}}</td><td>{{r.area}}</td>
+              <td>{{r.substation}}</td><td>{{r.priority}}</td>
+              <td><span class="fsn-badge" ng-class="r.stateClass">{{r.state}}</span></td>
+              <td>{{r.created}}</td>
+              <td>
+                <button type="button" class="fsn-btn fsn-btn-sm" ng-click="c.view('detail', r.sys_id, 'Request ' + r.number)" ng-disabled="c.busy">View Request</button>
+                <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.view('customer', r.sys_id, 'Customer for ' + r.number)" ng-disabled="c.busy">View Customer</button>
+                <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.view('asset', r.sys_id, 'Assets for ' + r.number)" ng-disabled="c.busy">View Asset</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fsn-pager" ng-if="c.data.decided.pages > 1">
+        <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.goPage('decided_page', c.data.decided, c.data.decided.page - 1)" ng-disabled="c.loading || c.data.decided.page <= 1">Previous</button>
+        <span>Page {{c.data.decided.page}} of {{c.data.decided.pages}}</span>
+        <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.goPage('decided_page', c.data.decided, c.data.decided.page + 1)" ng-disabled="c.loading || c.data.decided.page >= c.data.decided.pages">Next</button>
+      </div>
+    </section>
+
+    <!-- Active Work Orders -->
+    <section class="fsn-card" aria-labelledby="{{c.uid}}-wo">
+      <div class="fsn-card-head">
+        <h2 class="fsn-h2" id="{{c.uid}}-wo">Active Work Orders</h2>
+        <span class="fsn-muted">{{c.data.workOrders.total || 0}} total</span>
+      </div>
+      <p class="fsn-empty" ng-if="!c.data.workOrders.rows.length">No active work orders.</p>
+      <div class="fsn-table-wrap" ng-if="c.data.workOrders.rows.length">
+        <table class="fsn-table">
+          <caption class="fsn-sr-only">Active work orders</caption>
+          <thead><tr>
+            <th scope="col">Number</th><th scope="col">Category</th><th scope="col">Subtype</th><th scope="col">Area</th>
+            <th scope="col">Substation</th><th scope="col">Priority</th><th scope="col">State</th><th scope="col">Created</th><th scope="col">Action</th>
+          </tr></thead>
+          <tbody>
+            <tr ng-repeat="r in c.data.workOrders.rows track by r.sys_id">
+              <td>{{r.number}}</td><td>{{r.category}}</td><td>{{r.subtype}}</td><td>{{r.area}}</td>
+              <td>{{r.substation}}</td><td>{{r.priority}}</td>
+              <td><span class="fsn-badge" ng-class="r.stateClass">{{r.state}}</span></td>
+              <td>{{r.created}}</td>
+              <td>
+                <button type="button" class="fsn-btn fsn-btn-sm" ng-click="c.view('detail', r.sys_id, 'Work Order ' + r.number)" ng-disabled="c.busy">View Work Order</button>
+                <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.view('asset', r.sys_id, 'Assets for ' + r.number)" ng-disabled="c.busy">View Asset</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fsn-pager" ng-if="c.data.workOrders.pages > 1">
+        <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.goPage('wo_page', c.data.workOrders, c.data.workOrders.page - 1)" ng-disabled="c.loading || c.data.workOrders.page <= 1">Previous</button>
+        <span>Page {{c.data.workOrders.page}} of {{c.data.workOrders.pages}}</span>
+        <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.goPage('wo_page', c.data.workOrders, c.data.workOrders.page + 1)" ng-disabled="c.loading || c.data.workOrders.page >= c.data.workOrders.pages">Next</button>
+      </div>
+    </section>
+
+    <!-- Work Permits -->
+    <section class="fsn-card" aria-labelledby="{{c.uid}}-wp">
+      <div class="fsn-card-head">
+        <h2 class="fsn-h2" id="{{c.uid}}-wp">Work Permits (recent 20)</h2>
+      </div>
+      <p class="fsn-empty" ng-if="!c.data.permits.length">No work permits found.</p>
+      <div class="fsn-table-wrap" ng-if="c.data.permits.length">
+        <table class="fsn-table">
+          <caption class="fsn-sr-only">Recent work permits</caption>
+          <thead><tr>
+            <th scope="col">Number</th><th scope="col">Related Request</th><th scope="col">Substation</th><th scope="col">State</th>
+            <th scope="col">Allocated Start</th><th scope="col">Allocated End</th><th scope="col">Action</th>
+          </tr></thead>
+          <tbody>
+            <tr ng-repeat="p in c.data.permits track by p.sys_id">
+              <td>{{p.number}}</td><td>{{p.request}}</td><td>{{p.substation}}</td>
+              <td><span class="fsn-badge" ng-class="p.stateClass">{{p.state}}</span></td>
+              <td>{{p.start}}</td><td>{{p.end}}</td>
+              <td><button type="button" class="fsn-btn fsn-btn-sm" ng-click="c.view('permit', p.sys_id, 'Work Permit ' + p.number)" ng-disabled="c.busy">View Work Permit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Widget-internal modal -->
+  <div class="fsn-modal-overlay" ng-if="c.modal" ng-keydown="c.onModalKey($event)">
+    <div class="fsn-modal" role="dialog" aria-modal="true" aria-labelledby="{{c.uid}}-modal-title" id="{{c.uid}}-modal" tabindex="-1">
+      <div class="fsn-modal-header">
+        <h2 class="fsn-h2" id="{{c.uid}}-modal-title">{{c.modal.title}}</h2>
+        <button type="button" class="fsn-alert-close" ng-click="c.closeModal()" ng-disabled="c.busy && (c.modal.type === 'approve' || c.modal.type === 'reject')" aria-label="Close dialog">Close</button>
+      </div>
+      <div class="fsn-modal-body">
+        <div ng-if="c.modal.loading" class="fsn-loading" role="status"><span class="fsn-spinner" aria-hidden="true"></span><span>Loading&hellip;</span></div>
+        <div ng-if="c.modal.error" class="fsn-alert fsn-alert-error" role="alert"><span>{{c.modal.error}}</span></div>
+
+        <dl class="fsn-dl" ng-if="(c.modal.type === 'detail' || c.modal.type === 'permit') && c.modal.payload">
+          <div ng-repeat="f in c.modal.payload.fields track by $index"><dt>{{f.label}}</dt><dd>{{f.value}}</dd></div>
+        </dl>
+
+        <div ng-if="c.modal.type === 'customer' && c.modal.payload">
+          <p class="fsn-empty" ng-if="!c.modal.payload.linked">No service connection linked</p>
+          <dl class="fsn-dl" ng-if="c.modal.payload.linked">
+            <div ng-repeat="f in c.modal.payload.fields track by $index"><dt>{{f.label}}</dt><dd>{{f.value}}</dd></div>
+          </dl>
+        </div>
+
+        <div ng-if="c.modal.type === 'asset' && c.modal.payload">
+          <div ng-repeat="b in c.modal.payload.blocks track by $index">
+            <h3 class="fsn-h3">{{b.title}}</h3>
+            <p class="fsn-muted" ng-if="!b.found">No {{b.title | lowercase}} linked</p>
+            <dl class="fsn-dl" ng-if="b.found">
+              <div ng-repeat="f in b.fields track by $index"><dt>{{f.label}}</dt><dd>{{f.value}}</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div ng-if="c.modal.type === 'approve'">
+          <p>Accept request <strong>{{c.modal.row.number}}</strong>? Your pending approval will be marked as approved and the approval flow will update the request.</p>
+        </div>
+
+        <div ng-if="c.modal.type === 'reject'">
+          <div class="fsn-field">
+            <label for="{{c.uid}}-reason">Rejection reason (required, at least 5 characters)</label>
+            <textarea id="{{c.uid}}-reason" class="fsn-textarea" ng-model="c.modal.reason" maxlength="4000" required
+              aria-required="true" ng-attr-aria-invalid="{{c.modal.reasonError ? 'true' : undefined}}" aria-describedby="{{c.uid}}-reason-err"></textarea>
+            <p class="fsn-error-text" id="{{c.uid}}-reason-err" ng-if="c.modal.reasonError" role="alert">{{c.modal.reasonError}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="fsn-modal-footer">
+        <button type="button" class="fsn-btn fsn-btn-secondary" ng-click="c.closeModal()" ng-disabled="c.busy && (c.modal.type === 'approve' || c.modal.type === 'reject')">{{(c.modal.type === 'approve' || c.modal.type === 'reject') ? 'Cancel' : 'Close'}}</button>
+        <button type="button" class="fsn-btn fsn-btn-success" ng-if="c.modal.type === 'approve'" ng-click="c.submitDecision()" ng-disabled="c.busy">{{c.busy ? 'Submitting…' : 'Confirm Accept'}}</button>
+        <button type="button" class="fsn-btn fsn-btn-danger" ng-if="c.modal.type === 'reject'" ng-click="c.submitDecision()" ng-disabled="c.busy">{{c.busy ? 'Submitting…' : 'Confirm Reject'}}</button>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

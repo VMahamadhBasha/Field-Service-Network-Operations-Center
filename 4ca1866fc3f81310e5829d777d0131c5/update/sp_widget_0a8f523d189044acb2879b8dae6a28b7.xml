@@ -1,0 +1,1515 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function ($scope, spUtil, $window, $timeout, $http) {
+    var c = this;
+
+    c.uid = 'fsncrew' + $scope.$id;
+    c.loading = false;
+    c.busy = false;
+    c.alert = null;
+    c.modal = null;
+    c.page = 1;
+    c.lifecycleHelp = 'Lifecycle transition not configured in this application \u2013 no existing flow/server action';
+
+    var VIEW_KEYS = { detail: 'detail', permit: 'permit', asset: 'asset', crew: 'crew', members: 'members' };
+    var TABLE = 'x_2335532_field_0_ufs_request';
+
+    function showResult(r) {
+        if (r && r.message) {
+            c.alert = { type: r.success ? 'success' : 'error', message: r.message };
+        }
+    }
+
+    function applyData(d) {
+        c.data.authorized = d.authorized;
+        c.data.mode = d.mode;
+        c.data.readOnly = d.readOnly;
+        c.data.canAssign = d.canAssign;
+        c.data.hasScope = d.hasScope;
+        c.data.summary = d.summary;
+        c.data.workOrders = d.workOrders;
+        c.data.permits = d.permits;
+        if (d.result) { showResult(d.result); }
+        if (d.workOrders) { c.page = d.workOrders.page; }
+    }
+
+    if (c.data.result) { showResult(c.data.result); }
+
+    c.load = function () {
+        if (c.loading) { return; }
+        c.loading = true;
+        return c.server.get({ action: 'load', page: c.page }).then(function (r) {
+            applyData(r.data);
+        }, function () {
+            c.alert = { type: 'error', message: 'Unable to reach the server. Please try again.' };
+        })['finally'](function () {
+            c.loading = false;
+        });
+    };
+
+    c.refresh = function () {
+        c.alert = null;
+        c.load();
+    };
+
+    c.goPage = function (p) {
+        if (!c.data.workOrders || p < 1 || p > c.data.workOrders.pages) { return; }
+        c.page = p;
+        c.load();
+    };
+
+    c.dismissAlert = function () { c.alert = null; };
+
+    function focusModal() {
+        $timeout(function () {
+            var el = $window.document.getElementById(c.uid + '-modal');
+            if (el) { el.focus(); }
+        }, 0);
+    }
+
+    /* Read-only modals (details, permit, asset, crew list, assignment candidates) */
+    c.view = function (action, row, title) {
+        if (c.busy || !VIEW_KEYS[action]) { return; }
+        c.busy = true;
+        c.modal = { type: action, title: title, row: row || null, loading: true, error: '', payload: null, selectedUser: '', formError: '' };
+        focusModal();
+        c.server.get({ action: action, sys_id: row ? row.sys_id : '' }).then(function (r) {
+            var res = r.data.result || { success: false, message: 'Unexpected response.' };
+            if (!c.modal) { return; }
+            c.modal.loading = false;
+            if (res.success) {
+                c.modal.payload = r.data[VIEW_KEYS[action]];
+                if (action === 'members' && c.modal.payload) {
+                    c.modal.selectedUser = c.modal.payload.currentId || '';
+                }
+            } else {
+                c.modal.error = res.message;
+            }
+        }, function () {
+            if (c.modal) {
+                c.modal.loading = false;
+                c.modal.error = 'Unable to reach the server. Please try again.';
+            }
+        })['finally'](function () {
+            c.busy = false;
+        });
+    };
+
+    c.openNote = function (row) {
+        if (c.busy || !row.canNote) { return; }
+        c.modal = { type: 'note', title: 'Update Progress (Work Note) \u2013 ' + row.number, row: row, text: '', formError: '', error: '' };
+        focusModal();
+    };
+
+    c.submitNote = function () {
+        if (c.busy || !c.modal) { return; }
+        var text = (c.modal.text || '').replace(/^\s+|\s+$/g, '');
+        if (!text) {
+            c.modal.formError = 'Please enter a work note.';
+            return;
+        }
+        c.modal.formError = '';
+        c.busy = true;
+        c.server.get({ action: 'note', sys_id: c.modal.row.sys_id, text: text }).then(function (r) {
+            var res = r.data.result || { success: false, message: 'Unexpected response.' };
+            c.busy = false;
+            if (res.success) {
+                c.modal = null;
+                showResult(res);
+                c.load();
+            } else if (c.modal) {
+                c.modal.error = res.message;
+            }
+        }, function () {
+            c.busy = false;
+            if (c.modal) { c.modal.error = 'Unable to reach the server. Please try again.'; }
+        });
+    };
+
+    c.openUpload = function (row) {
+        if (c.busy || !row.canNote) { return; }
+        c.modal = { type: 'upload', title: 'Upload Attachment \u2013 ' + row.number, row: row, formError: '', error: '' };
+        focusModal();
+    };
+
+    c.submitUpload = function () {
+        if (c.busy || !c.modal) { return; }
+        var el = $window.document.getElementById(c.uid + '-file');
+        var file = el && el.files && el.files.length ? el.files[0] : null;
+        if (!file) {
+            c.modal.formError = 'Please choose a file to upload.';
+            return;
+        }
+        c.modal.formError = '';
+        c.modal.error = '';
+        c.busy = true;
+        var row = c.modal.row;
+        c.server.get({ action: 'can_upload', sys_id: row.sys_id }).then(function (r) {
+            var res = r.data.result || { success: false, message: 'Unexpected response.' };
+            if (!res.success) {
+                c.busy = false;
+                if (c.modal) { c.modal.error = res.message; }
+                return;
+            }
+            var url = '/api/now/attachment/file?table_name=' + encodeURIComponent(TABLE) +
+                '&table_sys_id=' + encodeURIComponent(row.sys_id) +
+                '&file_name=' + encodeURIComponent(file.name);
+            return $http.post(url, file, {
+                headers: {
+                    'X-UserToken': $window.g_ck,
+                    'Content-Type': file.type || 'application/octet-stream'
+                }
+            }).then(function (resp) {
+                c.busy = false;
+                var name = resp && resp.data && resp.data.result ? resp.data.result.file_name : file.name;
+                c.modal = null;
+                c.alert = { type: 'success', message: 'Attachment "' + name + '" uploaded to ' + row.number + '.' };
+                c.load();
+            }, function (resp) {
+                c.busy = false;
+                var msg = 'Upload failed';
+                if (resp && resp.data && resp.data.error && resp.data.error.message) {
+                    msg += ': ' + resp.data.error.message;
+                } else if (resp && resp.status) {
+                    msg += ' (HTTP ' + resp.status + ')';
+                }
+                if (c.modal) { c.modal.error = msg + '.'; }
+            });
+        }, function () {
+            c.busy = false;
+            if (c.modal) { c.modal.error = 'Unable to reach the server. Please try again.'; }
+        });
+    };
+
+    c.submitAssign = function () {
+        if (c.busy || !c.modal || c.modal.type !== 'members') { return; }
+        if (!c.modal.selectedUser) {
+            c.modal.formError = 'Please select a crew member.';
+            return;
+        }
+        c.modal.formError = '';
+        c.busy = true;
+        c.server.get({ action: 'assign', sys_id: c.modal.row.sys_id, user_id: c.modal.selectedUser }).then(function (r) {
+            var res = r.data.result || { success: false, message: 'Unexpected response.' };
+            c.busy = false;
+            if (res.success) {
+                c.modal = null;
+                showResult(res);
+                c.load();
+            } else if (c.modal) {
+                c.modal.error = res.message;
+            }
+        }, function () {
+            c.busy = false;
+            if (c.modal) { c.modal.error = 'Unable to reach the server. Please try again.'; }
+        });
+    };
+
+    c.closeModal = function () {
+        if (c.busy && c.modal && (c.modal.type === 'note' || c.modal.type === 'upload' || c.modal.type === 'members')) { return; }
+        c.modal = null;
+    };
+
+    c.onModalKey = function (e) {
+        if (e && (e.keyCode === 27 || e.key === 'Escape')) { c.closeModal(); }
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ==========================================================================
+   FSNOC v2 shared design vocabulary (.fsn-*)
+   Duplicated verbatim in every fsnoc_v2_* widget so each widget is
+   self-contained. Keep all copies in sync when editing.
+   ========================================================================== */
+$fsn-navy: #102B46;
+$fsn-blue: #1769AA;
+$fsn-blue2: #2878B5;
+$fsn-teal: #0F766E;
+$fsn-bg: #F4F7FB;
+$fsn-card: #FFFFFF;
+$fsn-text: #26384A;
+$fsn-muted: #718096;
+/* #718096 is ~4.0:1 on white; small muted text uses a darker step of the
+   same hue to keep WCAG AA 4.5:1. #718096 is still used for borders/icons. */
+$fsn-muted-text: #5A6A7E;
+$fsn-border: #DCE4ED;
+$fsn-success: #237A45;
+$fsn-warning: #D99A24;
+$fsn-error: #B42318;
+
+.fsn-root {
+  color: $fsn-text;
+  background-color: $fsn-bg;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.fsn-root * {
+  box-sizing: border-box;
+}
+
+.fsn-root.fsn-flush {
+  padding: 0;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+/* ---------- focus ---------- */
+.fsn-root a:focus-visible,
+.fsn-root button:focus-visible,
+.fsn-root input:focus-visible,
+.fsn-root select:focus-visible,
+.fsn-root textarea:focus-visible,
+.fsn-root [tabindex]:focus-visible {
+  outline: 3px solid $fsn-blue2;
+  outline-offset: 2px;
+}
+
+/* ---------- typography ---------- */
+.fsn-root .fsn-h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: $fsn-navy;
+  margin: 0 0 8px;
+}
+
+.fsn-root .fsn-h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: $fsn-navy;
+  margin: 0 0 12px;
+}
+
+.fsn-root .fsn-h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: $fsn-navy;
+  margin: 16px 0 8px;
+}
+
+.fsn-root .fsn-muted {
+  color: $fsn-muted-text;
+}
+
+.fsn-root .fsn-help {
+  color: $fsn-muted-text;
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+/* ---------- cards &amp; grid ---------- */
+.fsn-root .fsn-card {
+  background-color: $fsn-card;
+  border: 1px solid $fsn-border;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(16, 43, 70, 0.08);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.fsn-root .fsn-card-head .fsn-h2 {
+  margin: 0;
+}
+
+.fsn-root .fsn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-grid-wide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-stat {
+  background-color: $fsn-card;
+  border: 1px solid $fsn-border;
+  border-top: 4px solid $fsn-blue;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(16, 43, 70, 0.08);
+  padding: 16px;
+}
+
+.fsn-root .fsn-stat-warning { border-top-color: $fsn-warning; }
+.fsn-root .fsn-stat-success { border-top-color: $fsn-success; }
+.fsn-root .fsn-stat-error { border-top-color: $fsn-error; }
+.fsn-root .fsn-stat-teal { border-top-color: $fsn-teal; }
+.fsn-root .fsn-stat-navy { border-top-color: $fsn-navy; }
+
+.fsn-root .fsn-stat-label {
+  display: block;
+  color: $fsn-muted-text;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fsn-root .fsn-stat-value {
+  display: block;
+  color: $fsn-navy;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* ---------- buttons ---------- */
+.fsn-root .fsn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fsn-root .fsn-btn {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid $fsn-blue;
+  background-color: $fsn-blue;
+  color: #FFFFFF;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fsn-root .fsn-btn:hover,
+.fsn-root .fsn-btn:focus {
+  background-color: $fsn-navy;
+  border-color: $fsn-navy;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.fsn-root .fsn-btn-secondary {
+  background-color: #FFFFFF;
+  color: $fsn-blue;
+  border-color: $fsn-blue;
+}
+
+.fsn-root .fsn-btn-secondary:hover,
+.fsn-root .fsn-btn-secondary:focus {
+  background-color: $fsn-bg;
+  color: $fsn-navy;
+  border-color: $fsn-navy;
+}
+
+.fsn-root .fsn-btn-teal { background-color: $fsn-teal; border-color: $fsn-teal; }
+.fsn-root .fsn-btn-success { background-color: $fsn-success; border-color: $fsn-success; }
+.fsn-root .fsn-btn-danger { background-color: $fsn-error; border-color: $fsn-error; }
+
+.fsn-root .fsn-btn-sm {
+  font-size: 13px;
+  padding: 4px 10px;
+  margin: 2px 4px 2px 0;
+}
+
+.fsn-root .fsn-btn[disabled],
+.fsn-root .fsn-btn[disabled]:hover,
+.fsn-root .fsn-btn[disabled]:focus {
+  background-color: $fsn-border;
+  border-color: $fsn-border;
+  color: $fsn-text;
+  cursor: not-allowed;
+}
+
+/* ---------- tables ---------- */
+.fsn-root .fsn-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.fsn-root .fsn-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  background-color: $fsn-card;
+}
+
+.fsn-root .fsn-table th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: $fsn-navy;
+  background-color: $fsn-bg;
+  border-bottom: 2px solid $fsn-border;
+  padding: 10px 8px;
+  white-space: nowrap;
+}
+
+.fsn-root .fsn-table td {
+  border-bottom: 1px solid $fsn-border;
+  padding: 10px 8px;
+  vertical-align: top;
+}
+
+.fsn-root .fsn-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ---------- badges ---------- */
+.fsn-root .fsn-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 3px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+  background-color: $fsn-border;
+  color: $fsn-text;
+}
+
+.fsn-root .fsn-badge-warning { background-color: $fsn-warning; color: $fsn-text; }
+.fsn-root .fsn-badge-success { background-color: $fsn-success; color: #FFFFFF; }
+.fsn-root .fsn-badge-error { background-color: $fsn-error; color: #FFFFFF; }
+.fsn-root .fsn-badge-blue { background-color: $fsn-blue; color: #FFFFFF; }
+.fsn-root .fsn-badge-neutral { background-color: $fsn-border; color: $fsn-text; }
+
+/* ---------- alerts / states ---------- */
+.fsn-root .fsn-alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid $fsn-border;
+  border-left: 4px solid $fsn-blue;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-alert-success { border-left-color: $fsn-success; }
+.fsn-root .fsn-alert-error { border-left-color: $fsn-error; }
+.fsn-root .fsn-alert-info { border-left-color: $fsn-blue; }
+.fsn-root .fsn-alert-warning { border-left-color: $fsn-warning; }
+
+.fsn-root .fsn-alert-close {
+  background-color: transparent;
+  border: 1px solid $fsn-border;
+  border-radius: 6px;
+  color: $fsn-text;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.fsn-root .fsn-empty {
+  text-align: center;
+  color: $fsn-muted-text;
+  padding: 20px 8px;
+  margin: 0;
+}
+
+.fsn-root .fsn-note {
+  color: $fsn-muted-text;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.fsn-root .fsn-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $fsn-muted-text;
+  font-weight: 600;
+  padding: 8px 0;
+}
+
+.fsn-root .fsn-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid $fsn-border;
+  border-top-color: $fsn-blue;
+  border-radius: 50%;
+  animation: fsn-spin 0.8s linear infinite;
+}
+
+@keyframes fsn-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fsn-root .fsn-spinner { animation-duration: 2.4s; }
+}
+
+.fsn-root .fsn-denied {
+  text-align: center;
+  border-top: 4px solid $fsn-error;
+}
+
+/* ---------- definition list / stepper ---------- */
+.fsn-root .fsn-dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.fsn-root .fsn-dl dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: $fsn-muted-text;
+}
+
+.fsn-root .fsn-dl dd {
+  margin: 2px 0 0;
+  word-break: break-word;
+}
+
+.fsn-root .fsn-stepper {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.fsn-root .fsn-step {
+  border: 1px solid $fsn-border;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background-color: #FFFFFF;
+  font-size: 13px;
+}
+
+.fsn-root .fsn-step-done { border-color: $fsn-success; color: $fsn-success; font-weight: 600; }
+.fsn-root .fsn-step-current { background-color: $fsn-blue; border-color: $fsn-blue; color: #FFFFFF; font-weight: 700; }
+.fsn-root .fsn-step-error { background-color: $fsn-error; border-color: $fsn-error; color: #FFFFFF; font-weight: 700; }
+.fsn-root .fsn-step-na { color: $fsn-muted-text; border-style: dashed; }
+
+/* ---------- forms ---------- */
+.fsn-root .fsn-field {
+  margin-bottom: 12px;
+}
+
+.fsn-root .fsn-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.fsn-root .fsn-input,
+.fsn-root .fsn-textarea,
+.fsn-root .fsn-select {
+  width: 100%;
+  border: 1px solid $fsn-muted;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: $fsn-text;
+  background-color: #FFFFFF;
+}
+
+.fsn-root .fsn-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.fsn-root .fsn-error-text {
+  color: $fsn-error;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+/* ---------- modal ---------- */
+.fsn-root .fsn-modal-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1050;
+  background-color: rgba(16, 43, 70, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.fsn-root .fsn-modal {
+  background-color: #FFFFFF;
+  color: $fsn-text;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(16, 43, 70, 0.25);
+}
+
+.fsn-root .fsn-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  border-bottom: 1px solid $fsn-border;
+}
+
+.fsn-root .fsn-modal-header .fsn-h2 {
+  margin: 0;
+}
+
+.fsn-root .fsn-modal-body {
+  padding: 16px 20px;
+}
+
+.fsn-root .fsn-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid $fsn-border;
+}
+
+.fsn-root .fsn-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fsn-root .fsn-list li {
+  border-bottom: 1px solid $fsn-border;
+  padding: 8px 0;
+}
+
+/* ---------- header / footer chrome ---------- */
+.fsn-root .fsn-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: $fsn-navy;
+  color: #FFFFFF;
+  padding: 14px 20px;
+  border-radius: 10px 10px 0 0;
+}
+
+.fsn-root .fsn-brand {
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fsn-root .fsn-brand:hover,
+.fsn-root .fsn-brand:focus {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.fsn-root .fsn-topnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.fsn-root .fsn-toplink {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.fsn-root .fsn-toplink:hover,
+.fsn-root .fsn-toplink:focus {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.fsn-root .fsn-topbar a:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.fsn-root .fsn-titlebar {
+  background-color: $fsn-card;
+  border: 1px solid $fsn-border;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-titlebar .fsn-h1 {
+  margin: 0;
+}
+
+.fsn-root .fsn-titlebar p {
+  margin: 4px 0 0;
+}
+
+.fsn-root .fsn-footer {
+  background-color: $fsn-navy;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.fsn-root .fsn-footer a {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.fsn-root .fsn-footer a:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.fsn-root .fsn-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.fsn-root .fsn-footer h2 {
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.fsn-root .fsn-footer p {
+  margin: 0 0 4px;
+}
+
+.fsn-root .fsn-copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  margin-top: 16px;
+  padding-top: 12px;
+  font-size: 13px;
+}
+
+.fsn-root .fsn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .fsn-root { padding: 10px; }
+  .fsn-root .fsn-card { padding: 14px; }
+  .fsn-root .fsn-stat-value { font-size: 22px; }
+  .fsn-root .fsn-topbar { padding: 12px 14px; }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Crew dashboard (head or member mode): work orders, work notes, attachments, assignment and permits.</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>fsnoc_v2_crew</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>FSNOC v2 Crew Dashboard</name>
+        <option_schema>[{"name":"mode","label":"Mode","type":"choice","section":"Behavior","default_value":"head","choices":[{"label":"Crew Head","value":"head"},{"label":"Crew Member","value":"member"}]}]</option_schema>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+    var T_REQ = 'x_2335532_field_0_ufs_request';
+    var T_PERMIT = 'x_2335532_field_0_ufs_permit';
+    var T_XFRMR = 'x_2335532_field_0_ufs_xfrmr';
+    var T_FEEDER = 'x_2335532_field_0_ufs_feeder';
+    var T_SUBSTN = 'x_2335532_field_0_ufs_substn';
+    var R_HEAD = 'x_2335532_field_0.ufs_crew_head';
+    var R_MEMBER = 'x_2335532_field_0.ufs_crew_member';
+    var R_ADMIN = 'x_2335532_field_0.ufs_admin';
+    var SCOPE_STATES = '5,7,8,9,10';
+    var PAGE_SIZE = 20;
+    var EMPTY = '\u2014';
+
+    var STATE_CLASS = {
+        '1': 'fsn-badge-warning', '2': 'fsn-badge-warning', '3': 'fsn-badge-warning', '4': 'fsn-badge-warning',
+        '5': 'fsn-badge-success', '6': 'fsn-badge-error', '7': 'fsn-badge-blue', '8': 'fsn-badge-blue',
+        '9': 'fsn-badge-success', '10': 'fsn-badge-success'
+    };
+    var PERMIT_CLASS = {
+        '1': 'fsn-badge-neutral', '2': 'fsn-badge-warning', '3': 'fsn-badge-warning', '4': 'fsn-badge-success',
+        '5': 'fsn-badge-error', '6': 'fsn-badge-blue', '7': 'fsn-badge-success', '8': 'fsn-badge-success'
+    };
+
+    var mode = (String(options.mode || '') === 'member') ? 'member' : 'head';
+    data.mode = mode;
+    data.authorized = false;
+    data.result = null;
+
+    /* 1. Role check first (depends on mode) */
+    var isAdmin = gs.hasRole(R_ADMIN);
+    var roleOk = mode === 'head' ? (gs.hasRole(R_HEAD) || isAdmin) : (gs.hasRole(R_MEMBER) || isAdmin);
+    if (!roleOk) {
+        data.authorized = false;
+        return;
+    }
+    data.authorized = true;
+    var me = gs.getUserID();
+
+    function str(v) {
+        return (v === null || v === undefined) ? '' : String(v);
+    }
+    function trim(v) {
+        return str(v).replace(/^\s+|\s+$/g, '');
+    }
+    function isSysId(v) {
+        return /^[0-9a-f]{32}$/.test(str(v));
+    }
+    function dv(gr, f) {
+        var v = gr.getDisplayValue(f);
+        return (v === null || v === undefined || String(v) === '') ? EMPTY : String(v);
+    }
+    function toPage(v) {
+        var n = parseInt(v, 10);
+        return (isNaN(n) || n < 1) ? 1 : n;
+    }
+    function res(ok, msg) {
+        return { success: ok, message: msg };
+    }
+    function inList(csv, v) {
+        return (',' + csv + ',').indexOf(',' + v + ',') > -1;
+    }
+    function fieldsOf(gr, defs) {
+        var out = [];
+        for (var i = 0; i < defs.length; i++) {
+            out.push({ label: defs[i][1], value: dv(gr, defs[i][0]) });
+        }
+        return out;
+    }
+
+    /* Groups the current user belongs to */
+    var myGroups = [];
+    var myGroupMap = {};
+    var gm = new GlideRecord('sys_user_grmember');
+    gm.addQuery('user', me);
+    gm.query();
+    while (gm.next()) {
+        var gid = str(gm.getValue('group'));
+        if (gid && !myGroupMap[gid]) {
+            myGroupMap[gid] = true;
+            myGroups.push(gid);
+        }
+    }
+
+    /* Admin without any group membership: read-only view of every request with an assignment group. */
+    var adminFallback = isAdmin && myGroups.length === 0;
+    var readOnly = adminFallback;
+    var hasScope = adminFallback || mode === 'member' || myGroups.length > 0;
+    var canAssign = mode === 'head' && !readOnly && gs.hasRole(R_HEAD) && myGroups.length > 0;
+    data.readOnly = readOnly;
+    data.canAssign = canAssign;
+    data.hasScope = hasScope;
+
+    function applyScope(gr, prefix) {
+        prefix = prefix || '';
+        gr.addQuery(prefix + 'state', 'IN', SCOPE_STATES);
+        if (adminFallback) {
+            gr.addNotNullQuery(prefix + 'assignment_group');
+        } else if (mode === 'head') {
+            gr.addQuery(prefix + 'assignment_group', 'IN', myGroups.join(','));
+        } else {
+            gr.addQuery(prefix + 'assigned_to', me);
+        }
+    }
+
+    function inScope(gr) {
+        var st = str(gr.getValue('state'));
+        if (!inList(SCOPE_STATES, st)) { return false; }
+        var grp = str(gr.getValue('assignment_group'));
+        if (adminFallback) { return grp !== ''; }
+        if (mode === 'head') { return !!myGroupMap[grp]; }
+        return str(gr.getValue('assigned_to')) === me;
+    }
+
+    /* Step 1+2 helper: valid id, record exists, user has scope access */
+    function getScopedRequest(sysId) {
+        if (!isSysId(sysId)) { return { error: 'Invalid work order id.' }; }
+        var gr = new GlideRecordSecure(T_REQ);
+        if (!gr.get(str(sysId))) { return { error: 'Work order not found or you do not have access to it.' }; }
+        if (!inScope(gr)) { return { error: 'This work order is outside your crew scope.' }; }
+        return { gr: gr };
+    }
+
+    function isActiveMember(groupId, userId) {
+        var m = new GlideRecord('sys_user_grmember');
+        m.addQuery('group', groupId);
+        m.addQuery('user', userId);
+        m.addQuery('user.active', true);
+        m.setLimit(1);
+        m.query();
+        return m.hasNext();
+    }
+
+    function holdsRole(userId, roleName) {
+        var r = new GlideRecord('sys_user_has_role');
+        r.addQuery('user', userId);
+        r.addQuery('role.name', roleName);
+        r.addQuery('state', 'active');
+        r.setLimit(1);
+        r.query();
+        return r.hasNext();
+    }
+
+    function loadSummary() {
+        var s = { total: 0, pending: 0, wip: 0, completed: 0 };
+        if (!hasScope) { return s; }
+        var ga = new GlideAggregate(T_REQ);
+        applyScope(ga, '');
+        ga.addAggregate('COUNT');
+        ga.groupBy('state');
+        ga.query();
+        while (ga.next()) {
+            var st = str(ga.getValue('state'));
+            var n = parseInt(ga.getAggregate('COUNT'), 10) || 0;
+            s.total += n;
+            if (st === '5' || st === '7') { s.pending += n; }
+            else if (st === '8') { s.wip += n; }
+            else if (st === '9' || st === '10') { s.completed += n; }
+        }
+        return s;
+    }
+
+    function loadWorkOrders(page, total) {
+        var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (page > pages) { page = pages; }
+        var rows = [];
+        if (hasScope && total > 0) {
+            var gr = new GlideRecordSecure(T_REQ);
+            applyScope(gr, '');
+            gr.orderByDesc('sys_updated_on');
+            gr.chooseWindow((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+            gr.query();
+            while (gr.next()) {
+                var st = str(gr.getValue('state'));
+                rows.push({
+                    sys_id: gr.getUniqueValue(),
+                    number: dv(gr, 'number'),
+                    shortDescription: dv(gr, 'short_description'),
+                    /* The request IS the work order: related request = same number + its category */
+                    related: dv(gr, 'number') + ' (' + dv(gr, 'request_category') + ')',
+                    priority: dv(gr, 'priority'),
+                    assignedTo: dv(gr, 'assigned_to'),
+                    hasAssignee: str(gr.getValue('assigned_to')) !== '',
+                    group: dv(gr, 'assignment_group'),
+                    area: dv(gr, 'area'),
+                    state: dv(gr, 'state'),
+                    stateClass: STATE_CLASS[st] || 'fsn-badge-neutral',
+                    /* No assignment-date field exists; sys_updated_on is the best available value ("Last Updated"). */
+                    updated: dv(gr, 'sys_updated_on'),
+                    canNote: !readOnly && st !== '10',
+                    canAssign: canAssign && inList('5,7,8', st)
+                });
+            }
+        }
+        return { rows: rows, total: total, page: page, pages: pages };
+    }
+
+    function loadPermits() {
+        var rows = [];
+        if (!hasScope) { return rows; }
+        /* Equivalent to ufs_request IN (scoped request ids), expressed via dot-walk on ufs_request */
+        var p = new GlideRecordSecure(T_PERMIT);
+        applyScope(p, 'ufs_request.');
+        p.orderByDesc('sys_created_on');
+        p.setLimit(20);
+        p.query();
+        while (p.next()) {
+            var st = str(p.getValue('state'));
+            rows.push({
+                sys_id: p.getUniqueValue(),
+                number: dv(p, 'number'),
+                request: dv(p, 'ufs_request'),
+                substation: dv(p, 'substation'),
+                state: dv(p, 'state'),
+                stateClass: PERMIT_CLASS[st] || 'fsn-badge-neutral',
+                start: dv(p, 'allocated_start_time'),
+                end: dv(p, 'allocated_end_time')
+            });
+        }
+        return rows;
+    }
+
+    function actDetail(sysId) {
+        var s = getScopedRequest(sysId);
+        if (s.error) { data.result = res(false, s.error); return; }
+        var gr = s.gr;
+        var notes = [];
+        var j = new GlideRecord('sys_journal_field');
+        j.addQuery('element', 'work_notes');
+        j.addQuery('name', T_REQ);
+        j.addQuery('element_id', gr.getUniqueValue());
+        j.orderByDesc('sys_created_on');
+        j.setLimit(5);
+        j.query();
+        while (j.next()) {
+            notes.push({
+                by: str(j.getValue('sys_created_by')),
+                on: str(j.getDisplayValue('sys_created_on')),
+                text: str(j.getValue('value'))
+            });
+        }
+        data.detail = {
+            number: dv(gr, 'number'),
+            fields: fieldsOf(gr, [
+                ['number', 'Number'], ['short_description', 'Short Description'], ['request_category', 'Category'],
+                ['request_subtype', 'Subtype'], ['description', 'Description'], ['state', 'State'],
+                ['priority', 'Priority'], ['assignment_group', 'Assignment Group'], ['assigned_to', 'Assigned To'],
+                ['area', 'Area'], ['street', 'Street'], ['door_number', 'Door Number'],
+                ['transformer', 'Transformer'], ['feeder', 'Feeder'], ['substation', 'Substation'],
+                ['work_permit_required', 'Work Permit Required'], ['sys_created_on', 'Created'], ['sys_updated_on', 'Last Updated']
+            ]),
+            notes: notes
+        };
+        data.result = res(true, '');
+    }
+
+    function actNote(sysId, text) {
+        var s = getScopedRequest(sysId);
+        if (s.error) { data.result = res(false, s.error); return; }
+        if (readOnly) { data.result = res(false, 'Read-only access: you cannot add work notes.'); return; }
+        if (str(s.gr.getValue('state')) === '10') { data.result = res(false, 'Closed work orders cannot be updated.'); return; }
+        var note = trim(text);
+        if (!note) { data.result = res(false, 'Please enter a work note.'); return; }
+        if (note.length > 4000) { data.result = res(false, 'Work note must be 4000 characters or fewer.'); return; }
+        var w = new GlideRecord(T_REQ);
+        if (!w.get(s.gr.getUniqueValue())) { data.result = res(false, 'Work order not found.'); return; }
+        w.work_notes = note;
+        if (!w.update()) { data.result = res(false, 'The work note could not be saved.'); return; }
+        data.result = res(true, 'Work note added to ' + dv(w, 'number') + '.');
+    }
+
+    function actCanUpload(sysId) {
+        var s = getScopedRequest(sysId);
+        if (s.error) { data.result = res(false, s.error); return; }
+        if (readOnly) { data.result = res(false, 'Read-only access: you cannot upload attachments.'); return; }
+        if (str(s.gr.getValue('state')) === '10') { data.result = res(false, 'Closed work orders cannot receive attachments.'); return; }
+        data.result = res(true, 'Upload permitted.');
+    }
+
+    function actMembers(sysId) {
+        if (!canAssign) { data.result = res(false, 'Only Crew Heads can assign crew members.'); return; }
+        var s = getScopedRequest(sysId);
+        if (s.error) { data.result = res(false, s.error); return; }
+        var groupId = str(s.gr.getValue('assignment_group'));
+        var list = [];
+        var m = new GlideRecord('sys_user_grmember');
+        m.addQuery('group', groupId);
+        m.addQuery('user.active', true);
+        m.orderBy('user.name');
+        m.setLimit(200);
+        m.query();
+        while (m.next()) {
+            var uid = str(m.getValue('user'));
+            list.push({
+                sys_id: uid,
+                name: str(m.getDisplayValue('user')),
+                isCrewMember: holdsRole(uid, R_MEMBER)
+            });
+        }
+        data.members = { number: dv(s.gr, 'number'), group: dv(s.gr, 'assignment_group'), currentId: str(s.gr.getValue('assigned_to')), list: list };
+        data.result = res(true, '');
+    }
+
+    function actAssign(sysId, userId) {
+        if (mode !== 'head' || !canAssign) { data.result = res(false, 'Only Crew Heads can assign crew members.'); return; }
+        var s = getScopedRequest(sysId);
+        if (s.error) { data.result = res(false, s.error); return; }
+        var gr = s.gr;
+        var groupId = str(gr.getValue('assignment_group'));
+        if (!myGroupMap[groupId]) { data.result = res(false, 'This work order is not assigned to one of your groups.'); return; }
+        if (!inList('5,7,8', str(gr.getValue('state')))) { data.result = res(false, 'Assignment can only change while the work order is Accepted, Assigned or Work in Progress.'); return; }
+        if (!isSysId(userId)) { data.result = res(false, 'Please select a valid crew member.'); return; }
+        if (!isActiveMember(groupId, str(userId))) { data.result = res(false, 'The selected user is not an active member of the assignment group.'); return; }
+        if (!holdsRole(str(userId), R_MEMBER)) { data.result = res(false, 'The selected user does not hold the Crew Member role.'); return; }
+        var w = new GlideRecord(T_REQ);
+        if (!w.get(gr.getUniqueValue())) { data.result = res(false, 'Work order not found.'); return; }
+        w.setValue('assigned_to', str(userId));
+        if (!w.update()) { data.result = res(false, 'The assignment could not be saved.'); return; }
+        data.result = res(true, dv(w, 'number') + ' assigned to ' + dv(w, 'assigned_to') + '.');
+    }
+
+    function actCrew() {
+        if (mode !== 'head') { data.result = res(false, 'Crew list is available to Crew Heads only.'); return; }
+        var list = [];
+        var m = new GlideRecord('sys_user_grmember');
+        if (adminFallback) {
+            m.addQuery('group.name', 'ENDSWITH', 'Crew Team');
+        } else {
+            m.addQuery('group', 'IN', myGroups.join(','));
+        }
+        m.orderBy('group.name');
+        m.orderBy('user.name');
+        m.setLimit(200);
+        m.query();
+        while (m.next()) {
+            list.push({
+                name: str(m.getDisplayValue('user')),
+                group: str(m.getDisplayValue('group')),
+                active: str(m.user.active) === 'true',
+                email: str(m.user.email) || EMPTY
+            });
+        }
+        data.crew = list;
+        data.result = res(true, '');
+    }
+
+    function actPermit(sysId) {
+        var s = getScopedRequest(sysId);
+        if (s.error) { data.result = res(false, s.error); return; }
+        var p = new GlideRecordSecure(T_PERMIT);
+        var found = false;
+        var wp = str(s.gr.getValue('work_permit'));
+        if (isSysId(wp) && p.get(wp)) {
+            found = true;
+        } else {
+            p = new GlideRecordSecure(T_PERMIT);
+            p.addQuery('ufs_request', s.gr.getUniqueValue());
+            p.orderByDesc('sys_created_on');
+            p.setLimit(1);
+            p.query();
+            found = p.next();
+        }
+        data.permit = { number: dv(s.gr, 'number'), found: found, fields: [] };
+        if (found) {
+            data.permit.fields = fieldsOf(p, [
+                ['number', 'Number'], ['ufs_request', 'Related Request'], ['substation', 'Substation'], ['state', 'State'],
+                ['allocated_start_time', 'Allocated Start'], ['allocated_end_time', 'Allocated End'],
+                ['approved_by', 'Approved By'], ['approval_date', 'Approval Date'], ['approval_notes', 'Approval Notes'],
+                ['safety_precautions', 'Safety Precautions']
+            ]);
+        }
+        data.result = res(true, '');
+    }
+
+    function assetBlock(table, id, title, defs) {
+        var block = { title: title, found: false, fields: [] };
+        if (isSysId(id)) {
+            var a = new GlideRecordSecure(table);
+            if (a.get(id)) {
+                block.found = true;
+                block.fields = fieldsOf(a, defs);
+            }
+        }
+        return block;
+    }
+
+    function actAsset(sysId) {
+        var s = getScopedRequest(sysId);
+        if (s.error) { data.result = res(false, s.error); return; }
+        var gr = s.gr;
+        data.asset = {
+            number: dv(gr, 'number'),
+            blocks: [
+                assetBlock(T_XFRMR, str(gr.getValue('transformer')), 'Transformer', [
+                    ['name', 'Name'], ['number', 'Number'], ['status', 'Status'], ['capacity_kva', 'Capacity (kVA)'], ['phase_type', 'Phase Type']
+                ]),
+                assetBlock(T_FEEDER, str(gr.getValue('feeder')), 'Feeder', [
+                    ['name', 'Name'], ['number', 'Number'], ['status', 'Status'], ['voltage_kv', 'Voltage (kV)'], ['length_km', 'Length (km)']
+                ]),
+                assetBlock(T_SUBSTN, str(gr.getValue('substation')), 'Substation', [
+                    ['name', 'Name'], ['number', 'Number'], ['status', 'Status'], ['capacity_mva', 'Capacity (MVA)'], ['voltage_kv', 'Voltage (kV)']
+                ])
+            ]
+        };
+        data.result = res(true, '');
+    }
+
+    var action = (input && input.action) ? str(input.action) : 'load';
+
+    try {
+        if (action === 'detail') { actDetail(input.sys_id); return; }
+        if (action === 'note') { actNote(input.sys_id, input.text); return; }
+        if (action === 'can_upload') { actCanUpload(input.sys_id); return; }
+        if (action === 'members') { actMembers(input.sys_id); return; }
+        if (action === 'assign') { actAssign(input.sys_id, input.user_id); return; }
+        if (action === 'crew') { actCrew(); return; }
+        if (action === 'permit') { actPermit(input.sys_id); return; }
+        if (action === 'asset') { actAsset(input.sys_id); return; }
+        if (action !== 'load') { data.result = res(false, 'Unknown action.'); return; }
+
+        data.summary = loadSummary();
+        data.workOrders = loadWorkOrders(toPage(input && input.page), data.summary.total);
+        data.permits = loadPermits();
+    } catch (e) {
+        gs.error('fsnoc_v2_crew: ' + e);
+        data.result = res(false, 'Something went wrong while processing your request. Please try again later.');
+    }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 09:54:05</sys_created_on>
+        <sys_id>0a8f523d189044acb2879b8dae6a28b7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC v2 Crew Dashboard</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_0a8f523d189044acb2879b8dae6a28b7</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 09:54:05</sys_updated_on>
+        <template><![CDATA[<div class="fsn-root">
+  <div ng-if="!c.data.authorized" class="fsn-card fsn-denied" role="alert">
+    <h2 class="fsn-h2">Access restricted</h2>
+    <p class="fsn-muted" ng-if="c.data.mode === 'head'">You need the FSNOC Crew Head role to view this dashboard.</p>
+    <p class="fsn-muted" ng-if="c.data.mode !== 'head'">You need the FSNOC Crew Member role to view this dashboard.</p>
+  </div>
+
+  <div ng-if="c.data.authorized">
+    <div ng-if="c.alert" class="fsn-alert" ng-class="'fsn-alert-' + c.alert.type" role="alert">
+      <span>{{c.alert.message}}</span>
+      <button type="button" class="fsn-alert-close" ng-click="c.dismissAlert()" aria-label="Dismiss message">Close</button>
+    </div>
+    <div ng-if="c.data.readOnly" class="fsn-alert fsn-alert-info" role="alert">
+      <span>Read-only administrator view: showing all work orders that have an assignment group.</span>
+    </div>
+    <div ng-if="!c.data.hasScope" class="fsn-alert fsn-alert-warning" role="alert">
+      <span>You are not a member of any crew group, so no work orders are in your scope.</span>
+    </div>
+
+    <div class="fsn-card-head">
+      <div ng-if="c.loading" class="fsn-loading" role="status" aria-live="polite"><span class="fsn-spinner" aria-hidden="true"></span><span>Loading&hellip;</span></div>
+      <span ng-if="!c.loading"></span>
+      <div class="fsn-actions">
+        <button type="button" class="fsn-btn fsn-btn-teal" ng-if="c.data.mode === 'head'" ng-click="c.view('crew', null, 'Crew Members')" ng-disabled="c.busy">View Crew Members</button>
+        <button type="button" class="fsn-btn fsn-btn-secondary" ng-click="c.refresh()" ng-disabled="c.loading">Refresh</button>
+      </div>
+    </div>
+
+    <section aria-label="Work order summary" class="fsn-grid">
+      <div class="fsn-stat fsn-stat-navy"><span class="fsn-stat-label">Assigned Work Orders</span><span class="fsn-stat-value">{{c.data.summary.total || 0}}</span></div>
+      <div class="fsn-stat fsn-stat-warning"><span class="fsn-stat-label">Pending Tasks</span><span class="fsn-stat-value">{{c.data.summary.pending || 0}}</span></div>
+      <div class="fsn-stat"><span class="fsn-stat-label">Work in Progress</span><span class="fsn-stat-value">{{c.data.summary.wip || 0}}</span></div>
+      <div class="fsn-stat fsn-stat-success"><span class="fsn-stat-label">Completed</span><span class="fsn-stat-value">{{c.data.summary.completed || 0}}</span></div>
+    </section>
+
+    <section class="fsn-card" aria-labelledby="{{c.uid}}-wo">
+      <div class="fsn-card-head">
+        <h2 class="fsn-h2" id="{{c.uid}}-wo">{{c.data.mode === 'head' ? 'Crew Work Orders' : 'My Work Orders'}}</h2>
+        <span class="fsn-muted">{{c.data.workOrders.total || 0}} total</span>
+      </div>
+      <p class="fsn-empty" ng-if="!c.data.workOrders.rows.length">No work orders found in your scope.</p>
+      <div class="fsn-table-wrap" ng-if="c.data.workOrders.rows.length">
+        <table class="fsn-table">
+          <caption class="fsn-sr-only">Work orders</caption>
+          <thead>
+            <tr ng-if="c.data.mode === 'head'">
+              <th scope="col">Number</th><th scope="col">Short Description</th><th scope="col">Related Request</th><th scope="col">Priority</th>
+              <th scope="col">Assigned To</th><th scope="col">Assignment Group</th><th scope="col">Area</th><th scope="col">State</th><th scope="col">Action</th>
+            </tr>
+            <tr ng-if="c.data.mode !== 'head'">
+              <th scope="col">Number</th><th scope="col">Short Description</th><th scope="col">Related Request</th><th scope="col">Area</th>
+              <th scope="col">Priority</th><th scope="col">State</th><th scope="col">Last Updated</th><th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="r in c.data.workOrders.rows track by r.sys_id">
+              <td>{{r.number}}</td>
+              <td>{{r.shortDescription}}</td>
+              <td>{{r.related}}</td>
+              <td ng-if="c.data.mode === 'head'">{{r.priority}}</td>
+              <td ng-if="c.data.mode === 'head'">{{r.assignedTo}}</td>
+              <td ng-if="c.data.mode === 'head'">{{r.group}}</td>
+              <td>{{r.area}}</td>
+              <td ng-if="c.data.mode !== 'head'">{{r.priority}}</td>
+              <td><span class="fsn-badge" ng-class="r.stateClass">{{r.state}}</span></td>
+              <td ng-if="c.data.mode !== 'head'">{{r.updated}}</td>
+              <td>
+                <button type="button" class="fsn-btn fsn-btn-sm" ng-click="c.view('detail', r, 'Work Order ' + r.number)" ng-disabled="c.busy">View Work Order</button>
+                <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-teal" ng-if="r.canNote" ng-click="c.openNote(r)" ng-disabled="c.busy">Update Progress (Work Note)</button>
+                <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-if="r.canNote" ng-click="c.openUpload(r)" ng-disabled="c.busy">Upload Attachment</button>
+                <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-if="c.data.mode === 'head' && r.canAssign" ng-click="c.view('members', r, (r.hasAssignee ? 'Change Assignment' : 'Assign Crew Member') + ' for ' + r.number)" ng-disabled="c.busy">{{r.hasAssignee ? 'Change Assignment' : 'Assign Crew Member'}}</button>
+                <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.view('permit', r, 'Work Permit for ' + r.number)" ng-disabled="c.busy">View Work Permit</button>
+                <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.view('asset', r, 'Assets for ' + r.number)" ng-disabled="c.busy">View Asset</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fsn-pager" ng-if="c.data.workOrders.pages > 1">
+        <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.goPage(c.data.workOrders.page - 1)" ng-disabled="c.loading || c.data.workOrders.page <= 1">Previous</button>
+        <span>Page {{c.data.workOrders.page}} of {{c.data.workOrders.pages}}</span>
+        <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.goPage(c.data.workOrders.page + 1)" ng-disabled="c.loading || c.data.workOrders.page >= c.data.workOrders.pages">Next</button>
+      </div>
+    </section>
+
+    <section class="fsn-card" aria-labelledby="{{c.uid}}-lc">
+      <h2 class="fsn-h2" id="{{c.uid}}-lc">Lifecycle Actions</h2>
+      <div class="fsn-actions">
+        <button type="button" class="fsn-btn fsn-btn-sm" ng-if="c.data.mode === 'head'" disabled title="{{c.lifecycleHelp}}" aria-describedby="{{c.uid}}-lc-help">Accept Assignment</button>
+        <button type="button" class="fsn-btn fsn-btn-sm" ng-if="c.data.mode !== 'head'" disabled title="{{c.lifecycleHelp}}" aria-describedby="{{c.uid}}-lc-help">Accept Task</button>
+        <button type="button" class="fsn-btn fsn-btn-sm" disabled title="{{c.lifecycleHelp}}" aria-describedby="{{c.uid}}-lc-help">Start Work</button>
+        <button type="button" class="fsn-btn fsn-btn-sm" disabled title="{{c.lifecycleHelp}}" aria-describedby="{{c.uid}}-lc-help">Update Progress (State)</button>
+        <button type="button" class="fsn-btn fsn-btn-sm" disabled title="{{c.lifecycleHelp}}" aria-describedby="{{c.uid}}-lc-help">Submit Completion</button>
+        <button type="button" class="fsn-btn fsn-btn-sm" disabled title="{{c.lifecycleHelp}}" aria-describedby="{{c.uid}}-lc-help">Request Work Permit</button>
+      </div>
+      <p class="fsn-help" id="{{c.uid}}-lc-help">{{c.lifecycleHelp}}. Use &ldquo;Update Progress (Work Note)&rdquo; on a work order to record progress.</p>
+    </section>
+
+    <section class="fsn-card" aria-labelledby="{{c.uid}}-wp">
+      <h2 class="fsn-h2" id="{{c.uid}}-wp">Related Work Permits</h2>
+      <p class="fsn-empty" ng-if="!c.data.permits.length">No work permits are linked to your work orders.</p>
+      <div class="fsn-table-wrap" ng-if="c.data.permits.length">
+        <table class="fsn-table">
+          <caption class="fsn-sr-only">Related work permits</caption>
+          <thead><tr>
+            <th scope="col">Number</th><th scope="col">Related Request</th><th scope="col">Substation</th><th scope="col">State</th>
+            <th scope="col">Allocated Start</th><th scope="col">Allocated End</th>
+          </tr></thead>
+          <tbody>
+            <tr ng-repeat="p in c.data.permits track by p.sys_id">
+              <td>{{p.number}}</td><td>{{p.request}}</td><td>{{p.substation}}</td>
+              <td><span class="fsn-badge" ng-class="p.stateClass">{{p.state}}</span></td>
+              <td>{{p.start}}</td><td>{{p.end}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Widget-internal modal -->
+  <div class="fsn-modal-overlay" ng-if="c.modal" ng-keydown="c.onModalKey($event)">
+    <div class="fsn-modal" role="dialog" aria-modal="true" aria-labelledby="{{c.uid}}-modal-title" id="{{c.uid}}-modal" tabindex="-1">
+      <div class="fsn-modal-header">
+        <h2 class="fsn-h2" id="{{c.uid}}-modal-title">{{c.modal.title}}</h2>
+        <button type="button" class="fsn-alert-close" ng-click="c.closeModal()" ng-disabled="c.busy" aria-label="Close dialog">Close</button>
+      </div>
+      <div class="fsn-modal-body">
+        <div ng-if="c.modal.loading" class="fsn-loading" role="status"><span class="fsn-spinner" aria-hidden="true"></span><span>Loading&hellip;</span></div>
+        <div ng-if="c.modal.error" class="fsn-alert fsn-alert-error" role="alert"><span>{{c.modal.error}}</span></div>
+
+        <!-- details -->
+        <div ng-if="c.modal.type === 'detail' && c.modal.payload">
+          <dl class="fsn-dl">
+            <div ng-repeat="f in c.modal.payload.fields track by $index"><dt>{{f.label}}</dt><dd>{{f.value}}</dd></div>
+          </dl>
+          <h3 class="fsn-h3">Latest Work Notes</h3>
+          <p class="fsn-muted" ng-if="!c.modal.payload.notes.length">No work notes yet.</p>
+          <ul class="fsn-list" ng-if="c.modal.payload.notes.length">
+            <li ng-repeat="n in c.modal.payload.notes track by $index">
+              <strong>{{n.by}}</strong> <span class="fsn-muted">{{n.on}}</span>
+              <div style="white-space: pre-wrap;">{{n.text}}</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- permit -->
+        <div ng-if="c.modal.type === 'permit' && c.modal.payload">
+          <p class="fsn-empty" ng-if="!c.modal.payload.found">No work permit linked to this work order.</p>
+          <dl class="fsn-dl" ng-if="c.modal.payload.found">
+            <div ng-repeat="f in c.modal.payload.fields track by $index"><dt>{{f.label}}</dt><dd>{{f.value}}</dd></div>
+          </dl>
+        </div>
+
+        <!-- asset -->
+        <div ng-if="c.modal.type === 'asset' && c.modal.payload">
+          <div ng-repeat="b in c.modal.payload.blocks track by $index">
+            <h3 class="fsn-h3">{{b.title}}</h3>
+            <p class="fsn-muted" ng-if="!b.found">No {{b.title | lowercase}} linked</p>
+            <dl class="fsn-dl" ng-if="b.found">
+              <div ng-repeat="f in b.fields track by $index"><dt>{{f.label}}</dt><dd>{{f.value}}</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- crew list -->
+        <div ng-if="c.modal.type === 'crew' && c.modal.payload">
+          <p class="fsn-empty" ng-if="!c.modal.payload.length">No crew members found.</p>
+          <div class="fsn-table-wrap" ng-if="c.modal.payload.length">
+            <table class="fsn-table">
+              <caption class="fsn-sr-only">Crew members</caption>
+              <thead><tr><th scope="col">Name</th><th scope="col">Group</th><th scope="col">Active</th><th scope="col">Email</th></tr></thead>
+              <tbody>
+                <tr ng-repeat="m in c.modal.payload track by $index">
+                  <td>{{m.name}}</td><td>{{m.group}}</td>
+                  <td><span class="fsn-badge" ng-class="m.active ? 'fsn-badge-success' : 'fsn-badge-neutral'">{{m.active ? 'Active' : 'Inactive'}}</span></td>
+                  <td>{{m.email}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- assign -->
+        <div ng-if="c.modal.type === 'members' && c.modal.payload">
+          <p>Assignment group: <strong>{{c.modal.payload.group}}</strong></p>
+          <p class="fsn-empty" ng-if="!c.modal.payload.list.length">No active members in this group.</p>
+          <div class="fsn-field" ng-if="c.modal.payload.list.length">
+            <label for="{{c.uid}}-assignee">Crew member</label>
+            <select id="{{c.uid}}-assignee" class="fsn-select" ng-model="c.modal.selectedUser" aria-describedby="{{c.uid}}-assignee-help">
+              <option value="">&ndash; Select a crew member &ndash;</option>
+              <option ng-repeat="u in c.modal.payload.list track by u.sys_id" value="{{u.sys_id}}" ng-disabled="!u.isCrewMember">{{u.name}}{{u.isCrewMember ? '' : ' (no Crew Member role)'}}</option>
+            </select>
+            <p class="fsn-help" id="{{c.uid}}-assignee-help">Only active group members holding the Crew Member role can be assigned. The work order state is not changed.</p>
+            <p class="fsn-error-text" ng-if="c.modal.formError" role="alert">{{c.modal.formError}}</p>
+          </div>
+        </div>
+
+        <!-- note -->
+        <div ng-if="c.modal.type === 'note'">
+          <div class="fsn-field">
+            <label for="{{c.uid}}-note">Work note (required)</label>
+            <textarea id="{{c.uid}}-note" class="fsn-textarea" ng-model="c.modal.text" maxlength="4000" required aria-required="true"></textarea>
+            <p class="fsn-error-text" ng-if="c.modal.formError" role="alert">{{c.modal.formError}}</p>
+          </div>
+        </div>
+
+        <!-- upload -->
+        <div ng-if="c.modal.type === 'upload'">
+          <div class="fsn-field">
+            <label for="{{c.uid}}-file">File</label>
+            <input type="file" id="{{c.uid}}-file" class="fsn-input">
+            <p class="fsn-help">The file is attached to the work order using the platform attachment API.</p>
+            <p class="fsn-error-text" ng-if="c.modal.formError" role="alert">{{c.modal.formError}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="fsn-modal-footer">
+        <button type="button" class="fsn-btn fsn-btn-secondary" ng-click="c.closeModal()" ng-disabled="c.busy">{{(c.modal.type === 'note' || c.modal.type === 'upload' || c.modal.type === 'members') ? 'Cancel' : 'Close'}}</button>
+        <button type="button" class="fsn-btn fsn-btn-teal" ng-if="c.modal.type === 'note'" ng-click="c.submitNote()" ng-disabled="c.busy">{{c.busy ? 'Saving…' : 'Add Work Note'}}</button>
+        <button type="button" class="fsn-btn" ng-if="c.modal.type === 'upload'" ng-click="c.submitUpload()" ng-disabled="c.busy">{{c.busy ? 'Uploading…' : 'Upload'}}</button>
+        <button type="button" class="fsn-btn" ng-if="c.modal.type === 'members' && c.modal.payload.list.length" ng-click="c.submitAssign()" ng-disabled="c.busy">{{c.busy ? 'Saving…' : 'Assign'}}</button>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

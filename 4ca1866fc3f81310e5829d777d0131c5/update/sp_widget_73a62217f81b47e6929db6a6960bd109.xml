@@ -1,0 +1,1111 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function ($scope, spUtil, $window, $timeout) {
+    var c = this;
+
+    c.uid = 'fsnreq' + $scope.$id;
+    c.loading = false;
+    c.busy = false;
+    c.alert = null;
+    c.page = 1;
+    c.outagePage = 1;
+    c.modal = null;
+    c.links = {
+        newConnection: '?id=sc_cat_item&sys_id=fb3452a3a285442a93a988e632f9df7d',
+        meterFault: '?id=sc_cat_item&sys_id=7e7308a3b3a549c6a4d559d57c2e2494',
+        outage: '?id=sc_cat_item&sys_id=6433922422d8442989e512e2af50e5cf',
+        logout: '/logout.do'
+    };
+
+    function showResult(r) {
+        if (r && r.message) {
+            c.alert = { type: r.success ? 'success' : 'error', message: r.message };
+        }
+    }
+
+    function applyData(d) {
+        c.data.authorized = d.authorized;
+        c.data.summary = d.summary;
+        c.data.requests = d.requests;
+        c.data.outages = d.outages;
+        if (d.result) {
+            showResult(d.result);
+        }
+        if (d.requests) { c.page = d.requests.page; }
+        if (d.outages) { c.outagePage = d.outages.page; }
+    }
+
+    if (c.data.result) {
+        showResult(c.data.result);
+    }
+
+    c.load = function () {
+        if (c.loading) { return; }
+        c.loading = true;
+        return c.server.get({ action: 'load', page: c.page, outage_page: c.outagePage }).then(function (r) {
+            applyData(r.data);
+        }, function () {
+            c.alert = { type: 'error', message: 'Unable to reach the server. Please try again.' };
+        })['finally'](function () {
+            c.loading = false;
+        });
+    };
+
+    c.refresh = function () {
+        c.alert = null;
+        c.load();
+    };
+
+    c.goPage = function (p) {
+        if (!c.data.requests || p < 1 || p > c.data.requests.pages) { return; }
+        c.page = p;
+        c.load();
+    };
+
+    c.goOutagePage = function (p) {
+        if (!c.data.outages || p < 1 || p > c.data.outages.pages) { return; }
+        c.outagePage = p;
+        c.load();
+    };
+
+    c.dismissAlert = function () {
+        c.alert = null;
+    };
+
+    function focusModal() {
+        $timeout(function () {
+            var el = $window.document.getElementById(c.uid + '-modal');
+            if (el) { el.focus(); }
+        }, 0);
+    }
+
+    c.open = function (row, mode) {
+        if (c.busy) { return; }
+        c.busy = true;
+        c.modal = { mode: mode, number: row.number, loading: true, detail: null, error: '' };
+        focusModal();
+        c.server.get({ action: 'detail', sys_id: row.sys_id }).then(function (r) {
+            var res = r.data.result || { success: false, message: 'Unexpected response.' };
+            if (!c.modal) { return; }
+            c.modal.loading = false;
+            if (res.success) {
+                c.modal.detail = r.data.detail;
+            } else {
+                c.modal.error = res.message;
+            }
+        }, function () {
+            if (c.modal) {
+                c.modal.loading = false;
+                c.modal.error = 'Unable to reach the server. Please try again.';
+            }
+        })['finally'](function () {
+            c.busy = false;
+        });
+    };
+
+    c.closeModal = function () {
+        c.modal = null;
+    };
+
+    c.onModalKey = function (e) {
+        if (e && (e.keyCode === 27 || e.key === 'Escape')) {
+            c.closeModal();
+        }
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ==========================================================================
+   FSNOC v2 shared design vocabulary (.fsn-*)
+   Duplicated verbatim in every fsnoc_v2_* widget so each widget is
+   self-contained. Keep all copies in sync when editing.
+   ========================================================================== */
+$fsn-navy: #102B46;
+$fsn-blue: #1769AA;
+$fsn-blue2: #2878B5;
+$fsn-teal: #0F766E;
+$fsn-bg: #F4F7FB;
+$fsn-card: #FFFFFF;
+$fsn-text: #26384A;
+$fsn-muted: #718096;
+/* #718096 is ~4.0:1 on white; small muted text uses a darker step of the
+   same hue to keep WCAG AA 4.5:1. #718096 is still used for borders/icons. */
+$fsn-muted-text: #5A6A7E;
+$fsn-border: #DCE4ED;
+$fsn-success: #237A45;
+$fsn-warning: #D99A24;
+$fsn-error: #B42318;
+
+.fsn-root {
+  color: $fsn-text;
+  background-color: $fsn-bg;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.fsn-root * {
+  box-sizing: border-box;
+}
+
+.fsn-root.fsn-flush {
+  padding: 0;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+/* ---------- focus ---------- */
+.fsn-root a:focus-visible,
+.fsn-root button:focus-visible,
+.fsn-root input:focus-visible,
+.fsn-root select:focus-visible,
+.fsn-root textarea:focus-visible,
+.fsn-root [tabindex]:focus-visible {
+  outline: 3px solid $fsn-blue2;
+  outline-offset: 2px;
+}
+
+/* ---------- typography ---------- */
+.fsn-root .fsn-h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: $fsn-navy;
+  margin: 0 0 8px;
+}
+
+.fsn-root .fsn-h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: $fsn-navy;
+  margin: 0 0 12px;
+}
+
+.fsn-root .fsn-h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: $fsn-navy;
+  margin: 16px 0 8px;
+}
+
+.fsn-root .fsn-muted {
+  color: $fsn-muted-text;
+}
+
+.fsn-root .fsn-help {
+  color: $fsn-muted-text;
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+/* ---------- cards &amp; grid ---------- */
+.fsn-root .fsn-card {
+  background-color: $fsn-card;
+  border: 1px solid $fsn-border;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(16, 43, 70, 0.08);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.fsn-root .fsn-card-head .fsn-h2 {
+  margin: 0;
+}
+
+.fsn-root .fsn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-grid-wide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-stat {
+  background-color: $fsn-card;
+  border: 1px solid $fsn-border;
+  border-top: 4px solid $fsn-blue;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(16, 43, 70, 0.08);
+  padding: 16px;
+}
+
+.fsn-root .fsn-stat-warning { border-top-color: $fsn-warning; }
+.fsn-root .fsn-stat-success { border-top-color: $fsn-success; }
+.fsn-root .fsn-stat-error { border-top-color: $fsn-error; }
+.fsn-root .fsn-stat-teal { border-top-color: $fsn-teal; }
+.fsn-root .fsn-stat-navy { border-top-color: $fsn-navy; }
+
+.fsn-root .fsn-stat-label {
+  display: block;
+  color: $fsn-muted-text;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fsn-root .fsn-stat-value {
+  display: block;
+  color: $fsn-navy;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* ---------- buttons ---------- */
+.fsn-root .fsn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fsn-root .fsn-btn {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid $fsn-blue;
+  background-color: $fsn-blue;
+  color: #FFFFFF;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fsn-root .fsn-btn:hover,
+.fsn-root .fsn-btn:focus {
+  background-color: $fsn-navy;
+  border-color: $fsn-navy;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.fsn-root .fsn-btn-secondary {
+  background-color: #FFFFFF;
+  color: $fsn-blue;
+  border-color: $fsn-blue;
+}
+
+.fsn-root .fsn-btn-secondary:hover,
+.fsn-root .fsn-btn-secondary:focus {
+  background-color: $fsn-bg;
+  color: $fsn-navy;
+  border-color: $fsn-navy;
+}
+
+.fsn-root .fsn-btn-teal { background-color: $fsn-teal; border-color: $fsn-teal; }
+.fsn-root .fsn-btn-success { background-color: $fsn-success; border-color: $fsn-success; }
+.fsn-root .fsn-btn-danger { background-color: $fsn-error; border-color: $fsn-error; }
+
+.fsn-root .fsn-btn-sm {
+  font-size: 13px;
+  padding: 4px 10px;
+  margin: 2px 4px 2px 0;
+}
+
+.fsn-root .fsn-btn[disabled],
+.fsn-root .fsn-btn[disabled]:hover,
+.fsn-root .fsn-btn[disabled]:focus {
+  background-color: $fsn-border;
+  border-color: $fsn-border;
+  color: $fsn-text;
+  cursor: not-allowed;
+}
+
+/* ---------- tables ---------- */
+.fsn-root .fsn-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.fsn-root .fsn-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  background-color: $fsn-card;
+}
+
+.fsn-root .fsn-table th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: $fsn-navy;
+  background-color: $fsn-bg;
+  border-bottom: 2px solid $fsn-border;
+  padding: 10px 8px;
+  white-space: nowrap;
+}
+
+.fsn-root .fsn-table td {
+  border-bottom: 1px solid $fsn-border;
+  padding: 10px 8px;
+  vertical-align: top;
+}
+
+.fsn-root .fsn-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ---------- badges ---------- */
+.fsn-root .fsn-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 3px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+  background-color: $fsn-border;
+  color: $fsn-text;
+}
+
+.fsn-root .fsn-badge-warning { background-color: $fsn-warning; color: $fsn-text; }
+.fsn-root .fsn-badge-success { background-color: $fsn-success; color: #FFFFFF; }
+.fsn-root .fsn-badge-error { background-color: $fsn-error; color: #FFFFFF; }
+.fsn-root .fsn-badge-blue { background-color: $fsn-blue; color: #FFFFFF; }
+.fsn-root .fsn-badge-neutral { background-color: $fsn-border; color: $fsn-text; }
+
+/* ---------- alerts / states ---------- */
+.fsn-root .fsn-alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid $fsn-border;
+  border-left: 4px solid $fsn-blue;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-alert-success { border-left-color: $fsn-success; }
+.fsn-root .fsn-alert-error { border-left-color: $fsn-error; }
+.fsn-root .fsn-alert-info { border-left-color: $fsn-blue; }
+.fsn-root .fsn-alert-warning { border-left-color: $fsn-warning; }
+
+.fsn-root .fsn-alert-close {
+  background-color: transparent;
+  border: 1px solid $fsn-border;
+  border-radius: 6px;
+  color: $fsn-text;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.fsn-root .fsn-empty {
+  text-align: center;
+  color: $fsn-muted-text;
+  padding: 20px 8px;
+  margin: 0;
+}
+
+.fsn-root .fsn-note {
+  color: $fsn-muted-text;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.fsn-root .fsn-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $fsn-muted-text;
+  font-weight: 600;
+  padding: 8px 0;
+}
+
+.fsn-root .fsn-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid $fsn-border;
+  border-top-color: $fsn-blue;
+  border-radius: 50%;
+  animation: fsn-spin 0.8s linear infinite;
+}
+
+@keyframes fsn-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fsn-root .fsn-spinner { animation-duration: 2.4s; }
+}
+
+.fsn-root .fsn-denied {
+  text-align: center;
+  border-top: 4px solid $fsn-error;
+}
+
+/* ---------- definition list / stepper ---------- */
+.fsn-root .fsn-dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.fsn-root .fsn-dl dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: $fsn-muted-text;
+}
+
+.fsn-root .fsn-dl dd {
+  margin: 2px 0 0;
+  word-break: break-word;
+}
+
+.fsn-root .fsn-stepper {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.fsn-root .fsn-step {
+  border: 1px solid $fsn-border;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background-color: #FFFFFF;
+  font-size: 13px;
+}
+
+.fsn-root .fsn-step-done { border-color: $fsn-success; color: $fsn-success; font-weight: 600; }
+.fsn-root .fsn-step-current { background-color: $fsn-blue; border-color: $fsn-blue; color: #FFFFFF; font-weight: 700; }
+.fsn-root .fsn-step-error { background-color: $fsn-error; border-color: $fsn-error; color: #FFFFFF; font-weight: 700; }
+.fsn-root .fsn-step-na { color: $fsn-muted-text; border-style: dashed; }
+
+/* ---------- forms ---------- */
+.fsn-root .fsn-field {
+  margin-bottom: 12px;
+}
+
+.fsn-root .fsn-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.fsn-root .fsn-input,
+.fsn-root .fsn-textarea,
+.fsn-root .fsn-select {
+  width: 100%;
+  border: 1px solid $fsn-muted;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: $fsn-text;
+  background-color: #FFFFFF;
+}
+
+.fsn-root .fsn-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.fsn-root .fsn-error-text {
+  color: $fsn-error;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+/* ---------- modal ---------- */
+.fsn-root .fsn-modal-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1050;
+  background-color: rgba(16, 43, 70, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.fsn-root .fsn-modal {
+  background-color: #FFFFFF;
+  color: $fsn-text;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(16, 43, 70, 0.25);
+}
+
+.fsn-root .fsn-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  border-bottom: 1px solid $fsn-border;
+}
+
+.fsn-root .fsn-modal-header .fsn-h2 {
+  margin: 0;
+}
+
+.fsn-root .fsn-modal-body {
+  padding: 16px 20px;
+}
+
+.fsn-root .fsn-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid $fsn-border;
+}
+
+.fsn-root .fsn-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fsn-root .fsn-list li {
+  border-bottom: 1px solid $fsn-border;
+  padding: 8px 0;
+}
+
+/* ---------- header / footer chrome ---------- */
+.fsn-root .fsn-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: $fsn-navy;
+  color: #FFFFFF;
+  padding: 14px 20px;
+  border-radius: 10px 10px 0 0;
+}
+
+.fsn-root .fsn-brand {
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fsn-root .fsn-brand:hover,
+.fsn-root .fsn-brand:focus {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.fsn-root .fsn-topnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.fsn-root .fsn-toplink {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.fsn-root .fsn-toplink:hover,
+.fsn-root .fsn-toplink:focus {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.fsn-root .fsn-topbar a:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.fsn-root .fsn-titlebar {
+  background-color: $fsn-card;
+  border: 1px solid $fsn-border;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-titlebar .fsn-h1 {
+  margin: 0;
+}
+
+.fsn-root .fsn-titlebar p {
+  margin: 4px 0 0;
+}
+
+.fsn-root .fsn-footer {
+  background-color: $fsn-navy;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.fsn-root .fsn-footer a {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.fsn-root .fsn-footer a:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.fsn-root .fsn-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.fsn-root .fsn-footer h2 {
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.fsn-root .fsn-footer p {
+  margin: 0 0 4px;
+}
+
+.fsn-root .fsn-copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  margin-top: 16px;
+  padding-top: 12px;
+  font-size: 13px;
+}
+
+.fsn-root .fsn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .fsn-root { padding: 10px; }
+  .fsn-root .fsn-card { padding: 14px; }
+  .fsn-root .fsn-stat-value { font-size: 22px; }
+  .fsn-root .fsn-topbar { padding: 12px 14px; }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Requester dashboard: own requests and outage complaints, summary cards, details and status tracking.</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>fsnoc_v2_requester</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>FSNOC v2 Requester Dashboard</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+    var T_REQ = 'x_2335532_field_0_ufs_request';
+    var T_OUT = 'x_2335532_field_0_ufs_outage';
+    var R_REQUESTER = 'x_2335532_field_0.ufs_requester';
+    var R_ADMIN = 'x_2335532_field_0.ufs_admin';
+    var PAGE_SIZE = 20;
+    var EMPTY = '\u2014';
+
+    var STATE_CLASS = {
+        '1': 'fsn-badge-warning', '2': 'fsn-badge-warning', '3': 'fsn-badge-warning', '4': 'fsn-badge-warning',
+        '5': 'fsn-badge-success', '6': 'fsn-badge-error', '7': 'fsn-badge-blue', '8': 'fsn-badge-blue',
+        '9': 'fsn-badge-success', '10': 'fsn-badge-success'
+    };
+    /* Lifecycle used by the Track Status stepper (labels mirror the state choice list). */
+    var LIFECYCLE = [
+        { value: '1', label: 'Submitted' }, { value: '2', label: 'Under Review' },
+        { value: '3', label: 'Pending Clarification' }, { value: '4', label: 'Pending Acceptance' },
+        { value: '5', label: 'Accepted' }, { value: '6', label: 'Rejected' },
+        { value: '7', label: 'Assigned' }, { value: '8', label: 'Work in Progress' },
+        { value: '9', label: 'Resolved' }, { value: '10', label: 'Closed' }
+    ];
+
+    data.authorized = false;
+    data.result = null;
+
+    /* 1. Role check first */
+    if (!(gs.hasRole(R_REQUESTER) || gs.hasRole(R_ADMIN))) {
+        data.authorized = false;
+        return;
+    }
+    data.authorized = true;
+    var me = gs.getUserID();
+
+    function str(v) {
+        return (v === null || v === undefined) ? '' : String(v);
+    }
+    function isSysId(v) {
+        return /^[0-9a-f]{32}$/.test(str(v));
+    }
+    function dv(gr, f) {
+        var v = gr.getDisplayValue(f);
+        return (v === null || v === undefined || String(v) === '') ? EMPTY : String(v);
+    }
+    function toPage(v) {
+        var n = parseInt(v, 10);
+        return (isNaN(n) || n < 1) ? 1 : n;
+    }
+    function own(gr) {
+        var q = gr.addQuery('service_connection.customer', me);
+        q.addOrCondition('opened_by', me);
+    }
+    function ownOutage(gr) {
+        var q = gr.addQuery('reported_by', me);
+        q.addOrCondition('service_connection.customer', me);
+    }
+    function countOf(table, ownFn) {
+        var ga = new GlideAggregate(table);
+        ownFn(ga);
+        ga.addAggregate('COUNT');
+        ga.query();
+        return ga.next() ? (parseInt(ga.getAggregate('COUNT'), 10) || 0) : 0;
+    }
+
+    function loadSummary() {
+        var s = { total: 0, pending: 0, inProgress: 0, completed: 0 };
+        var ga = new GlideAggregate(T_REQ);
+        own(ga);
+        ga.addAggregate('COUNT');
+        ga.groupBy('state');
+        ga.query();
+        while (ga.next()) {
+            var st = str(ga.getValue('state'));
+            var n = parseInt(ga.getAggregate('COUNT'), 10) || 0;
+            s.total += n;
+            if (st === '1' || st === '2' || st === '3' || st === '4') { s.pending += n; }
+            else if (st === '7' || st === '8') { s.inProgress += n; }
+            else if (st === '9' || st === '10') { s.completed += n; }
+        }
+        return s;
+    }
+
+    function loadRequests(page) {
+        var total = countOf(T_REQ, own);
+        var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (page > pages) { page = pages; }
+        var rows = [];
+        var gr = new GlideRecordSecure(T_REQ);
+        own(gr);
+        gr.orderByDesc('sys_created_on');
+        gr.chooseWindow((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+        gr.query();
+        while (gr.next()) {
+            var st = str(gr.getValue('state'));
+            rows.push({
+                sys_id: gr.getUniqueValue(),
+                number: dv(gr, 'number'),
+                category: dv(gr, 'request_category'),
+                subtype: dv(gr, 'request_subtype'),
+                created: dv(gr, 'sys_created_on'),
+                area: dv(gr, 'area'),
+                state: dv(gr, 'state'),
+                stateClass: STATE_CLASS[st] || 'fsn-badge-neutral',
+                priority: dv(gr, 'priority')
+            });
+        }
+        return { rows: rows, total: total, page: page, pages: pages };
+    }
+
+    function loadOutages(page) {
+        var total = countOf(T_OUT, ownOutage);
+        var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (page > pages) { page = pages; }
+        var rows = [];
+        var gr = new GlideRecordSecure(T_OUT);
+        ownOutage(gr);
+        gr.orderByDesc('sys_created_on');
+        gr.chooseWindow((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+        gr.query();
+        while (gr.next()) {
+            rows.push({
+                sys_id: gr.getUniqueValue(),
+                number: dv(gr, 'number'),
+                subtype: dv(gr, 'request_subtype'),
+                scope: dv(gr, 'outage_scope'),
+                area: dv(gr, 'area'),
+                consolidated: dv(gr, 'consolidated_request.number'),
+                created: dv(gr, 'sys_created_on')
+            });
+        }
+        return { rows: rows, total: total, page: page, pages: pages };
+    }
+
+    function buildSteps(st) {
+        var steps = [];
+        var rejected = st === '6';
+        var curIdx = -1;
+        for (var i = 0; i < LIFECYCLE.length; i++) {
+            if (LIFECYCLE[i].value === st) { curIdx = i; }
+        }
+        for (var k = 0; k < LIFECYCLE.length; k++) {
+            var v = LIFECYCLE[k].value;
+            var status = 'todo';
+            if (rejected) {
+                if (k < 4) { status = 'done'; }
+                else if (v === '6') { status = 'error'; }
+                else { status = 'na'; }
+            } else if (v === '6') {
+                status = 'na';
+            } else if (k < curIdx) {
+                status = 'done';
+            } else if (k === curIdx) {
+                status = 'current';
+            }
+            steps.push({ value: v, label: LIFECYCLE[k].label, status: status });
+        }
+        return steps;
+    }
+
+    function detail(sysId) {
+        /* Validate id format, then existence + ownership (re-validated server-side) */
+        if (!isSysId(sysId)) {
+            return { result: { success: false, message: 'Invalid request id.' } };
+        }
+        var gr = new GlideRecordSecure(T_REQ);
+        gr.addQuery('sys_id', str(sysId));
+        own(gr);
+        gr.setLimit(1);
+        gr.query();
+        if (!gr.next()) {
+            return { result: { success: false, message: 'Request not found or you do not have access to it.' } };
+        }
+        var st = str(gr.getValue('state'));
+        var defs = [
+            ['number', 'Number'], ['request_category', 'Category'], ['request_subtype', 'Subtype'],
+            ['description', 'Description'], ['state', 'State'], ['priority', 'Priority'],
+            ['area', 'Area'], ['street', 'Street'], ['door_number', 'Door Number'],
+            ['transformer', 'Transformer'], ['feeder', 'Feeder'], ['substation', 'Substation'],
+            ['sys_created_on', 'Created'], ['sys_updated_on', 'Updated']
+        ];
+        var fields = [];
+        for (var i = 0; i < defs.length; i++) {
+            fields.push({ label: defs[i][1], value: dv(gr, defs[i][0]) });
+        }
+        return {
+            result: { success: true, message: '' },
+            detail: {
+                sys_id: gr.getUniqueValue(),
+                number: dv(gr, 'number'),
+                state: dv(gr, 'state'),
+                stateClass: STATE_CLASS[st] || 'fsn-badge-neutral',
+                rejected: st === '6',
+                fields: fields,
+                steps: buildSteps(st)
+            }
+        };
+    }
+
+    var action = (input && input.action) ? str(input.action) : 'load';
+
+    try {
+        if (action === 'detail') {
+            var d = detail(input.sys_id);
+            data.result = d.result;
+            data.detail = d.detail || null;
+            return;
+        }
+        data.summary = loadSummary();
+        data.requests = loadRequests(toPage(input && input.page));
+        data.outages = loadOutages(toPage(input && input.outage_page));
+    } catch (e) {
+        gs.error('fsnoc_v2_requester: ' + e);
+        data.result = { success: false, message: 'Unable to load dashboard data. Please try again later.' };
+    }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 09:54:06</sys_created_on>
+        <sys_id>73a62217f81b47e6929db6a6960bd109</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC v2 Requester Dashboard</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_73a62217f81b47e6929db6a6960bd109</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 09:54:06</sys_updated_on>
+        <template><![CDATA[<div class="fsn-root">
+  <div ng-if="!c.data.authorized" class="fsn-card fsn-denied" role="alert">
+    <h2 class="fsn-h2">Access restricted</h2>
+    <p class="fsn-muted">You need the FSNOC Requester role to view this dashboard. Please contact the FSNOC administrator if you believe this is an error.</p>
+  </div>
+
+  <div ng-if="c.data.authorized">
+    <div ng-if="c.alert" class="fsn-alert" ng-class="'fsn-alert-' + c.alert.type" role="alert">
+      <span>{{c.alert.message}}</span>
+      <button type="button" class="fsn-alert-close" ng-click="c.dismissAlert()" aria-label="Dismiss message">Close</button>
+    </div>
+
+    <div ng-if="c.loading" class="fsn-loading" role="status" aria-live="polite">
+      <span class="fsn-spinner" aria-hidden="true"></span><span>Loading&hellip;</span>
+    </div>
+
+    <section aria-label="Request summary" class="fsn-grid">
+      <div class="fsn-stat fsn-stat-navy"><span class="fsn-stat-label">Total Requests</span><span class="fsn-stat-value">{{c.data.summary.total || 0}}</span></div>
+      <div class="fsn-stat fsn-stat-warning"><span class="fsn-stat-label">Pending</span><span class="fsn-stat-value">{{c.data.summary.pending || 0}}</span></div>
+      <div class="fsn-stat"><span class="fsn-stat-label">In Progress</span><span class="fsn-stat-value">{{c.data.summary.inProgress || 0}}</span></div>
+      <div class="fsn-stat fsn-stat-success"><span class="fsn-stat-label">Completed</span><span class="fsn-stat-value">{{c.data.summary.completed || 0}}</span></div>
+    </section>
+
+    <section class="fsn-card" aria-labelledby="{{c.uid}}-qa">
+      <h2 class="fsn-h2" id="{{c.uid}}-qa">Quick Actions</h2>
+      <div class="fsn-actions">
+        <a class="fsn-btn" ng-href="{{c.links.newConnection}}">New Connection</a>
+        <a class="fsn-btn fsn-btn-teal" ng-href="{{c.links.meterFault}}">Report Meter Fault</a>
+        <a class="fsn-btn fsn-btn-teal" ng-href="{{c.links.outage}}">Report Power Outage</a>
+        <button type="button" class="fsn-btn fsn-btn-secondary" ng-click="c.refresh()" ng-disabled="c.loading">Refresh</button>
+        <a class="fsn-btn fsn-btn-secondary" ng-href="{{c.links.logout}}">Logout</a>
+      </div>
+    </section>
+
+    <section class="fsn-card" aria-labelledby="{{c.uid}}-req">
+      <div class="fsn-card-head">
+        <h2 class="fsn-h2" id="{{c.uid}}-req">My Requests</h2>
+        <span class="fsn-muted">{{c.data.requests.total || 0}} total</span>
+      </div>
+      <p class="fsn-empty" ng-if="!c.data.requests.rows.length">You have no service requests yet. Use the quick actions above to raise one.</p>
+      <div class="fsn-table-wrap" ng-if="c.data.requests.rows.length">
+        <table class="fsn-table">
+          <caption class="fsn-sr-only">My service requests</caption>
+          <thead>
+            <tr>
+              <th scope="col">Number</th><th scope="col">Category</th><th scope="col">Subtype</th><th scope="col">Created</th>
+              <th scope="col">Area</th><th scope="col">Status</th><th scope="col">Priority</th><th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="r in c.data.requests.rows track by r.sys_id">
+              <td>{{r.number}}</td>
+              <td>{{r.category}}</td>
+              <td>{{r.subtype}}</td>
+              <td>{{r.created}}</td>
+              <td>{{r.area}}</td>
+              <td><span class="fsn-badge" ng-class="r.stateClass">{{r.state}}</span></td>
+              <td>{{r.priority}}</td>
+              <td>
+                <button type="button" class="fsn-btn fsn-btn-sm" ng-click="c.open(r, 'detail')" ng-disabled="c.busy">View Details</button>
+                <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.open(r, 'track')" ng-disabled="c.busy">Track Status</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fsn-pager" ng-if="c.data.requests.pages > 1">
+        <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.goPage(c.data.requests.page - 1)" ng-disabled="c.loading || c.data.requests.page <= 1">Previous</button>
+        <span>Page {{c.data.requests.page}} of {{c.data.requests.pages}}</span>
+        <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.goPage(c.data.requests.page + 1)" ng-disabled="c.loading || c.data.requests.page >= c.data.requests.pages">Next</button>
+      </div>
+    </section>
+
+    <section class="fsn-card" aria-labelledby="{{c.uid}}-out">
+      <div class="fsn-card-head">
+        <h2 class="fsn-h2" id="{{c.uid}}-out">My Outage Complaints</h2>
+        <span class="fsn-muted">{{c.data.outages.total || 0}} total</span>
+      </div>
+      <p class="fsn-empty" ng-if="!c.data.outages.rows.length">You have not reported any outages.</p>
+      <div class="fsn-table-wrap" ng-if="c.data.outages.rows.length">
+        <table class="fsn-table">
+          <caption class="fsn-sr-only">My outage complaints</caption>
+          <thead>
+            <tr>
+              <th scope="col">Number</th><th scope="col">Subtype</th><th scope="col">Scope</th>
+              <th scope="col">Area</th><th scope="col">Consolidated Request</th><th scope="col">Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="o in c.data.outages.rows track by o.sys_id">
+              <td>{{o.number}}</td><td>{{o.subtype}}</td><td>{{o.scope}}</td>
+              <td>{{o.area}}</td><td>{{o.consolidated}}</td><td>{{o.created}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fsn-pager" ng-if="c.data.outages.pages > 1">
+        <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.goOutagePage(c.data.outages.page - 1)" ng-disabled="c.loading || c.data.outages.page <= 1">Previous</button>
+        <span>Page {{c.data.outages.page}} of {{c.data.outages.pages}}</span>
+        <button type="button" class="fsn-btn fsn-btn-sm fsn-btn-secondary" ng-click="c.goOutagePage(c.data.outages.page + 1)" ng-disabled="c.loading || c.data.outages.page >= c.data.outages.pages">Next</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="fsn-modal-overlay" ng-if="c.modal" ng-keydown="c.onModalKey($event)">
+    <div class="fsn-modal" role="dialog" aria-modal="true" aria-labelledby="{{c.uid}}-modal-title" id="{{c.uid}}-modal" tabindex="-1">
+      <div class="fsn-modal-header">
+        <h2 class="fsn-h2" id="{{c.uid}}-modal-title">{{c.modal.mode === 'track' ? 'Track Status' : 'Request Details'}} &ndash; {{c.modal.number}}</h2>
+        <button type="button" class="fsn-alert-close" ng-click="c.closeModal()" aria-label="Close dialog">Close</button>
+      </div>
+      <div class="fsn-modal-body">
+        <div ng-if="c.modal.loading" class="fsn-loading" role="status"><span class="fsn-spinner" aria-hidden="true"></span><span>Loading&hellip;</span></div>
+        <div ng-if="c.modal.error" class="fsn-alert fsn-alert-error" role="alert"><span>{{c.modal.error}}</span></div>
+
+        <dl class="fsn-dl" ng-if="c.modal.detail && c.modal.mode === 'detail'">
+          <div ng-repeat="f in c.modal.detail.fields track by $index">
+            <dt>{{f.label}}</dt><dd>{{f.value}}</dd>
+          </div>
+        </dl>
+
+        <div ng-if="c.modal.detail && c.modal.mode === 'track'">
+          <p>Current status: <span class="fsn-badge" ng-class="c.modal.detail.stateClass">{{c.modal.detail.state}}</span></p>
+          <div ng-if="c.modal.detail.rejected" class="fsn-alert fsn-alert-error" role="alert"><span>This request was rejected. No further lifecycle steps apply.</span></div>
+          <ol class="fsn-stepper" aria-label="Request lifecycle">
+            <li ng-repeat="s in c.modal.detail.steps track by s.value" class="fsn-step" ng-class="'fsn-step-' + s.status" ng-attr-aria-current="{{s.status === 'current' || s.status === 'error' ? 'step' : undefined}}">
+              {{s.label}}<span class="fsn-sr-only" ng-if="s.status === 'done'"> (completed)</span><span class="fsn-sr-only" ng-if="s.status === 'current'"> (current)</span><span class="fsn-sr-only" ng-if="s.status === 'error'"> (terminal &ndash; rejected)</span><span class="fsn-sr-only" ng-if="s.status === 'na'"> (not applicable)</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div class="fsn-modal-footer">
+        <button type="button" class="fsn-btn fsn-btn-secondary" ng-click="c.closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

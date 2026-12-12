@@ -1,0 +1,704 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function ($scope) {
+    var c = this;
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ==========================================================================
+   FSNOC v2 shared design vocabulary (.fsn-*)
+   Duplicated verbatim in every fsnoc_v2_* widget so each widget is
+   self-contained. Keep all copies in sync when editing.
+   ========================================================================== */
+$fsn-navy: #102B46;
+$fsn-blue: #1769AA;
+$fsn-blue2: #2878B5;
+$fsn-teal: #0F766E;
+$fsn-bg: #F4F7FB;
+$fsn-card: #FFFFFF;
+$fsn-text: #26384A;
+$fsn-muted: #718096;
+/* #718096 is ~4.0:1 on white; small muted text uses a darker step of the
+   same hue to keep WCAG AA 4.5:1. #718096 is still used for borders/icons. */
+$fsn-muted-text: #5A6A7E;
+$fsn-border: #DCE4ED;
+$fsn-success: #237A45;
+$fsn-warning: #D99A24;
+$fsn-error: #B42318;
+
+.fsn-root {
+  color: $fsn-text;
+  background-color: $fsn-bg;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.fsn-root * {
+  box-sizing: border-box;
+}
+
+.fsn-root.fsn-flush {
+  padding: 0;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+/* ---------- focus ---------- */
+.fsn-root a:focus-visible,
+.fsn-root button:focus-visible,
+.fsn-root input:focus-visible,
+.fsn-root select:focus-visible,
+.fsn-root textarea:focus-visible,
+.fsn-root [tabindex]:focus-visible {
+  outline: 3px solid $fsn-blue2;
+  outline-offset: 2px;
+}
+
+/* ---------- typography ---------- */
+.fsn-root .fsn-h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: $fsn-navy;
+  margin: 0 0 8px;
+}
+
+.fsn-root .fsn-h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: $fsn-navy;
+  margin: 0 0 12px;
+}
+
+.fsn-root .fsn-h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: $fsn-navy;
+  margin: 16px 0 8px;
+}
+
+.fsn-root .fsn-muted {
+  color: $fsn-muted-text;
+}
+
+.fsn-root .fsn-help {
+  color: $fsn-muted-text;
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+/* ---------- cards &amp; grid ---------- */
+.fsn-root .fsn-card {
+  background-color: $fsn-card;
+  border: 1px solid $fsn-border;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(16, 43, 70, 0.08);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.fsn-root .fsn-card-head .fsn-h2 {
+  margin: 0;
+}
+
+.fsn-root .fsn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-grid-wide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-stat {
+  background-color: $fsn-card;
+  border: 1px solid $fsn-border;
+  border-top: 4px solid $fsn-blue;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(16, 43, 70, 0.08);
+  padding: 16px;
+}
+
+.fsn-root .fsn-stat-warning { border-top-color: $fsn-warning; }
+.fsn-root .fsn-stat-success { border-top-color: $fsn-success; }
+.fsn-root .fsn-stat-error { border-top-color: $fsn-error; }
+.fsn-root .fsn-stat-teal { border-top-color: $fsn-teal; }
+.fsn-root .fsn-stat-navy { border-top-color: $fsn-navy; }
+
+.fsn-root .fsn-stat-label {
+  display: block;
+  color: $fsn-muted-text;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fsn-root .fsn-stat-value {
+  display: block;
+  color: $fsn-navy;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* ---------- buttons ---------- */
+.fsn-root .fsn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fsn-root .fsn-btn {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid $fsn-blue;
+  background-color: $fsn-blue;
+  color: #FFFFFF;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fsn-root .fsn-btn:hover,
+.fsn-root .fsn-btn:focus {
+  background-color: $fsn-navy;
+  border-color: $fsn-navy;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.fsn-root .fsn-btn-secondary {
+  background-color: #FFFFFF;
+  color: $fsn-blue;
+  border-color: $fsn-blue;
+}
+
+.fsn-root .fsn-btn-secondary:hover,
+.fsn-root .fsn-btn-secondary:focus {
+  background-color: $fsn-bg;
+  color: $fsn-navy;
+  border-color: $fsn-navy;
+}
+
+.fsn-root .fsn-btn-teal { background-color: $fsn-teal; border-color: $fsn-teal; }
+.fsn-root .fsn-btn-success { background-color: $fsn-success; border-color: $fsn-success; }
+.fsn-root .fsn-btn-danger { background-color: $fsn-error; border-color: $fsn-error; }
+
+.fsn-root .fsn-btn-sm {
+  font-size: 13px;
+  padding: 4px 10px;
+  margin: 2px 4px 2px 0;
+}
+
+.fsn-root .fsn-btn[disabled],
+.fsn-root .fsn-btn[disabled]:hover,
+.fsn-root .fsn-btn[disabled]:focus {
+  background-color: $fsn-border;
+  border-color: $fsn-border;
+  color: $fsn-text;
+  cursor: not-allowed;
+}
+
+/* ---------- tables ---------- */
+.fsn-root .fsn-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.fsn-root .fsn-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  background-color: $fsn-card;
+}
+
+.fsn-root .fsn-table th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: $fsn-navy;
+  background-color: $fsn-bg;
+  border-bottom: 2px solid $fsn-border;
+  padding: 10px 8px;
+  white-space: nowrap;
+}
+
+.fsn-root .fsn-table td {
+  border-bottom: 1px solid $fsn-border;
+  padding: 10px 8px;
+  vertical-align: top;
+}
+
+.fsn-root .fsn-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ---------- badges ---------- */
+.fsn-root .fsn-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 3px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+  background-color: $fsn-border;
+  color: $fsn-text;
+}
+
+.fsn-root .fsn-badge-warning { background-color: $fsn-warning; color: $fsn-text; }
+.fsn-root .fsn-badge-success { background-color: $fsn-success; color: #FFFFFF; }
+.fsn-root .fsn-badge-error { background-color: $fsn-error; color: #FFFFFF; }
+.fsn-root .fsn-badge-blue { background-color: $fsn-blue; color: #FFFFFF; }
+.fsn-root .fsn-badge-neutral { background-color: $fsn-border; color: $fsn-text; }
+
+/* ---------- alerts / states ---------- */
+.fsn-root .fsn-alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid $fsn-border;
+  border-left: 4px solid $fsn-blue;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-alert-success { border-left-color: $fsn-success; }
+.fsn-root .fsn-alert-error { border-left-color: $fsn-error; }
+.fsn-root .fsn-alert-info { border-left-color: $fsn-blue; }
+.fsn-root .fsn-alert-warning { border-left-color: $fsn-warning; }
+
+.fsn-root .fsn-alert-close {
+  background-color: transparent;
+  border: 1px solid $fsn-border;
+  border-radius: 6px;
+  color: $fsn-text;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.fsn-root .fsn-empty {
+  text-align: center;
+  color: $fsn-muted-text;
+  padding: 20px 8px;
+  margin: 0;
+}
+
+.fsn-root .fsn-note {
+  color: $fsn-muted-text;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.fsn-root .fsn-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $fsn-muted-text;
+  font-weight: 600;
+  padding: 8px 0;
+}
+
+.fsn-root .fsn-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid $fsn-border;
+  border-top-color: $fsn-blue;
+  border-radius: 50%;
+  animation: fsn-spin 0.8s linear infinite;
+}
+
+@keyframes fsn-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fsn-root .fsn-spinner { animation-duration: 2.4s; }
+}
+
+.fsn-root .fsn-denied {
+  text-align: center;
+  border-top: 4px solid $fsn-error;
+}
+
+/* ---------- definition list / stepper ---------- */
+.fsn-root .fsn-dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.fsn-root .fsn-dl dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: $fsn-muted-text;
+}
+
+.fsn-root .fsn-dl dd {
+  margin: 2px 0 0;
+  word-break: break-word;
+}
+
+.fsn-root .fsn-stepper {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.fsn-root .fsn-step {
+  border: 1px solid $fsn-border;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background-color: #FFFFFF;
+  font-size: 13px;
+}
+
+.fsn-root .fsn-step-done { border-color: $fsn-success; color: $fsn-success; font-weight: 600; }
+.fsn-root .fsn-step-current { background-color: $fsn-blue; border-color: $fsn-blue; color: #FFFFFF; font-weight: 700; }
+.fsn-root .fsn-step-error { background-color: $fsn-error; border-color: $fsn-error; color: #FFFFFF; font-weight: 700; }
+.fsn-root .fsn-step-na { color: $fsn-muted-text; border-style: dashed; }
+
+/* ---------- forms ---------- */
+.fsn-root .fsn-field {
+  margin-bottom: 12px;
+}
+
+.fsn-root .fsn-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.fsn-root .fsn-input,
+.fsn-root .fsn-textarea,
+.fsn-root .fsn-select {
+  width: 100%;
+  border: 1px solid $fsn-muted;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: $fsn-text;
+  background-color: #FFFFFF;
+}
+
+.fsn-root .fsn-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.fsn-root .fsn-error-text {
+  color: $fsn-error;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+/* ---------- modal ---------- */
+.fsn-root .fsn-modal-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1050;
+  background-color: rgba(16, 43, 70, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.fsn-root .fsn-modal {
+  background-color: #FFFFFF;
+  color: $fsn-text;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(16, 43, 70, 0.25);
+}
+
+.fsn-root .fsn-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  border-bottom: 1px solid $fsn-border;
+}
+
+.fsn-root .fsn-modal-header .fsn-h2 {
+  margin: 0;
+}
+
+.fsn-root .fsn-modal-body {
+  padding: 16px 20px;
+}
+
+.fsn-root .fsn-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid $fsn-border;
+}
+
+.fsn-root .fsn-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fsn-root .fsn-list li {
+  border-bottom: 1px solid $fsn-border;
+  padding: 8px 0;
+}
+
+/* ---------- header / footer chrome ---------- */
+.fsn-root .fsn-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: $fsn-navy;
+  color: #FFFFFF;
+  padding: 14px 20px;
+  border-radius: 10px 10px 0 0;
+}
+
+.fsn-root .fsn-brand {
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fsn-root .fsn-brand:hover,
+.fsn-root .fsn-brand:focus {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.fsn-root .fsn-topnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.fsn-root .fsn-toplink {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.fsn-root .fsn-toplink:hover,
+.fsn-root .fsn-toplink:focus {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.fsn-root .fsn-topbar a:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.fsn-root .fsn-titlebar {
+  background-color: $fsn-card;
+  border: 1px solid $fsn-border;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+}
+
+.fsn-root .fsn-titlebar .fsn-h1 {
+  margin: 0;
+}
+
+.fsn-root .fsn-titlebar p {
+  margin: 4px 0 0;
+}
+
+.fsn-root .fsn-footer {
+  background-color: $fsn-navy;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.fsn-root .fsn-footer a {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.fsn-root .fsn-footer a:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.fsn-root .fsn-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.fsn-root .fsn-footer h2 {
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.fsn-root .fsn-footer p {
+  margin: 0 0 4px;
+}
+
+.fsn-root .fsn-copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  margin-top: 16px;
+  padding-top: 12px;
+  font-size: 13px;
+}
+
+.fsn-root .fsn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .fsn-root { padding: 10px; }
+  .fsn-root .fsn-card { padding: 14px; }
+  .fsn-root .fsn-stat-value { font-size: 22px; }
+  .fsn-root .fsn-topbar { padding: 12px 14px; }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Public-safe FSNOC navy header bar with branding, Home link, page title, welcome line and Login/Logout links.</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>fsnoc_v2_header</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>FSNOC v2 Dashboard Header</name>
+        <option_schema>[{"name":"title","label":"Title","type":"string","section":"Presentation","default_value":""},{"name":"subtitle","label":"Subtitle","type":"string","section":"Presentation","default_value":""},{"name":"show_logout","label":"Show Logout","type":"boolean","section":"Behavior","default_value":"false"},{"name":"nav","label":"Extra navigation links (Label|url,Label2|url2)","type":"string","section":"Behavior","default_value":""}]</option_schema>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function () {
+    /* Public-safe header: returns only a logged-in flag, the display name and option values. */
+    function trim(s) {
+        return (s === null || s === undefined) ? '' : String(s).replace(/^\s+|\s+$/g, '');
+    }
+    function bool(v) {
+        return v === true || v === 'true';
+    }
+
+    data.loggedIn = gs.isLoggedIn() ? true : false;
+    data.displayName = data.loggedIn ? trim(gs.getUserDisplayName()) : '';
+    data.title = trim(options.title);
+    data.subtitle = trim(options.subtitle);
+    data.showLogout = bool(options.show_logout);
+    data.homeUrl = '?id=fsnoc_home_v2';
+    data.loginUrl = '?id=fsnoc_login';
+    data.logoutUrl = '/logout.do';
+
+    /* Option "nav": optional extra links, format "Label|url,Label 2|url2".
+       Only relative portal URLs ("?id=..." or "/path") are accepted. */
+    data.nav = [];
+    var raw = trim(options.nav);
+    if (raw) {
+        var parts = raw.split(',');
+        for (var i = 0; i < parts.length && i < 10; i++) {
+            var p = parts[i].split('|');
+            if (p.length !== 2) {
+                continue;
+            }
+            var label = trim(p[0]);
+            var url = trim(p[1]);
+            if (label && /^(\?|\/[^\/])/.test(url)) {
+                data.nav.push({ label: label, url: url });
+            }
+        }
+    }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 09:54:06</sys_created_on>
+        <sys_id>da7c005119614654b989ceb5d60d23db</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC v2 Dashboard Header</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_da7c005119614654b989ceb5d60d23db</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 09:54:06</sys_updated_on>
+        <template><![CDATA[<header class="fsn-root fsn-flush">
+  <div class="fsn-topbar">
+    <a class="fsn-brand" ng-href="{{c.data.homeUrl}}">FSNOC &ndash; Field Service Network Operations Center</a>
+    <nav class="fsn-topnav" aria-label="FSNOC navigation">
+      <a class="fsn-toplink" ng-href="{{c.data.homeUrl}}">Home</a>
+      <a class="fsn-toplink" ng-repeat="n in c.data.nav track by $index" ng-href="{{n.url}}">{{n.label}}</a>
+      <a class="fsn-toplink" ng-if="c.data.loggedIn && c.data.showLogout" ng-href="{{c.data.logoutUrl}}">Logout</a>
+      <a class="fsn-toplink" ng-if="!c.data.loggedIn" ng-href="{{c.data.loginUrl}}">Login</a>
+    </nav>
+  </div>
+  <div class="fsn-titlebar">
+    <h1 class="fsn-h1" ng-if="c.data.title">{{c.data.title}}</h1>
+    <p class="fsn-muted" ng-if="c.data.subtitle">{{c.data.subtitle}}</p>
+    <p ng-if="c.data.loggedIn">Welcome, <strong>{{c.data.displayName}}</strong></p>
+  </div>
+</header>
+]]></template>
+    </sp_widget>
+</record_update>
