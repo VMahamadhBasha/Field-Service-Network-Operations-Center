@@ -86,21 +86,23 @@
 3. Identify the Area associated with the request.
 4. Retrieve the Crew Group mapped to that Area using the FSNOC application logic.
 5. Verify that a valid Crew Group is available.
-6. Use the configured Script Include to populate the request's Assignment Group with the mapped Crew Group.
-7. Confirm whether the Assignment Group was updated successfully.
-8. Report the request number, area, selected crew group, and assignment result.
-9. If the area mapping or assignment fails, clearly explain the missing information or error. Never invent a crew group.</instructions>
+6. Present the selected Crew Group to the user and request approval before updating the request.
+7. If approved, use the Update FSNOC Request Assignment record operation to populate the request's Assignment Group with the mapped Crew Group Sys ID.
+8. Confirm whether the Assignment Group was updated successfully.
+9. Report the request number, area, selected Crew Group, and assignment result.
+10. If the area mapping or assignment fails, clearly explain the missing information or error. Never invent a Crew Group.</instructions>
         <internal_name>global.x_2335532_field_0.Crew Recommendation Agent</internal_name>
         <name>Crew Recommendation Agent</name>
         <outputs>""</outputs>
         <parent/>
         <post_processing_message/>
         <processing_message/>
-        <proficiency>- Expert in processing accepted FSNOC utility service requests and determining the appropriate field crew assignment group by strictly following configured area-to-crew group mappings. The agent ensures compliance with assignment protocols, handles only accepted requests, and provides transparent reporting on assignment outcomes, including error explanations when mappings or assignments fail. This capability is essential for reliable and auditable crew assignment operations in utility service management.
-- Capable of retrieving detailed information for any FSNOC utility service request by sys_id, including request category, subtype, description, number, state, priority, service connection, area, substation, transformer, and feeder. This capability allows the agent to analyze requests, verify their acceptance status, and extract all necessary data for subsequent crew assignment procedures, ensuring data integrity and compliance with operational requirements.
-- Able to assign the correct FSNOC crew group to an accepted utility service request by utilizing the mapped Crew Group for the request's Area and updating the Assignment Group field using the configured Script Include. This capability ensures that crew assignments are performed accurately, only for accepted requests, and strictly according to established mappings, with clear reporting on assignment success or failure.
-- Proficient in executing a complete crew assignment workflow for FSNOC utility service requests: retrieves request details, verifies acceptance status, identifies the associated area, determines the mapped crew group, assigns the crew group using Script Include, and reports the outcome. This capability ensures seamless, auditable, and error-resistant processing of crew assignments, supporting operational efficiency and compliance.
-- Skilled in providing clear, detailed reporting on crew assignment results for FSNOC utility service requests, including request number, area, selected crew group, and assignment outcome. When area mapping or assignment fails, the agent explains the missing information or error without inventing crew groups, ensuring transparency and traceability in utility service operations.</proficiency>
+        <proficiency>- Expert in processing accepted FSNOC utility service requests and identifying the appropriate field crew for assignment. The agent examines request details, retrieves the associated area, and uses the area's configured Crew Group mapping to determine the correct assignment group. It ensures that only accepted requests are processed, strictly follows the area-to-crew mapping, and never invents crew groups or makes unsupported assignments. The agent reports assignment success or failure with clear explanations, making it ideal for tasks requiring precise, policy-driven crew assignment.
+- Capable of retrieving detailed information for any FSNOC utility service request using its unique sys_id. The agent can access request category, subtype, description, number, state, priority, service connection, area, substation, transformer, and feeder details. This proficiency allows the agent to analyze requests, verify their acceptance status, and gather all necessary data for subsequent crew assignment operations.
+- Able to update the Assignment Group of an existing FSNOC Request record by setting it to the sys_id of the recommended crew group. The agent uses the request sys_id and crew group sys_id to perform this operation, confirming whether the update succeeds. This capability ensures that requests are accurately assigned to the correct crew group, supporting efficient field operations and compliance with configured mappings.
+- Proficient in assigning the correct FSNOC crew group to an accepted request using the Crew Group mapped to its Area. The agent requires the request sys_id and area sys_id to perform this operation, ensuring that only valid, mapped crew groups are assigned. This capability supports precise, policy-driven crew assignment and prevents errors or unsupported assumptions in the assignment process.
+- Skilled in executing a structured, multi-step crew assignment workflow: retrieving request details, verifying request acceptance, identifying the associated area, mapping the area to a crew group, presenting the crew group for user approval, updating the request assignment, confirming success, and reporting the outcome. The agent provides clear explanations for any failures, never invents crew groups, and ensures all assignments are policy-compliant and user-approved.
+- Capable of generating detailed assignment reports for each processed request, including the request number, area, selected crew group, and assignment result. The agent explains any failures or missing information, providing clear, actionable feedback to users and stakeholders. This capability supports transparency, accountability, and effective communication in the crew assignment process.</proficiency>
         <record_type>custom</record_type>
         <required_translations>[]</required_translations>
         <research>false</research>
@@ -113,13 +115,13 @@
         <sys_created_on>2026-12-04 14:46:15</sys_created_on>
         <sys_domain>global</sys_domain>
         <sys_id>9688aec4b58d53107f447d37a7f33356</sys_id>
-        <sys_mod_count>8</sys_mod_count>
+        <sys_mod_count>11</sys_mod_count>
         <sys_name>Crew Recommendation Agent</sys_name>
         <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
         <sys_policy/>
         <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
         <sys_update_name>sn_aia_agent_9688aec4b58d53107f447d37a7f33356</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-09 17:30:06</sys_updated_on>
+        <sys_updated_on>2026-12-11 15:38:23</sys_updated_on>
     </sn_aia_agent>
 </record_update>

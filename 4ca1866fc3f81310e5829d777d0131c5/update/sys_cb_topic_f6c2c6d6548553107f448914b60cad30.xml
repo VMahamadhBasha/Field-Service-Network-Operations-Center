@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_cb_topic">
+    <sys_cb_topic action="INSERT_OR_UPDATE">
+        <applicability/>
+        <applicability_mode>query</applicability_mode>
+        <autopilot_topic>false</autopilot_topic>
+        <category/>
+        <channels/>
+        <connect_queue/>
+        <context_profiles/>
+        <description>Now assistent Virtual agent</description>
+        <dialog_acts_enabled>false</dialog_acts_enabled>
+        <expose_on_palette>false</expose_on_palette>
+        <flexible_conversation_switching>false</flexible_conversation_switching>
+        <foundational>false</foundational>
+        <graph>{"graph_api_version":"1.0.82","variables":{},"goals":{"primary":{"id":"primary","trigger":{"type":"primary"},"name":"primary","applicability":"","description":"","nodes":{"d2fe7de036c147aebe01c03327e3ca41":{"id":"d2fe7de036c147aebe01c03327e3ca41","stepType":"Start","name":"Start","greetingResponse":{"mode":"simple","value":""}},"e6d34e5ab144471c9bbfe5c2421b1b89":{"id":"e6d34e5ab144471c9bbfe5c2421b1b89","stepType":"TerminateGoal","name":"End","confirmationMessage":{"mode":"simple","value":""}}},"edges":[{"id":"f395319be7794b728c7fa3e74e586610","edgeType":"Edge","source":"d2fe7de036c147aebe01c03327e3ca41","target":"e6d34e5ab144471c9bbfe5c2421b1b89","sourcePort":"","targetPort":""}]}}}</graph>
+        <key_phrases>FSNOC Entry Point</key_phrases>
+        <library>false</library>
+        <live_agent>false</live_agent>
+        <model_type>nlu_keyword</model_type>
+        <modify_confirmation_enabled>false</modify_confirmation_enabled>
+        <name>FSNOC Entry Point</name>
+        <nlu_intent/>
+        <nlu_intent_label/>
+        <nlu_model/>
+        <nlu_model_label/>
+        <nlu_provider/>
+        <palette_label/>
+        <roles/>
+        <root_topic_id/>
+        <secure_custom_input_control>false</secure_custom_input_control>
+        <source_topic_id/>
+        <sys_class_name>sys_cb_topic</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 11:44:00</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>f6c2c6d6548553107f448914b60cad30</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FSNOC Entry Point</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_cb_topic_f6c2c6d6548553107f448914b60cad30</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 11:44:00</sys_updated_on>
+        <title>FSNOC Entry Point</title>
+        <triggerable_by_notification>false</triggerable_by_notification>
+        <type>STANDARD</type>
+    </sys_cb_topic>
+    <sys_translated_text action="delete_multiple" query="documentkey=f6c2c6d6548553107f448914b60cad30"/>
+</record_update>

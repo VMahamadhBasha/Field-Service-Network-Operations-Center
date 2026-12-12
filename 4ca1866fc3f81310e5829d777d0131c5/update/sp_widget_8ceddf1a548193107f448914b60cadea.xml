@@ -1,0 +1,1274 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[
+function($scope, $timeout) {
+  var c = this;
+  var STORAGE_KEY = 'fsnoc_field_workspace_v1';
+
+  c.activeSection = 'home';
+  c.loading = false;
+  c.lastRefreshed = 'Loading...';
+  c.searchText = '';
+  c.statusFilter = '';
+  c.priorityFilter = '';
+  c.toast = null;
+  c.detailRequest = null;
+  c.detailPermit = null;
+  c.permitFormOpen = false;
+  c.notificationsOpen = false;
+  c.selectedRequest = null;
+  c.workNote = '';
+  c.inspectionText = '';
+  c.issueText = '';
+  c.issueType = 'Material unavailable';
+  c.permitDescription = '';
+  c.permitSubstation = '';
+  c.permitRequestId = '';
+  c.inspectionRequestId = '';
+  c.issueRequestId = '';
+  c.schedule = [];
+
+  c.navigation = [
+    {id:'home', label:'Overview', icon:'fa-home'},
+    {id:'assigned', label:'My Assigned Work', icon:'fa-clipboard'},
+    {id:'execution', label:'Work Execution', icon:'fa-play'},
+    {id:'permits', label:'Work Permits', icon:'fa-shield'},
+    {id:'inspection', label:'Field Inspection', icon:'fa-map-marker'},
+    {id:'issues', label:'Issues & Blockers', icon:'fa-exclamation-triangle'},
+    {id:'history', label:'Work History', icon:'fa-history'},
+    {id:'profile', label:'My Profile', icon:'fa-user'}
+  ];
+
+  c.metrics = {total:0, pending:0, accepted:0, rejected:0, outages:0, progress:0};
+  c.requests = [];
+  c.outages = [];
+  c.permits = [];
+  c.stateOptions = [];
+  c.notes = [];
+  c.inspections = [];
+  c.issues = [];
+  c.notifications = [];
+
+  function nowText() {
+    return new Date().toLocaleString();
+  }
+
+  function loadLocal() {
+    try {
+      var saved = window.localStorage.getItem(STORAGE_KEY);
+      if (!saved) return;
+      var parsed = JSON.parse(saved);
+      c.notes = parsed.notes || [];
+      c.inspections = parsed.inspections || [];
+      c.issues = parsed.issues || [];
+      c.permits = parsed.permits || [];
+      c.notifications = parsed.notifications || [];
+      c.localStates = parsed.localStates || {};
+    } catch (e) {
+      c.notes = [];
+      c.inspections = [];
+      c.issues = [];
+      c.permits = [];
+      c.notifications = [];
+      c.localStates = {};
+    }
+  }
+
+  c.localStates = {};
+
+  function saveLocal() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        notes: c.notes,
+        inspections: c.inspections,
+        issues: c.issues,
+        permits: c.permits,
+        notifications: c.notifications,
+        localStates: c.localStates
+      }));
+    } catch (e) {
+      c.showToast('Browser storage is unavailable. Changes may not persist.', 'error');
+    }
+  }
+
+  loadLocal();
+
+  c.showToast = function(message, type) {
+    c.toast = {message:message, type:type || 'success'};
+    if (c.toastTimer) $timeout.cancel(c.toastTimer);
+    c.toastTimer = $timeout(function() {
+      c.toast = null;
+    }, 4000);
+  };
+
+  c.navigate = function(section) {
+    c.activeSection = section;
+    c.detailRequest = null;
+    c.detailPermit = null;
+    var names = {
+      home:'Good day, Crew Member',
+      assigned:'Request Records',
+      execution:'Work Execution',
+      permits:'Work Permits',
+      inspection:'Field Inspection',
+      issues:'Issues & Blockers',
+      history:'Work History',
+      profile:'Field Operations Workspace'
+    };
+    c.welcomeTitle = names[section] || 'Crew Operations';
+  };
+  c.welcomeTitle = 'Good day, Crew Member';
+
+  c.displayState = function(request) {
+    if (!request) return '';
+    return c.localStates[request.sys_id] || request.stateLabel || 'Unknown';
+  };
+
+  c.statusClass = function(state) {
+    var s = String(state || '').toLowerCase();
+    if (s.indexOf('reject') !== -1 || s.indexOf('cancel') !== -1) return 'status-red';
+    if (s.indexOf('complete') !== -1 || s.indexOf('resolve') !== -1 || s.indexOf('accept') !== -1 || s.indexOf('approv') !== -1 || s.indexOf('closed') !== -1) return 'status-green';
+    if (s.indexOf('progress') !== -1 || s.indexOf('assigned') !== -1 || s.indexOf('work') !== -1) return 'status-blue';
+    if (s.indexOf('pending') !== -1 || s.indexOf('requested') !== -1) return 'status-amber';
+    if (s.indexOf('draft') !== -1) return 'status-grey';
+    return 'status-violet';
+  };
+
+  c.priorityClass = function(priority) {
+    var p = String(priority || '');
+    if (p === '1' || p.toLowerCase() === 'critical') return 'critical';
+    if (p === '2' || p.toLowerCase() === 'high') return 'high';
+    if (p === '3' || p.toLowerCase() === 'moderate') return 'medium';
+    return 'low';
+  };
+
+  c.refreshMetrics = function() {
+    var m = {total:c.requests.length, pending:0, accepted:0, rejected:0, outages:0, progress:0};
+
+    angular.forEach(c.requests, function(r) {
+      var s = c.displayState(r).toLowerCase();
+      var cat = String(r.category || '').toLowerCase();
+
+      if (s.indexOf('pending') !== -1 || s.indexOf('submitted') !== -1 || s.indexOf('review') !== -1) m.pending++;
+      if (s.indexOf('accept') !== -1) m.accepted++;
+      if (s.indexOf('reject') !== -1) m.rejected++;
+      if (s.indexOf('progress') !== -1 || s.indexOf('assigned') !== -1) m.progress++;
+      if (cat.indexOf('outage') !== -1) m.outages++;
+    });
+
+    c.metrics = m;
+    c.outages = c.requests.filter(function(r) {
+      return String(r.category || '').toLowerCase().indexOf('outage') !== -1;
+    });
+  };
+
+  c.filteredRequests = function() {
+    var list = c.activeSection === 'outages' ? c.outages : c.requests;
+    var q = String(c.searchText || '').toLowerCase();
+
+    return list.filter(function(r) {
+      var haystack = [
+        r.number, r.short_description, r.description, r.location,
+        r.category, r.subtype, r.assignedTo, r.area, r.substation
+      ].join(' ').toLowerCase();
+
+      var matchesText = !q || haystack.indexOf(q) !== -1;
+      var state = c.displayState(r).toLowerCase();
+      var matchesState = !c.statusFilter ||
+        String(r.state) === String(c.statusFilter) ||
+        state.indexOf(String(c.statusFilter).toLowerCase()) !== -1;
+      var matchesPriority = !c.priorityFilter ||
+        String(r.priority) === String(c.priorityFilter);
+
+      return matchesText && matchesState && matchesPriority;
+    });
+  };
+
+  c.clearFilters = function() {
+    c.searchText = '';
+    c.statusFilter = '';
+    c.priorityFilter = '';
+  };
+
+  c.openRequest = function(request) {
+    c.detailRequest = request;
+  };
+
+  c.closeRequest = function() {
+    c.detailRequest = null;
+  };
+
+  c.selectRequest = function(request) {
+    c.selectedRequest = request;
+  };
+
+  c.simulateStatus = function(state) {
+    if (!c.selectedRequest) {
+      c.showToast('Select a request first.', 'error');
+      return;
+    }
+    c.localStates[c.selectedRequest.sys_id] = state;
+    c.notes.unshift({
+      requestId:c.selectedRequest.sys_id,
+      requestNumber:c.selectedRequest.number,
+      title:'Status changed to ' + state,
+      note:'Status updated from the Field Operations workspace.',
+      when:nowText()
+    });
+    saveLocal();
+    c.refreshMetrics();
+    c.showToast('Request status updated in this workspace.', 'success');
+  };
+
+  c.addWorkNote = function() {
+    if (!c.selectedRequest) {
+      c.showToast('Select a request first.', 'error');
+      return;
+    }
+    if (!c.workNote || !c.workNote.trim()) {
+      c.showToast('Enter a work note before submitting.', 'error');
+      return;
+    }
+    c.notes.unshift({
+      requestId:c.selectedRequest.sys_id,
+      requestNumber:c.selectedRequest.number,
+      title:'Work note added',
+      note:c.workNote.trim(),
+      when:nowText()
+    });
+    c.workNote = '';
+    saveLocal();
+    c.showToast('Work note added to the activity history.', 'success');
+  };
+
+  c.getNotes = function(requestId) {
+    return c.notes.filter(function(n) {
+      return n.requestId === requestId;
+    });
+  };
+
+  c.submitInspection = function() {
+    if (!c.inspectionRequestId) {
+      c.showToast('Select a related request.', 'error');
+      return;
+    }
+    if (!c.inspectionText || !c.inspectionText.trim()) {
+      c.showToast('Enter inspection findings.', 'error');
+      return;
+    }
+    var request = c.findRequest(c.inspectionRequestId);
+    c.inspections.unshift({
+      requestNumber:request ? request.number : 'Request',
+      requestId:c.inspectionRequestId,
+      text:c.inspectionText.trim(),
+      when:nowText()
+    });
+    c.inspectionText = '';
+    saveLocal();
+    c.showToast('Inspection report submitted.', 'success');
+  };
+
+  c.reportIssue = function() {
+    if (!c.issueRequestId) {
+      c.showToast('Select a related request.', 'error');
+      return;
+    }
+    if (!c.issueText || !c.issueText.trim()) {
+      c.showToast('Enter issue details.', 'error');
+      return;
+    }
+    var request = c.findRequest(c.issueRequestId);
+    c.issues.unshift({
+      requestNumber:request ? request.number : 'Request',
+      requestId:c.issueRequestId,
+      type:c.issueType,
+      text:c.issueText.trim(),
+      status:'Reported',
+      when:nowText()
+    });
+    c.issueText = '';
+    saveLocal();
+    c.showToast('Issue report submitted.', 'success');
+  };
+
+  c.findRequest = function(id) {
+    for (var i = 0; i < c.requests.length; i++) {
+      if (c.requests[i].sys_id === id) return c.requests[i];
+    }
+    return null;
+  };
+
+  c.openPermitForm = function() {
+    c.permitRequestId = '';
+    c.permitDescription = '';
+    c.permitSubstation = '';
+    c.permitFormOpen = true;
+  };
+
+  c.closePermitForm = function() {
+    c.permitFormOpen = false;
+  };
+
+  c.createPermit = function() {
+    if (!c.permitRequestId) {
+      c.showToast('Select a related request.', 'error');
+      return;
+    }
+    if (!c.permitDescription || !c.permitDescription.trim()) {
+      c.showToast('Enter the work and safety description.', 'error');
+      return;
+    }
+
+    var request = c.findRequest(c.permitRequestId);
+    var permit = {
+      sys_id:'local-' + new Date().getTime(),
+      number:'FSWP-' + String(new Date().getTime()).slice(-6),
+      requestId:c.permitRequestId,
+      requestNumber:request ? request.number : '',
+      substation:c.permitSubstation || (request ? request.substation : ''),
+      description:c.permitDescription.trim(),
+      approval:'Requested',
+      simulated:true,
+      when:nowText()
+    };
+
+    c.permits.unshift(permit);
+    c.notifications.unshift({
+      title:'Permit request created',
+      message:permit.number + ' is awaiting review.'
+    });
+    saveLocal();
+    c.permitFormOpen = false;
+    c.showToast('Permit request created in the workspace.', 'success');
+  };
+
+  c.permitCount = function(status) {
+    return c.permits.filter(function(p) {
+      return String(p.approval).toLowerCase() === status.toLowerCase();
+    }).length;
+  };
+
+  c.viewPermit = function(permit) {
+    c.detailPermit = permit;
+  };
+
+  c.setPermitApproval = function(permit, status) {
+    if (!permit || !permit.simulated) {
+      c.showToast('This permit record cannot be changed here.', 'error');
+      return;
+    }
+    permit.approval = status;
+    c.notifications.unshift({
+      title:'Permit ' + status.toLowerCase(),
+      message:permit.number + ' has been marked ' + status + '.'
+    });
+    saveLocal();
+    c.showToast('Permit status changed to ' + status + '.', 'success');
+  };
+
+  c.openNotifications = function() {
+    c.notificationsOpen = true;
+  };
+
+  c.refresh = function() {
+    c.loading = true;
+    c.server.get({action:'refresh'}).then(function(response) {
+      if (response.data && response.data.requests) {
+        c.data = response.data;
+        c.requests = response.data.requests;
+        c.stateOptions = response.data.stateOptions || [];
+        c.lastRefreshed = nowText();
+        c.refreshMetrics();
+
+        if (c.selectedRequest) {
+          c.selectedRequest = c.findRequest(c.selectedRequest.sys_id);
+        }
+        c.showToast('Request records refreshed successfully.', 'success');
+      } else {
+        c.showToast((response.data && response.data.error) || 'Unable to load request records.', 'error');
+      }
+    }, function() {
+      c.showToast('Server request failed. Please try again.', 'error');
+    }).finally(function() {
+      c.loading = false;
+    });
+  };
+
+  // Initial server data is supplied when the widget first loads.
+  c.data = c.data || {};
+  c.requests = c.data.requests || [];
+  c.stateOptions = c.data.stateOptions || [];
+  c.lastRefreshed = nowText();
+  c.schedule = [];
+  c.refreshMetrics();
+
+  if (c.requests.length) {
+    c.selectedRequest = c.requests[0];
+  }
+
+  if (!c.notifications.length) {
+    c.notifications = [
+      {title:'Field Operations Workspace', message:'Request records are ready to view.'}
+    ];
+    saveLocal();
+  }
+}
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+.fsnoc-shell {
+  --navy: #142d4d;
+  --navy-deep: #102541;
+  --blue: #2767cf;
+  --blue-soft: #eaf2ff;
+  --ink: #172b49;
+  --muted: #718096;
+  --line: #dce5ef;
+  --canvas: #f2f6fb;
+  color: var(--ink);
+  background: var(--canvas);
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  padding-bottom: 24px;
+}
+.fsnoc-shell * { box-sizing: border-box; }
+.fsnoc-shell button, .fsnoc-shell input, .fsnoc-shell select, .fsnoc-shell textarea { font: inherit; }
+.fsnoc-shell button { cursor: pointer; }
+.fs-topbar {
+  min-height: 52px; padding: 0 3%; background: #fff; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.fs-top-brand { font-weight: 600; color: #263d5b; font-size: 15px; }
+.fs-top-tools { display: flex; align-items: center; gap: 22px; color: #64748b; font-size: 12px; }
+.fs-online { color: #1b6a48; font-weight: 600; }
+.fs-online i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #20a66a; margin-right: 6px; }
+.fs-icon-button, .fs-notification {
+  border: 1px solid #d7e2ef; background: #fff; color: var(--navy); border-radius: 9px;
+  width: 42px; height: 36px; font-size: 15px;
+}
+.fs-icon-button:hover, .fs-outline-button:hover, .fs-light-button:hover { background: #edf4ff; border-color: #a9c6ee; }
+.fs-container { max-width: 1450px; width: 94%; margin: 18px auto 0; }
+.fs-command-banner {
+  min-height: 112px; padding: 20px 28px; border-radius: 15px; color: #fff;
+  display: flex; align-items: center; gap: 18px; overflow: hidden; position: relative;
+  background: linear-gradient(105deg, #102744 0%, #173b66 64%, #102744 100%);
+  box-shadow: 0 7px 20px rgba(22, 48, 79, .12);
+}
+.fs-banner-shade { position: absolute; inset: 0; pointer-events: none; opacity: .18;
+  background: linear-gradient(90deg, transparent, #4b8acb 60%, transparent); }
+.fs-brand-mark {
+  position: relative; z-index: 1; width: 62px; height: 62px; flex: 0 0 62px;
+  border-radius: 13px; background: #2868e7; display: grid; place-items: center;
+  font-size: 29px; box-shadow: 0 5px 14px rgba(0,0,0,.15);
+}
+.fs-brand-copy, .fs-profile-chip, .fs-notification { position: relative; z-index: 1; }
+.fs-brand-copy h1 { font-size: 24px; line-height: 1.2; margin: 0 0 5px; color: #fff; font-weight: 700; }
+.fs-brand-copy p { margin: 0; color: #d3dfed; font-size: 13px; }
+.fs-banner-spacer { flex: 1; }
+.fs-notification { background: transparent; border: 0; color: #fff; font-size: 21px; position: relative; }
+.fs-notification span {
+  position: absolute; top: -3px; right: 1px; background: #e34e4e; color: #fff;
+  border-radius: 20px; min-width: 17px; height: 17px; font-size: 10px; display: grid; place-items: center;
+}
+.fs-profile-chip { display: flex; align-items: center; gap: 12px; border-left: 1px solid rgba(255,255,255,.22); padding-left: 20px; }
+.fs-avatar, .fs-profile-large {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: #e7f0ff; color: #174a9b; font-size: 16px; font-weight: 700;
+}
+.fs-profile-chip strong, .fs-profile-chip small { display: block; }
+.fs-profile-chip strong { color: #fff; font-size: 14px; }
+.fs-profile-chip small { color: #cbd9e9; margin-top: 3px; }
+.fs-nav {
+  display: flex; align-items: stretch; gap: 3px; background: #fff; border: 1px solid var(--line);
+  border-radius: 11px; padding: 5px; margin: 12px 0 17px; box-shadow: 0 2px 8px rgba(30,55,85,.035);
+  overflow-x: auto;
+}
+.fs-nav button {
+  display: flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap;
+  padding: 12px 15px; border: 0; border-radius: 8px; background: transparent; color: #435875;
+  font-weight: 600; font-size: 13px; transition: .18s ease;
+}
+.fs-nav button i { font-size: 15px; }
+.fs-nav button:hover { background: #f0f5fc; color: #1c58a8; }
+.fs-nav button.active { color: #fff; background: linear-gradient(110deg,#286edb,#1d5cbd); box-shadow: 0 3px 9px rgba(39,103,207,.22); }
+.fs-welcome {
+  min-height: 135px; border: 1px solid #d4e2f3; border-radius: 14px; margin-bottom: 26px;
+  background: linear-gradient(105deg,#eaf3ff 0%,#f5f9ff 65%,#dcecff 100%);
+  padding: 24px 27px; display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 5px 16px rgba(35,73,119,.045); overflow: hidden;
+}
+.fs-eyebrow { display: block; font-size: 10px; letter-spacing: 1.7px; color: #55708f; font-weight: 800; margin-bottom: 8px; }
+.fs-welcome h2 { margin: 0 0 5px; font-size: 27px; color: #142d4d; font-weight: 700; }
+.fs-welcome p { margin: 0; color: #627791; font-size: 14px; }
+.fs-welcome-art { display: flex; align-items: center; gap: 10px; color: #6688b4; opacity: .6; font-weight: 700; letter-spacing: 1.5px; }
+.fs-welcome-art i { font-size: 42px; }
+.fs-alert { display: flex; align-items: center; gap: 10px; padding: 12px 15px; border-radius: 9px; margin: -8px 0 20px; font-weight: 600; }
+.fs-alert button { margin-left: auto; border: 0; background: transparent; color: inherit; }
+.fs-alert-success { color: #176344; background: #e7f6ee; border: 1px solid #c5e9d5; }
+.fs-alert-error { color: #9d3535; background: #fff0f0; border: 1px solid #f1cece; }
+.fs-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin: 0 0 15px; }
+.fs-section-heading .fs-eyebrow { margin-bottom: 5px; }
+.fs-section-heading h2 { margin: 0; font-size: 21px; color: #1b304e; font-weight: 700; }
+.fs-section-heading h2 i { color: #56789f; margin-right: 7px; }
+.fs-section-heading p { color: var(--muted); margin: 5px 0 0; }
+.fs-outline-button, .fs-light-button {
+  border: 1px solid #d5dfeb; background: #fff; color: #344e6e; border-radius: 8px;
+  padding: 9px 14px; font-weight: 600; font-size: 12px; white-space: nowrap;
+}
+.fs-primary-button {
+  border: 1px solid #245fbe; background: linear-gradient(110deg,#2c72df,#1e5ebc);
+  color: #fff; border-radius: 8px; padding: 10px 16px; font-weight: 650;
+  box-shadow: 0 3px 8px rgba(39,103,207,.16);
+}
+.fs-primary-button:hover, .fs-action-button.blue:hover { background: #174f9f; }
+.fs-kpi-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; margin-bottom: 18px; }
+.fs-kpi-grid-small { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.fs-kpi-card {
+  min-height: 102px; display: flex; align-items: center; gap: 15px; text-align: left;
+  border: 1px solid #dce5ef; border-left: 4px solid #397bd5; border-radius: 12px;
+  padding: 15px 17px; background: #fff; box-shadow: 0 3px 10px rgba(27,51,80,.035);
+  color: var(--ink); transition: transform .15s, box-shadow .15s;
+}
+.fs-kpi-card:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(27,51,80,.09); }
+.fs-kpi-card.blue { border-left-color: #367be1; }
+.fs-kpi-card.amber { border-left-color: #e5a126; }
+.fs-kpi-card.green { border-left-color: #299a62; }
+.fs-kpi-card.red { border-left-color: #d64c4c; }
+.fs-kpi-card.violet { border-left-color: #8563cf; }
+.fs-kpi-card.teal { border-left-color: #2395a0; }
+.fs-kpi-icon { width: 43px; height: 43px; border-radius: 10px; display: grid; place-items: center; font-size: 21px; color: #2868c7; background: #edf4ff; flex: 0 0 43px; }
+.amber .fs-kpi-icon { color: #bd7b13; background: #fff5e4; }
+.green .fs-kpi-icon { color: #218354; background: #eaf7f0; }
+.red .fs-kpi-icon { color: #c43f3f; background: #fff0f0; }
+.violet .fs-kpi-icon { color: #7052b9; background: #f2efff; }
+.teal .fs-kpi-icon { color: #197f8b; background: #e8f7f8; }
+.fs-kpi-content { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fs-kpi-content strong { font-size: 27px; line-height: 1.1; color: #172e4e; }
+.fs-kpi-content small { font-size: 12px; color: #657890; }
+.fs-kpi-arrow { margin-left: auto; color: #8394a8; font-size: 12px; }
+.fs-content-grid { display: grid; grid-template-columns: 1.1fr 1fr 1.1fr; gap: 15px; align-items: stretch; }
+.fs-panel { background: #fff; border: 1px solid #dce5ef; border-radius: 13px; padding: 17px; margin-bottom: 15px; box-shadow: 0 3px 11px rgba(30,53,81,.035); min-width: 0; }
+.fs-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #edf1f6; padding-bottom: 12px; margin-bottom: 5px; }
+.fs-panel-heading h3 { margin: 0; font-size: 16px; color: #1c3453; font-weight: 700; }
+.fs-panel-heading h3 i { color: #526f92; margin-right: 7px; }
+.fs-text-link { border: 0; background: transparent; color: #205db7; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.fs-record-row { display: flex; align-items: center; gap: 10px; min-height: 57px; border-bottom: 1px solid #edf1f5; cursor: pointer; }
+.fs-record-row:last-child { border-bottom: 0; }
+.fs-record-row:hover { background: #f8fbff; }
+.fs-record-dot { width: 8px; height: 8px; border-radius: 50%; background: #aab8c8; flex: 0 0 8px; }
+.fs-record-main { min-width: 0; flex: 1; }
+.fs-record-main strong, .fs-record-main small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-record-main strong { color: #1d3557; font-size: 12px; }
+.fs-record-main small { color: #73839a; font-size: 11px; margin-top: 4px; }
+.fs-row-arrow { color: #91a1b5; font-size: 11px; }
+.fs-status, .fs-priority { display: inline-block; border-radius: 6px; padding: 4px 8px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.status-blue { background: #e8f1ff; color: #225eb2; }
+.status-green { background: #e6f5ed; color: #23754c; }
+.status-amber { background: #fff3df; color: #99620f; }
+.status-red { background: #fdeaea; color: #b53b3b; }
+.status-grey { background: #edf1f5; color: #596a7e; }
+.status-violet { background: #f0ecff; color: #634ab1; }
+.fs-priority.critical, .fs-priority.high { background: #fbe4e2; color: #a53a34; }
+.fs-priority.medium { background: #fff0dc; color: #9a641d; }
+.fs-priority.low { background: #eaf0f6; color: #52677e; }
+.fs-schedule-row { display: flex; align-items: flex-start; gap: 12px; padding: 14px 2px; border-bottom: 1px solid #edf1f5; position: relative; }
+.fs-schedule-row:last-child { border-bottom: 0; }
+.fs-timeline-dot { width: 9px; height: 9px; border-radius: 50%; background: #397bdb; margin-top: 5px; box-shadow: 0 0 0 4px #e9f1ff; }
+.fs-schedule-row div { flex: 1; min-width: 0; }
+.fs-schedule-row strong, .fs-schedule-row small { display: block; }
+.fs-schedule-row strong { font-size: 12px; color: #243c5b; }
+.fs-schedule-row small { font-size: 11px; color: #718198; margin-top: 5px; }
+.fs-empty { text-align: center; padding: 25px 12px; color: #78899d; }
+.fs-empty i { display: block; font-size: 25px; color: #a4b4c7; margin-bottom: 9px; }
+.fs-empty strong, .fs-empty small { display: block; }
+.fs-empty strong { color: #52657e; font-size: 13px; }
+.fs-empty small { margin-top: 5px; font-size: 11px; }
+.fs-filter-panel { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); padding: 13px; border-radius: 11px; margin-bottom: 14px; }
+.fs-search { position: relative; flex: 1; min-width: 180px; }
+.fs-search i { position: absolute; left: 12px; top: 12px; color: #8495aa; }
+.fs-search input { padding-left: 34px !important; }
+.fs-filter-panel input, .fs-filter-panel select, .fs-form-panel input, .fs-form-panel select, .fs-modal input, .fs-modal select, .fs-work-editor textarea, .fs-form-panel textarea, .fs-modal textarea {
+  width: 100%; min-height: 39px; border: 1px solid #d7e1ec; border-radius: 7px;
+  padding: 9px 11px; color: #263e5d; background: #fff; outline: none;
+}
+.fs-filter-panel input:focus, .fs-filter-panel select:focus, .fs-form-panel input:focus, .fs-form-panel select:focus, .fs-form-panel textarea:focus, .fs-modal input:focus, .fs-modal select:focus, .fs-modal textarea:focus, .fs-work-editor textarea:focus { border-color: #6c9de0; box-shadow: 0 0 0 3px #eaf2ff; }
+.fs-table-panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.fs-table-scroll { overflow-x: auto; }
+.fs-table { width: 100%; border-collapse: collapse; min-width: 760px; }
+.fs-table th { text-align: left; background: #f7f9fc; color: #6b7d94; font-size: 10px; letter-spacing: .5px; text-transform: uppercase; padding: 13px 15px; border-bottom: 1px solid #e6edf5; }
+.fs-table td { padding: 13px 15px; border-bottom: 1px solid #edf1f5; color: #526780; font-size: 12px; vertical-align: middle; }
+.fs-table tbody tr:hover { background: #f8fbff; }
+.fs-table td strong { color: #1b3556; }
+.fs-table td small { display: block; color: #8190a3; margin-top: 4px; }
+.fs-table-number { color: #245fae !important; }
+.fs-no-results { text-align: center; color: #8392a5 !important; padding: 30px !important; }
+.fs-table-footer { padding: 11px 15px; color: #8290a2; font-size: 11px; background: #fbfcfe; }
+.fs-row-action { width: 29px; height: 29px; border: 1px solid #dbe5f0; border-radius: 7px; color: #3268b1; background: #fff; }
+.fs-work-layout { display: grid; grid-template-columns: minmax(260px,.8fr) minmax(0,1.5fr); gap: 15px; align-items: start; }
+.fs-select-record { display: block; text-align: left; width: 100%; padding: 12px; border: 1px solid transparent; border-bottom-color: #edf1f5; background: #fff; color: #263d5a; }
+.fs-select-record:hover, .fs-select-record.selected { background: #f0f6ff; border-color: #cfe0f6; border-radius: 8px; }
+.fs-select-record strong, .fs-select-record small { display: block; }
+.fs-select-record small { color: #7a899d; margin: 4px 0 8px; }
+.fs-work-editor h4 { margin: 15px 0 6px; color: #203956; }
+.fs-muted { color: #7a899b; font-size: 12px; }
+.fs-label { display: block; margin: 15px 0 7px; color: #405671; font-size: 12px; font-weight: 700; }
+.fs-work-editor textarea, .fs-form-panel textarea, .fs-modal textarea { resize: vertical; }
+.fs-action-grid { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+.fs-action-button { border: 1px solid transparent; border-radius: 7px; padding: 10px 13px; color: #fff; font-size: 12px; font-weight: 650; }
+.fs-action-button.blue { background: #2868c8; }
+.fs-action-button.teal { background: #238b96; }
+.fs-action-button.green { background: #278557; }
+.fs-action-button.red { background: #bf4848; }
+.fs-activity-heading { margin: 22px 0 10px; font-weight: 700; color: #304967; }
+.fs-activity-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 3px; border-bottom: 1px solid #edf1f5; }
+.fs-activity-dot { width: 9px; height: 9px; border-radius: 50%; background: #4380d4; margin-top: 5px; flex: 0 0 9px; }
+.fs-activity-dot.red-dot { background: #d75b5b; }
+.fs-activity-item div { flex: 1; min-width: 0; }
+.fs-activity-item strong { color: #304967; font-size: 12px; }
+.fs-activity-item p { color: #687c94; font-size: 12px; margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fs-activity-item small { color: #98a5b5; font-size: 10px; }
+.fs-form-panel { max-width: 850px; }
+.fs-form-panel .fs-primary-button { margin-top: 14px; }
+.fs-profile-panel { display: flex; align-items: center; gap: 18px; padding: 25px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.fs-profile-large { width: 68px; height: 68px; font-size: 21px; }
+.fs-profile-panel h3 { margin: 0 0 5px; color: #203957; }
+.fs-profile-panel p { margin: 0 0 10px; color: #78899c; }
+.fs-profile-note { display: flex; align-items: flex-start; gap: 13px; margin-top: 15px; color: #4e6d93; }
+.fs-profile-note &gt; i { font-size: 20px; }
+.fs-profile-note p { margin: 5px 0 0; color: #78899c; font-size: 12px; }
+.fs-footer { text-align: center; color: #91a0b1; font-size: 11px; padding: 22px 0 4px; }
+.fs-footer span { margin: 0 6px; color: #b1bfce; }
+.fs-modal-backdrop { position: fixed; z-index: 10000; inset: 0; padding: 25px; background: rgba(13,29,49,.54); display: flex; align-items: center; justify-content: center; overflow-y: auto; }
+.fs-modal { width: 100%; max-width: 700px; max-height: 90vh; overflow-y: auto; background: #fff; border-radius: 14px; padding: 23px; box-shadow: 0 20px 65px rgba(0,0,0,.22); }
+.fs-modal-heading { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #e9eef4; padding-bottom: 13px; margin-bottom: 15px; }
+.fs-modal-heading h3 { margin: 0; color: #193553; font-size: 19px; }
+.fs-modal-heading button { border: 0; background: #f0f3f7; color: #60748c; width: 31px; height: 31px; border-radius: 7px; }
+.fs-modal h4 { color: #2d4563; margin: 12px 0; }
+.fs-detail-description { color: #718198; white-space: pre-wrap; }
+.fs-detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 18px 0; }
+.fs-detail-grid div { background: #f7f9fc; border: 1px solid #e9eef4; border-radius: 8px; padding: 11px; min-width: 0; }
+.fs-detail-grid small, .fs-detail-grid strong { display: block; overflow-wrap: anywhere; }
+.fs-detail-grid small { color: #8391a3; margin-bottom: 5px; font-size: 10px; }
+.fs-detail-grid strong { color: #314a68; font-size: 12px; }
+.fs-modal-actions { display: flex; flex-wrap: wrap; gap: 9px; justify-content: flex-end; align-items: center; margin-top: 18px; }
+@media (max-width: 1050px) {
+  .fs-content-grid { grid-template-columns: 1fr 1fr; }
+  .fs-content-grid .fs-panel-wide { grid-column: span 2; }
+  .fs-nav button { padding: 11px 12px; }
+  .fs-nav button span { font-size: 12px; }
+}
+@media (max-width: 700px) {
+  .fs-container { width: 96%; margin-top: 10px; }
+  .fs-topbar { padding: 9px 3%; align-items: flex-start; }
+  .fs-top-tools { gap: 9px; flex-wrap: wrap; justify-content: flex-end; }
+  .fs-refresh-time { display: none; }
+  .fs-command-banner { padding: 15px; min-height: 90px; gap: 11px; }
+  .fs-brand-mark { width: 45px; height: 45px; flex-basis: 45px; font-size: 22px; }
+  .fs-brand-copy h1 { font-size: 17px; }
+  .fs-brand-copy p { font-size: 10px; }
+  .fs-profile-chip { padding-left: 10px; gap: 7px; }
+  .fs-profile-chip strong { font-size: 11px; }
+  .fs-profile-chip small { font-size: 10px; }
+  .fs-avatar { width: 34px; height: 34px; font-size: 12px; }
+  .fs-nav { justify-content: flex-start; }
+  .fs-nav button { padding: 10px 12px; }
+  .fs-welcome { min-height: 110px; padding: 18px; }
+  .fs-welcome h2 { font-size: 21px; }
+  .fs-welcome-art { display: none; }
+  .fs-kpi-grid, .fs-kpi-grid-small { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .fs-kpi-card { min-height: 85px; padding: 10px; gap: 9px; }
+  .fs-kpi-icon { width: 34px; height: 34px; flex-basis: 34px; font-size: 16px; }
+  .fs-kpi-content strong { font-size: 22px; }
+  .fs-kpi-content small { font-size: 10px; }
+  .fs-content-grid, .fs-work-layout { grid-template-columns: 1fr; }
+  .fs-content-grid .fs-panel-wide { grid-column: auto; }
+  .fs-filter-panel { flex-wrap: wrap; }
+  .fs-search { flex-basis: 100%; }
+  .fs-filter-panel select { flex: 1; min-width: 120px; }
+  .fs-section-heading { align-items: flex-start; }
+  .fs-detail-grid { grid-template-columns: 1fr 1fr; }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>fsnoc_field_operations</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>FSNOC Field Operations Dashboard</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[
+(function() {
+  var REQUEST_TABLE = 'x_2335532_field_0_ufs_request';
+  var MAX_RECORDS = 100;
+
+  data.requests = [];
+  data.stateOptions = [];
+  data.error = '';
+
+  function displayValue(gr, field) {
+    if (!gr.isValidField(field))
+      return '';
+    return gr.getDisplayValue(field) || '';
+  }
+
+  function rawValue(gr, field) {
+    if (!gr.isValidField(field))
+      return '';
+    return gr.getValue(field) || '';
+  }
+
+  function priorityLabel(value) {
+    var labels = {
+      '1':'Critical',
+      '2':'High',
+      '3':'Moderate',
+      '4':'Low',
+      '5':'Planning'
+    };
+    return labels[String(value)] || 'Not specified';
+  }
+
+  function readStateChoices() {
+    var choices = new GlideRecordSecure('sys_choice');
+    choices.addQuery('name', REQUEST_TABLE);
+    choices.addQuery('element', 'state');
+    choices.addQuery('inactive', false);
+    choices.orderBy('sequence');
+    choices.setLimit(50);
+    choices.query();
+
+    while (choices.next()) {
+      if (!choices.canRead())
+        continue;
+
+      data.stateOptions.push({
+        value: choices.getValue('value'),
+        label: choices.getValue('label')
+      });
+    }
+  }
+
+  function loadRequests() {
+    var gr = new GlideRecordSecure(REQUEST_TABLE);
+
+    if (!gr.isValid()) {
+      data.error = 'The FSNOC Request table could not be found. Check the table name and application scope.';
+      return;
+    }
+
+    if (!gr.canRead()) {
+      data.error = 'The current public access configuration does not allow reading FSNOC Request records. Configure an appropriate read ACL for the safe public fields.';
+      return;
+    }
+
+    gr.orderByDesc('sys_updated_on');
+    gr.setLimit(MAX_RECORDS);
+    gr.query();
+
+    while (gr.next()) {
+      if (!gr.canRead())
+        continue;
+
+      var number = rawValue(gr, 'number');
+      var state = rawValue(gr, 'state');
+      var priority = rawValue(gr, 'priority');
+
+      var area = displayValue(gr, 'area');
+      var substation = displayValue(gr, 'substation');
+      var feeder = displayValue(gr, 'feeder');
+      var transformer = displayValue(gr, 'transformer');
+      var street = displayValue(gr, 'street');
+
+      var locationParts = [];
+      if (area) locationParts.push(area);
+      if (substation) locationParts.push(substation);
+      if (feeder) locationParts.push(feeder);
+      if (transformer) locationParts.push(transformer);
+      if (street) locationParts.push(street);
+
+      data.requests.push({
+        sys_id: gr.getUniqueValue(),
+        number: number,
+        short_description: displayValue(gr, 'short_description'),
+        // Do not expose the full customer description in a public dashboard.
+        description: '',
+        category: displayValue(gr, 'request_category'),
+        subtype: displayValue(gr, 'request_subtype'),
+        state: state,
+        stateLabel: displayValue(gr, 'state'),
+        priority: priority,
+        priorityLabel: priorityLabel(priority),
+        assignmentGroup: displayValue(gr, 'assignment_group'),
+        assignedTo: displayValue(gr, 'assigned_to'),
+        area: area,
+        substation: substation,
+        feeder: feeder,
+        transformer: transformer,
+        street: street,
+        location: locationParts.join(' / '),
+        workPermitRequired: displayValue(gr, 'work_permit_required'),
+        workPermit: displayValue(gr, 'work_permit'),
+        openedAt: displayValue(gr, 'opened_at')
+      });
+    }
+  }
+
+  // This widget only reads actual request records.
+  // Browser-side actions are simulated by the Client Controller.
+  loadRequests();
+  readStateChoices();
+
+  if (input && input.action === 'refresh') {
+    data.refreshed = true;
+  }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 18:22:32</sys_created_on>
+        <sys_id>8ceddf1a548193107f448914b60cadea</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>FSNOC Field Operations Dashboard</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_8ceddf1a548193107f448914b60cadea</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 18:52:20</sys_updated_on>
+        <template><![CDATA[
+<div class="fsnoc-shell" ng-cloak>
+  <!-- Top utility bar -->
+  <div class="fs-topbar">
+    <div class="fs-top-brand">Field Service Network Operations Center</div>
+    <div class="fs-top-tools">
+      <span class="fs-online"><i></i> Operations Online</span>
+      <span class="fs-refresh-time">Last refreshed: {{c.lastRefreshed}}</span>
+      <button class="fs-icon-button" ng-click="c.refresh()" ng-disabled="c.loading" title="Refresh dashboard">
+        <i class="fa fa-refresh" ng-class="{'fa-spin':c.loading}"></i>
+      </button>
+    </div>
+  </div>
+
+  <main class="fs-container">
+    <!-- Command Center banner -->
+    <header class="fs-command-banner">
+      <div class="fs-banner-shade"></div>
+      <div class="fs-brand-mark"><i class="fa fa-bolt"></i></div>
+      <div class="fs-brand-copy">
+        <h1>FSNOC Command Center</h1>
+        <p>Field Service Network Operations Center</p>
+      </div>
+      <div class="fs-banner-spacer"></div>
+      <button class="fs-notification" ng-click="c.openNotifications()" title="Notifications">
+        <i class="fa fa-bell"></i>
+        <span>{{c.notifications.length}}</span>
+      </button>
+      <div class="fs-profile-chip">
+        <div class="fs-avatar">CM</div>
+        <div>
+          <strong>Crew Member</strong>
+          <small>Field Operations</small>
+        </div>
+      </div>
+    </header>
+
+    <!-- Horizontal navigation -->
+    <nav class="fs-nav">
+      <button ng-repeat="item in c.navigation"
+              ng-class="{'active':c.activeSection===item.id}"
+              ng-click="c.navigate(item.id)">
+        <i class="fa" ng-class="item.icon"></i>
+        <span>{{item.label}}</span>
+      </button>
+    </nav>
+
+    <!-- Welcome panel -->
+    <section class="fs-welcome">
+      <div class="fs-welcome-copy">
+        <span class="fs-eyebrow">CREW OPERATIONS</span>
+        <h2>{{c.welcomeTitle}}</h2>
+        <p>Manage field assignments, permits, inspections and execution updates.</p>
+      </div>
+      <div class="fs-welcome-art">
+        <i class="fa fa-bolt"></i>
+        <span>FIELD OPERATIONS</span>
+      </div>
+    </section>
+
+    <!-- Notifications -->
+    <div class="fs-alert" ng-if="c.toast" ng-class="'fs-alert-'+c.toast.type">
+      <i class="fa" ng-class="c.toast.type==='success'?'fa-check-circle':'fa-info-circle'"></i>
+      <span>{{c.toast.message}}</span>
+      <button ng-click="c.toast=null"><i class="fa fa-times"></i></button>
+    </div>
+
+    <!-- Overview -->
+    <section ng-if="c.activeSection==='home'">
+      <div class="fs-section-heading">
+        <div>
+          <span class="fs-eyebrow">AT A GLANCE</span>
+          <h2><i class="fa fa-bar-chart"></i> Operations Overview</h2>
+        </div>
+        <button class="fs-outline-button" ng-click="c.refresh()" ng-disabled="c.loading">
+          <i class="fa fa-refresh" ng-class="{'fa-spin':c.loading}"></i> Refresh
+        </button>
+      </div>
+
+      <div class="fs-kpi-grid">
+        <button class="fs-kpi-card blue" ng-click="c.navigate('assigned')">
+          <span class="fs-kpi-icon"><i class="fa fa-clipboard"></i></span>
+          <span class="fs-kpi-content"><strong>{{c.metrics.total}}</strong><small>Total Requests</small></span>
+          <i class="fa fa-chevron-right fs-kpi-arrow"></i>
+        </button>
+        <button class="fs-kpi-card amber" ng-click="c.navigate('assigned');c.statusFilter='1'">
+          <span class="fs-kpi-icon"><i class="fa fa-hourglass-half"></i></span>
+          <span class="fs-kpi-content"><strong>{{c.metrics.pending}}</strong><small>Pending Requests</small></span>
+          <i class="fa fa-chevron-right fs-kpi-arrow"></i>
+        </button>
+        <button class="fs-kpi-card green" ng-click="c.navigate('assigned');c.statusFilter='accepted'">
+          <span class="fs-kpi-icon"><i class="fa fa-check-circle"></i></span>
+          <span class="fs-kpi-content"><strong>{{c.metrics.accepted}}</strong><small>Accepted</small></span>
+          <i class="fa fa-chevron-right fs-kpi-arrow"></i>
+        </button>
+        <button class="fs-kpi-card red" ng-click="c.navigate('assigned');c.statusFilter='rejected'">
+          <span class="fs-kpi-icon"><i class="fa fa-times-circle"></i></span>
+          <span class="fs-kpi-content"><strong>{{c.metrics.rejected}}</strong><small>Rejected</small></span>
+          <i class="fa fa-chevron-right fs-kpi-arrow"></i>
+        </button>
+        <button class="fs-kpi-card violet" ng-click="c.navigate('outages')">
+          <span class="fs-kpi-icon"><i class="fa fa-bolt"></i></span>
+          <span class="fs-kpi-content"><strong>{{c.metrics.outages}}</strong><small>Outage Requests</small></span>
+          <i class="fa fa-chevron-right fs-kpi-arrow"></i>
+        </button>
+        <button class="fs-kpi-card teal" ng-click="c.navigate('execution')">
+          <span class="fs-kpi-icon"><i class="fa fa-wrench"></i></span>
+          <span class="fs-kpi-content"><strong>{{c.metrics.progress}}</strong><small>Work In Progress</small></span>
+          <i class="fa fa-chevron-right fs-kpi-arrow"></i>
+        </button>
+      </div>
+
+      <div class="fs-content-grid">
+        <section class="fs-panel fs-panel-wide">
+          <div class="fs-panel-heading">
+            <h3><i class="fa fa-clipboard"></i> Recent Assignments</h3>
+            <button class="fs-text-link" ng-click="c.navigate('assigned')">View All <i class="fa fa-arrow-right"></i></button>
+          </div>
+          <div class="fs-record-list" ng-if="c.requests.length">
+            <div class="fs-record-row" ng-repeat="r in c.requests | limitTo:5" ng-click="c.openRequest(r)">
+              <span class="fs-record-dot"></span>
+              <div class="fs-record-main">
+                <strong>{{r.number}}</strong>
+                <small>{{r.short_description || r.category || 'Utility service request'}}</small>
+              </div>
+              <span class="fs-status" ng-class="c.statusClass(r.stateLabel)">{{r.stateLabel}}</span>
+              <span class="fs-priority" ng-class="c.priorityClass(r.priority)">{{r.priorityLabel}}</span>
+              <i class="fa fa-chevron-right fs-row-arrow"></i>
+            </div>
+          </div>
+          <div class="fs-empty" ng-if="!c.requests.length">
+            <i class="fa fa-inbox"></i><strong>No requests available</strong>
+            <small>There are no readable request records to display.</small>
+          </div>
+        </section>
+
+        <section class="fs-panel">
+          <div class="fs-panel-heading">
+            <h3><i class="fa fa-calendar"></i> Today's Schedule</h3>
+          </div>
+          <div class="fs-schedule-list" ng-if="c.schedule.length">
+            <div class="fs-schedule-row" ng-repeat="s in c.schedule">
+              <span class="fs-timeline-dot"></span>
+              <div>
+                <strong>{{s.title}}</strong>
+                <small>{{s.subtitle}}</small>
+              </div>
+              <span class="fs-status status-blue">{{s.status}}</span>
+            </div>
+          </div>
+          <div class="fs-empty" ng-if="!c.schedule.length">
+            <i class="fa fa-calendar-o"></i>
+            <strong>No scheduled activities</strong>
+            <small>Schedule items will appear here.</small>
+          </div>
+        </section>
+
+        <section class="fs-panel">
+          <div class="fs-panel-heading">
+            <h3><i class="fa fa-bolt"></i> Outage Requests</h3>
+            <button class="fs-text-link" ng-click="c.navigate('outages')">View All <i class="fa fa-arrow-right"></i></button>
+          </div>
+          <div class="fs-record-list" ng-if="c.outages.length">
+            <div class="fs-record-row" ng-repeat="r in c.outages | limitTo:4" ng-click="c.openRequest(r)">
+              <span class="fs-record-dot"></span>
+              <div class="fs-record-main">
+                <strong>{{r.number}}</strong>
+                <small>{{r.location || r.short_description}}</small>
+              </div>
+              <span class="fs-priority" ng-class="c.priorityClass(r.priority)">{{r.priorityLabel}}</span>
+              <i class="fa fa-chevron-right fs-row-arrow"></i>
+            </div>
+          </div>
+          <div class="fs-empty" ng-if="!c.outages.length">
+            <i class="fa fa-bolt"></i><strong>No outage requests found</strong>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Assigned requests -->
+    <section ng-if="c.activeSection==='assigned' || c.activeSection==='outages'">
+      <div class="fs-section-heading">
+        <div>
+          <span class="fs-eyebrow">REQUEST MANAGEMENT</span>
+          <h2>{{c.activeSection==='outages'?'Outage Requests':'Request Records'}}</h2>
+          <p>Search, filter and inspect FSNOC requests.</p>
+        </div>
+        <button class="fs-outline-button" ng-click="c.refresh()"><i class="fa fa-refresh"></i> Refresh</button>
+      </div>
+
+      <div class="fs-filter-panel">
+        <div class="fs-search">
+          <i class="fa fa-search"></i>
+          <input type="text" ng-model="c.searchText" placeholder="Search request number, description or location...">
+        </div>
+        <select ng-model="c.statusFilter">
+          <option value="">All states</option>
+          <option ng-repeat="s in c.stateOptions" value="{{s.value}}">{{s.label}}</option>
+        </select>
+        <select ng-model="c.priorityFilter">
+          <option value="">All priorities</option>
+          <option value="1">Critical</option><option value="2">High</option>
+          <option value="3">Moderate</option><option value="4">Low</option>
+        </select>
+        <button class="fs-light-button" ng-click="c.clearFilters()">Clear filters</button>
+      </div>
+
+      <div class="fs-table-panel">
+        <div class="fs-table-scroll">
+          <table class="fs-table">
+            <thead><tr>
+              <th>Request</th><th>Category</th><th>Location</th><th>Assigned To</th><th>Priority</th><th>State</th><th></th>
+            </tr></thead>
+            <tbody>
+              <tr ng-repeat="r in c.filteredRequests()">
+                <td><strong class="fs-table-number">{{r.number}}</strong><small>{{r.short_description}}</small></td>
+                <td>{{r.category || '—'}}</td>
+                <td>{{r.location || '—'}}</td>
+                <td>{{r.assignedTo || 'Unassigned'}}</td>
+                <td><span class="fs-priority" ng-class="c.priorityClass(r.priority)">{{r.priorityLabel}}</span></td>
+                <td><span class="fs-status" ng-class="c.statusClass(r.stateLabel)">{{r.stateLabel}}</span></td>
+                <td><button class="fs-row-action" ng-click="c.openRequest(r)" title="View details"><i class="fa fa-arrow-right"></i></button></td>
+              </tr>
+              <tr ng-if="!c.filteredRequests().length"><td colspan="7" class="fs-no-results">No matching requests found.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fs-table-footer">Showing {{c.filteredRequests().length}} of {{c.requests.length}} loaded records</div>
+      </div>
+    </section>
+
+    <!-- Work execution -->
+    <section ng-if="c.activeSection==='execution'">
+      <div class="fs-section-heading"><div><span class="fs-eyebrow">FIELD WORKSPACE</span><h2>Work Execution</h2><p>Record progress, start work and submit completion remarks.</p></div></div>
+      <div class="fs-work-layout">
+        <div class="fs-panel">
+          <div class="fs-panel-heading"><h3>Choose a Request</h3></div>
+          <button class="fs-select-record" ng-repeat="r in c.requests" ng-class="{'selected':c.selectedRequest.sys_id===r.sys_id}" ng-click="c.selectRequest(r)">
+            <strong>{{r.number}}</strong><small>{{r.short_description}}</small>
+            <span class="fs-status" ng-class="c.statusClass(r.stateLabel)">{{r.stateLabel}}</span>
+          </button>
+          <div class="fs-empty" ng-if="!c.requests.length">No requests available.</div>
+        </div>
+        <div class="fs-panel fs-work-editor" ng-if="c.selectedRequest">
+          <div class="fs-panel-heading"><h3>{{c.selectedRequest.number}}</h3><span class="fs-status" ng-class="c.statusClass(c.displayState(c.selectedRequest))">{{c.displayState(c.selectedRequest)}}</span></div>
+          <h4>{{c.selectedRequest.short_description}}</h4>
+          <p class="fs-muted">{{c.selectedRequest.description}}</p>
+          <label class="fs-label">Work notes / progress update</label>
+          <textarea ng-model="c.workNote" rows="4" placeholder="Enter progress details, work performed or completion remarks..."></textarea>
+          <div class="fs-action-grid">
+            <button class="fs-action-button blue" ng-click="c.simulateStatus('Work in Progress')"><i class="fa fa-play"></i> Start Work</button>
+            <button class="fs-action-button teal" ng-click="c.addWorkNote()"><i class="fa fa-comment"></i> Add Work Note</button>
+            <button class="fs-action-button green" ng-click="c.simulateStatus('Completed')"><i class="fa fa-check"></i> Submit Completion</button>
+          </div>
+          <div class="fs-activity-heading">Activity History</div>
+          <div class="fs-activity-item" ng-repeat="n in c.getNotes(c.selectedRequest.sys_id)">
+            <span class="fs-activity-dot"></span><div><strong>{{n.title}}</strong><p>{{n.note}}</p><small>{{n.when}}</small></div>
+          </div>
+          <div class="fs-muted" ng-if="!c.getNotes(c.selectedRequest.sys_id).length">No activity notes yet.</div>
+        </div>
+        <div class="fs-panel fs-empty" ng-if="!c.selectedRequest"><i class="fa fa-hand-pointer-o"></i><strong>Select a request</strong><small>Choose a request to see its work execution tools.</small></div>
+      </div>
+    </section>
+
+    <!-- Work permits -->
+    <section ng-if="c.activeSection==='permits'">
+      <div class="fs-section-heading"><div><span class="fs-eyebrow">SAFETY AND COMPLIANCE</span><h2>Work Permits</h2><p>Track permit requests and approval status.</p></div><button class="fs-primary-button" ng-click="c.openPermitForm()"><i class="fa fa-plus"></i> New Permit Request</button></div>
+      <div class="fs-kpi-grid fs-kpi-grid-small">
+        <div class="fs-kpi-card blue"><span class="fs-kpi-icon"><i class="fa fa-file-text"></i></span><span class="fs-kpi-content"><strong>{{c.permits.length}}</strong><small>Total Permits</small></span></div>
+        <div class="fs-kpi-card amber"><span class="fs-kpi-icon"><i class="fa fa-clock-o"></i></span><span class="fs-kpi-content"><strong>{{c.permitCount('requested')}}</strong><small>Awaiting Approval</small></span></div>
+        <div class="fs-kpi-card green"><span class="fs-kpi-icon"><i class="fa fa-check-circle"></i></span><span class="fs-kpi-content"><strong>{{c.permitCount('approved')}}</strong><small>Approved</small></span></div>
+        <div class="fs-kpi-card red"><span class="fs-kpi-icon"><i class="fa fa-times-circle"></i></span><span class="fs-kpi-content"><strong>{{c.permitCount('rejected')}}</strong><small>Rejected</small></span></div>
+      </div>
+      <div class="fs-panel">
+        <div class="fs-panel-heading"><h3>Permit Register</h3></div>
+        <div class="fs-table-scroll"><table class="fs-table">
+          <thead><tr><th>Permit Number</th><th>Related Request</th><th>Substation</th><th>Approval</th><th>Actions</th></tr></thead>
+          <tbody><tr ng-repeat="p in c.permits">
+            <td><strong>{{p.number}}</strong></td><td>{{p.requestNumber}}</td><td>{{p.substation || '—'}}</td>
+            <td><span class="fs-status" ng-class="c.statusClass(p.approval)">{{p.approval}}</span></td>
+            <td><button class="fs-light-button" ng-click="c.viewPermit(p)">View</button></td>
+          </tr><tr ng-if="!c.permits.length"><td colspan="5" class="fs-no-results">No permits loaded. You can create a permit request.</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- Inspection -->
+    <section ng-if="c.activeSection==='inspection'">
+      <div class="fs-section-heading"><div><span class="fs-eyebrow">FIELD QUALITY</span><h2>Field Inspection</h2><p>Record observations against a request.</p></div></div>
+      <div class="fs-panel fs-form-panel">
+        <label class="fs-label">Related Request</label>
+        <select ng-model="c.inspectionRequestId" ng-options="r.sys_id as (r.number+' - '+r.short_description) for r in c.requests"><option value="">Select a request</option></select>
+        <label class="fs-label">Inspection Findings</label>
+        <textarea ng-model="c.inspectionText" rows="5" placeholder="Enter site condition, asset observations, safety findings and inspection remarks..."></textarea>
+        <button class="fs-primary-button" ng-click="c.submitInspection()"><i class="fa fa-clipboard-check"></i> Submit Inspection</button>
+      </div>
+      <div class="fs-panel">
+        <div class="fs-panel-heading"><h3>Inspection History</h3></div>
+        <div class="fs-activity-item" ng-repeat="i in c.inspections">
+          <span class="fs-activity-dot"></span><div><strong>{{i.requestNumber}}</strong><p>{{i.text}}</p><small>{{i.when}}</small></div>
+        </div>
+        <div class="fs-empty" ng-if="!c.inspections.length">No inspection reports submitted.</div>
+      </div>
+    </section>
+
+    <!-- Issues and blockers -->
+    <section ng-if="c.activeSection==='issues'">
+      <div class="fs-section-heading"><div><span class="fs-eyebrow">OPERATIONAL SUPPORT</span><h2>Issues &amp; Blockers</h2><p>Record access, material, technical or safety issues.</p></div></div>
+      <div class="fs-panel fs-form-panel">
+        <label class="fs-label">Related Request</label>
+        <select ng-model="c.issueRequestId" ng-options="r.sys_id as (r.number+' - '+r.short_description) for r in c.requests"><option value="">Select a request</option></select>
+        <label class="fs-label">Issue Type</label>
+        <select ng-model="c.issueType"><option value="Material unavailable">Material unavailable</option><option value="Site access">Site access</option><option value="Technical issue">Technical issue</option><option value="Safety concern">Safety concern</option><option value="Other">Other</option></select>
+        <label class="fs-label">Issue Details</label>
+        <textarea ng-model="c.issueText" rows="4" placeholder="Describe the issue and assistance required..."></textarea>
+        <button class="fs-primary-button" ng-click="c.reportIssue()"><i class="fa fa-exclamation-triangle"></i> Report Issue</button>
+      </div>
+      <div class="fs-panel"><div class="fs-panel-heading"><h3>Reported Issues</h3></div>
+        <div class="fs-activity-item" ng-repeat="i in c.issues"><span class="fs-activity-dot red-dot"></span><div><strong>{{i.type}} · {{i.requestNumber}}</strong><p>{{i.text}}</p><small>{{i.when}}</small></div><span class="fs-status status-amber">{{i.status}}</span></div>
+        <div class="fs-empty" ng-if="!c.issues.length">No issues reported.</div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section ng-if="c.activeSection==='history'">
+      <div class="fs-section-heading"><div><span class="fs-eyebrow">RECORD ARCHIVE</span><h2>Work History</h2><p>Review request activity and simulated completion updates.</p></div></div>
+      <div class="fs-panel">
+        <div class="fs-table-scroll"><table class="fs-table">
+          <thead><tr><th>Request</th><th>Description</th><th>Current State</th><th>Priority</th><th>Action</th></tr></thead>
+          <tbody><tr ng-repeat="r in c.requests">
+            <td><strong>{{r.number}}</strong></td><td>{{r.short_description}}</td>
+            <td><span class="fs-status" ng-class="c.statusClass(c.displayState(r))">{{c.displayState(r)}}</span></td>
+            <td><span class="fs-priority" ng-class="c.priorityClass(r.priority)">{{r.priorityLabel}}</span></td>
+            <td><button class="fs-light-button" ng-click="c.openRequest(r)">Details</button></td>
+          </tr><tr ng-if="!c.requests.length"><td colspan="5" class="fs-no-results">No request history available.</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section ng-if="c.activeSection==='profile'">
+      <div class="fs-section-heading"><div><span class="fs-eyebrow">FIELD OPERATIONS</span><h2>Field Operations Profile</h2><p>Workspace information.</p></div></div>
+      <div class="fs-profile-panel">
+        <div class="fs-profile-large">CM</div>
+        <div><h3>Crew Member</h3><p>Field Operations Workspace</p><span class="fs-status status-blue">Public workspace</span></div>
+      </div>
+      <div class="fs-panel fs-profile-note"><i class="fa fa-info-circle"></i><div><strong>Operational workspace</strong><p>This page displays the request records made available to this public dashboard. It does not identify an individual crew account.</p></div></div>
+    </section>
+
+    <footer class="fs-footer">FSNOC <span>•</span> Field Service Network Operations Center <span>•</span> Crew Operations</footer>
+  </main>
+
+  <!-- Request details modal -->
+  <div class="fs-modal-backdrop" ng-if="c.detailRequest" ng-click="c.closeRequest()">
+    <div class="fs-modal" ng-click="$event.stopPropagation()">
+      <div class="fs-modal-heading"><div><span class="fs-eyebrow">REQUEST DETAILS</span><h3>{{c.detailRequest.number}}</h3></div><button ng-click="c.closeRequest()"><i class="fa fa-times"></i></button></div>
+      <h4>{{c.detailRequest.short_description}}</h4>
+      <p class="fs-detail-description">{{c.detailRequest.description}}</p>
+      <div class="fs-detail-grid">
+        <div><small>Category</small><strong>{{c.detailRequest.category || '—'}}</strong></div>
+        <div><small>Subtype</small><strong>{{c.detailRequest.subtype || '—'}}</strong></div>
+        <div><small>State</small><strong>{{c.displayState(c.detailRequest)}}</strong></div>
+        <div><small>Priority</small><strong>{{c.detailRequest.priorityLabel}}</strong></div>
+        <div><small>Area</small><strong>{{c.detailRequest.area || '—'}}</strong></div>
+        <div><small>Substation</small><strong>{{c.detailRequest.substation || '—'}}</strong></div>
+        <div><small>Feeder</small><strong>{{c.detailRequest.feeder || '—'}}</strong></div>
+        <div><small>Transformer</small><strong>{{c.detailRequest.transformer || '—'}}</strong></div>
+        <div><small>Assigned Group</small><strong>{{c.detailRequest.assignmentGroup || '—'}}</strong></div>
+        <div><small>Assigned To</small><strong>{{c.detailRequest.assignedTo || 'Unassigned'}}</strong></div>
+      </div>
+      <div class="fs-modal-actions">
+        <button class="fs-action-button blue" ng-click="c.selectRequest(c.detailRequest);c.navigate('execution');c.closeRequest()"><i class="fa fa-wrench"></i> Work Execution</button>
+        <button class="fs-light-button" ng-click="c.closeRequest()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Permit form modal -->
+  <div class="fs-modal-backdrop" ng-if="c.permitFormOpen" ng-click="c.closePermitForm()">
+    <div class="fs-modal" ng-click="$event.stopPropagation()">
+      <div class="fs-modal-heading"><div><span class="fs-eyebrow">SAFETY MANAGEMENT</span><h3>New Work Permit Request</h3></div><button ng-click="c.closePermitForm()"><i class="fa fa-times"></i></button></div>
+      <label class="fs-label">Related Request</label>
+      <select ng-model="c.permitRequestId" ng-options="r.sys_id as (r.number+' - '+r.short_description) for r in c.requests"><option value="">Select a request</option></select>
+      <label class="fs-label">Substation</label>
+      <input type="text" ng-model="c.permitSubstation" placeholder="Enter substation name">
+      <label class="fs-label">Work and Safety Description</label>
+      <textarea ng-model="c.permitDescription" rows="4" placeholder="Describe the work, safety precautions and permit requirements..."></textarea>
+      <div class="fs-modal-actions">
+        <button class="fs-primary-button" ng-click="c.createPermit()"><i class="fa fa-paper-plane"></i> Submit Permit Request</button>
+        <button class="fs-light-button" ng-click="c.closePermitForm()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Permit detail modal -->
+  <div class="fs-modal-backdrop" ng-if="c.detailPermit" ng-click="c.detailPermit=null">
+    <div class="fs-modal" ng-click="$event.stopPropagation()">
+      <div class="fs-modal-heading"><div><span class="fs-eyebrow">PERMIT DETAILS</span><h3>{{c.detailPermit.number}}</h3></div><button ng-click="c.detailPermit=null"><i class="fa fa-times"></i></button></div>
+      <div class="fs-detail-grid">
+        <div><small>Related Request</small><strong>{{c.detailPermit.requestNumber}}</strong></div>
+        <div><small>Substation</small><strong>{{c.detailPermit.substation}}</strong></div>
+        <div><small>Approval Status</small><strong>{{c.detailPermit.approval}}</strong></div>
+        <div><small>Description</small><strong>{{c.detailPermit.description}}</strong></div>
+      </div>
+      <div class="fs-modal-actions" ng-if="c.detailPermit.simulated">
+        <button class="fs-action-button green" ng-click="c.setPermitApproval(c.detailPermit,'Approved')"><i class="fa fa-check"></i> Approve</button>
+        <button class="fs-action-button red" ng-click="c.setPermitApproval(c.detailPermit,'Rejected')"><i class="fa fa-times"></i> Reject</button>
+        <button class="fs-light-button" ng-click="c.detailPermit=null">Close</button>
+      </div>
+      <div class="fs-modal-actions" ng-if="!c.detailPermit.simulated"><span class="fs-muted">This is a record from the ServiceNow permit table. Changes are not enabled from the public workspace.</span></div>
+    </div>
+  </div>
+
+  <!-- Notifications modal -->
+  <div class="fs-modal-backdrop" ng-if="c.notificationsOpen" ng-click="c.notificationsOpen=false">
+    <div class="fs-modal" ng-click="$event.stopPropagation()">
+      <div class="fs-modal-heading"><h3>Notifications</h3><button ng-click="c.notificationsOpen=false"><i class="fa fa-times"></i></button></div>
+      <div class="fs-activity-item" ng-repeat="n in c.notifications"><span class="fs-activity-dot"></span><div><strong>{{n.title}}</strong><p>{{n.message}}</p></div></div>
+      <div class="fs-empty" ng-if="!c.notifications.length">No new notifications.</div>
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

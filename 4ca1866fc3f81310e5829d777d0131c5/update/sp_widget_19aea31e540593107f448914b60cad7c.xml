@@ -1,0 +1,1629 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[
+api.controller = function($scope) {
+  var c = this;
+
+  c.loading = false;
+
+  c.refresh = function() {
+    if (c.loading) return;
+
+    c.loading = true;
+
+    c.server.update().then(function(response) {
+      c.data = response;
+    }).finally(function() {
+      c.loading = false;
+    });
+  };
+
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+.fsnoc-admin {
+  background: #f2f5fa;
+  color: #203b5b;
+  padding: 24px;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.admin-header {
+  background: linear-gradient(115deg, #102d55, #19547c);
+  color: #fff;
+  padding: 28px 32px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 5px 18px rgba(20, 47, 80, .15);
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  color: #91d5ff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.admin-header h1 {
+  color: #fff;
+  font-size: 29px;
+  margin: 9px 0 5px;
+  font-weight: 700;
+}
+
+.admin-header p {
+  color: #d9e8f4;
+  margin: 0;
+  font-size: 14px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #43e0a4;
+  box-shadow: 0 0 10px #43e0a4;
+}
+
+.refresh-btn {
+  background: #ffc94d;
+  border: 0;
+  color: #183451;
+  padding: 11px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 12px;
+}
+
+.refresh-btn:hover {
+  background: #ffdb80;
+  transform: translateY(-1px);
+}
+
+.refresh-btn:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.kpi-card {
+  padding: 19px 21px;
+  border-radius: 11px;
+  min-height: 132px;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(25, 50, 80, .09);
+}
+
+.kpi-card span,
+.kpi-card strong,
+.kpi-card small {
+  display: block;
+}
+
+.kpi-card span {
+  font-size: 13px;
+  color: #fff;
+  opacity: .95;
+}
+
+.kpi-card strong {
+  font-size: 32px;
+  margin: 8px 0 5px;
+  color: #fff;
+}
+
+.kpi-card small {
+  color: #fff;
+  opacity: .9;
+  font-size: 11px;
+}
+
+.blue { background: #287ee0; }
+.red { background: #e95362; }
+.violet { background: #805bd0; }
+.green { background: #20a77c; }
+.yellow { background: #e5ae32; }
+.teal { background: #16a5b4; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 28px 0 14px;
+  gap: 10px;
+}
+
+.section-heading h2 {
+  color: #173f68;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.section-heading p {
+  color: #71839a;
+  font-size: 12px;
+  margin: 0;
+}
+
+.section-tag {
+  background: #e3edf8;
+  color: #37638d;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.chart-card,
+.recent-card {
+  background: #fff;
+  border: 1px solid #e3eaf2;
+  border-radius: 11px;
+  padding: 19px;
+  box-shadow: 0 3px 12px rgba(25, 50, 80, .055);
+  min-width: 0;
+}
+
+.chart-wide {
+  grid-column: span 2;
+}
+
+.chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #edf1f6;
+  padding-bottom: 13px;
+  margin-bottom: 15px;
+}
+
+.chart-heading h3 {
+  color: #244866;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.chart-heading p {
+  color: #8999aa;
+  font-size: 11px;
+  margin: 0;
+}
+
+.chart-heading &gt; i {
+  color: #638bb2;
+  font-size: 19px;
+}
+
+/* Donut charts */
+
+.donut-layout {
+  min-height: 245px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.donut-chart {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  position: relative;
+  flex: 0 0 190px;
+  box-shadow: 0 4px 12px rgba(20, 40, 70, .1);
+  transition: transform .25s ease;
+  cursor: pointer;
+}
+
+.donut-chart:hover {
+  transform: scale(1.045);
+}
+
+.donut-hole {
+  position: absolute;
+  inset: 28%;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px #edf1f6;
+}
+
+.donut-hole strong {
+  color: #173f68;
+  font-size: 27px;
+}
+
+.donut-hole small {
+  color: #8292a4;
+  font-size: 11px;
+}
+
+.chart-legend {
+  flex: 1;
+  min-width: 155px;
+}
+
+.legend-row {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 4px;
+  color: #62758a;
+  font-size: 12px;
+  border-bottom: 1px solid #f0f3f7;
+  cursor: default;
+}
+
+.legend-row:hover {
+  background: #f5f8fc;
+  border-radius: 5px;
+}
+
+.legend-row strong {
+  color: #294c6b;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.green-dot { background: #20a77c; }
+.yellow-dot { background: #e5ae32; }
+
+/* Horizontal charts */
+
+.horizontal-chart {
+  padding: 3px 2px 8px;
+}
+
+.horizontal-row {
+  margin: 15px 0 19px;
+  cursor: default;
+}
+
+.horizontal-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #65788c;
+  font-size: 12px;
+  margin-bottom: 7px;
+  gap: 10px;
+}
+
+.horizontal-label strong {
+  color: #244866;
+}
+
+.bar-track {
+  height: 13px;
+  background: #edf1f6;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 20px;
+  min-width: 3px;
+  transition: width .7s ease;
+}
+
+.horizontal-row:hover .bar-fill {
+  filter: brightness(1.12);
+  box-shadow: 0 0 8px rgba(50, 80, 120, .2);
+}
+
+/* Line chart */
+
+.line-chart-wrap {
+  width: 100%;
+  height: 275px;
+  padding: 5px 0;
+}
+
+.line-chart {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.grid-line {
+  stroke: #e9eef5;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.axis-line {
+  stroke: #cbd6e2;
+  stroke-width: 1.2;
+}
+
+.line-series {
+  fill: none;
+  stroke: #287ee0;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line-point {
+  fill: #e95362;
+  stroke: #fff;
+  stroke-width: 2;
+  cursor: pointer;
+  transition: r .15s ease;
+}
+
+.line-point:hover {
+  r: 8;
+  fill: #805bd0;
+}
+
+.axis-label {
+  fill: #7e8fa2;
+  font-size: 11px;
+}
+
+/* Crew performance */
+
+.crew-chart {
+  padding: 15px 3px;
+}
+
+.crew-row {
+  display: grid;
+  grid-template-columns: 130px minmax(100px, 1fr) 75px;
+  align-items: center;
+  gap: 13px;
+  margin: 22px 0;
+  cursor: default;
+}
+
+.crew-name {
+  color: #526c83;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.crew-stack {
+  height: 19px;
+  display: flex;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #edf1f6;
+}
+
+.crew-completed {
+  background: #20a77c;
+  transition: width .7s ease;
+}
+
+.crew-pending {
+  background: #e5ae32;
+  transition: width .7s ease;
+}
+
+.crew-total {
+  color: #526c83;
+  font-size: 11px;
+  text-align: right;
+}
+
+.crew-legend {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  color: #75879a;
+  font-size: 11px;
+  margin-top: 24px;
+}
+
+.crew-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.impact-label {
+  font-size: 9px;
+  background: #f0f3f8;
+  padding: 3px 5px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+
+/* Tables */
+
+.recent-card {
+  margin-top: 25px;
+}
+
+.recent-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.recent-heading h2 {
+  color: #173f68;
+  font-size: 19px;
+  margin: 0 0 5px;
+}
+
+.recent-heading p {
+  color: #8292a4;
+  font-size: 12px;
+  margin: 0;
+}
+
+.recent-count {
+  color: #37638d;
+  background: #e9f1fa;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.request-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.request-table th {
+  background: #173f68;
+  color: #fff;
+  padding: 12px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.request-table td {
+  color: #536a80;
+  padding: 12px 10px;
+  border-bottom: 1px solid #edf1f6;
+  vertical-align: top;
+}
+
+.request-table tbody tr:nth-child(even) {
+  background: #f7f9fc;
+}
+
+.request-table tbody tr:hover {
+  background: #edf5ff;
+}
+
+.request-number {
+  color: #2168a3 !important;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.approved {
+  background: #ddf5e9;
+  color: #168253;
+}
+
+.pending {
+  background: #fff1ce;
+  color: #a36b00;
+}
+
+.rejected,
+.high {
+  background: #ffe1e3;
+  color: #c63848;
+}
+
+.progress,
+.medium {
+  background: #e2efff;
+  color: #286db2;
+}
+
+.low {
+  background: #e7f5e9;
+  color: #39844c;
+}
+
+.dashboard-footer {
+  display: flex;
+  justify-content: space-between;
+  color: #8594a4;
+  font-size: 11px;
+  padding: 20px 2px 5px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .fsnoc-admin { padding: 12px; }
+
+  .admin-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-right { flex-wrap: wrap; }
+
+  .chart-grid { grid-template-columns: 1fr; }
+
+  .chart-wide { grid-column: span 1; }
+
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+
+  .donut-layout { justify-content: center; }
+
+  .crew-row {
+    grid-template-columns: 90px minmax(70px, 1fr) 55px;
+    gap: 7px;
+  }
+
+  .section-heading { align-items: flex-start; }
+
+  .section-tag { display: none; }
+
+  .dashboard-footer {
+    flex-direction: column;
+    gap: 7px;
+  }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>fsnoc_admin_main__dashboard_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>FSNOC Admin Dashboard</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[
+(function() {
+
+  // ------------------------------------------
+  // MOCK DATA GENERATOR
+  // ------------------------------------------
+
+  var colors = {
+    blue: "#287ee0",
+    red: "#e95362",
+    green: "#20a77c",
+    yellow: "#e5ae32",
+    violet: "#805bd0",
+    teal: "#16a5b4",
+    orange: "#ed8741"
+  };
+
+  function randomChange(base, variation) {
+    return Math.max(1, base + Math.floor(Math.random() * (variation * 2 + 1)) - variation);
+  }
+
+  function total(items) {
+    var sum = 0;
+    for (var i = 0; i < items.length; i++) {
+      sum += Number(items[i].value) || 0;
+    }
+    return sum;
+  }
+
+  function prepareBars(items) {
+    var max = 1;
+
+    for (var i = 0; i < items.length; i++) {
+      max = Math.max(max, Number(items[i].value) || 0);
+    }
+
+    for (var j = 0; j < items.length; j++) {
+      items[j].percent = Math.max(
+        4,
+        Math.round((items[j].value / max) * 100)
+      );
+    }
+
+    return items;
+  }
+
+  function makeGradient(items) {
+    var sum = total(items);
+    var current = 0;
+    var parts = [];
+
+    for (var i = 0; i < items.length; i++) {
+      var start = (current / sum) * 100;
+      current += items[i].value;
+      var end = (current / sum) * 100;
+
+      parts.push(
+        items[i].color + " " + start + "% " + end + "%"
+      );
+    }
+
+    return "conic-gradient(" + parts.join(",") + ")";
+  }
+
+  // ------------------------------------------
+  // KPI VALUES
+  // ------------------------------------------
+
+  var requestTotal = randomChange(128, 8);
+  var outageTotal = randomChange(46, 5);
+  var workOrderTotal = randomChange(74, 6);
+  var approvedTotal = randomChange(68, 5);
+  var pendingTotal = randomChange(24, 4);
+
+  data.kpis = {
+    requests: requestTotal,
+    outages: outageTotal,
+    workOrders: workOrderTotal,
+    approved: approvedTotal,
+    pending: pendingTotal,
+    crewGroups: 3
+  };
+
+  // ------------------------------------------
+  // REQUEST CATEGORY DONUT CHART
+  // ------------------------------------------
+
+  data.categories = [
+    {
+      name: "New Connection",
+      value: randomChange(42, 4),
+      color: colors.blue
+    },
+    {
+      name: "Meter Fault",
+      value: randomChange(31, 4),
+      color: colors.violet
+    },
+    {
+      name: "Power Outage",
+      value: randomChange(46, 5),
+      color: colors.red
+    },
+    {
+      name: "Maintenance",
+      value: randomChange(9, 2),
+      color: colors.yellow
+    }
+  ];
+
+  data.categoryGradient = makeGradient(data.categories);
+
+  // ------------------------------------------
+  // REQUEST LIFECYCLE
+  // ------------------------------------------
+
+  data.requestStates = prepareBars([
+    { name: "Submitted", value: randomChange(18, 3), color: colors.blue },
+    { name: "Under Review", value: randomChange(24, 3), color: colors.violet },
+    { name: "Pending Acceptance", value: randomChange(17, 3), color: colors.yellow },
+    { name: "Assigned", value: randomChange(26, 3), color: colors.teal },
+    { name: "Work In Progress", value: randomChange(21, 3), color: colors.orange },
+    { name: "Resolved", value: randomChange(14, 2), color: colors.green },
+    { name: "Closed", value: randomChange(8, 2), color: colors.blue }
+  ]);
+
+  // ------------------------------------------
+  // OUTAGE LINE CHART
+  // ------------------------------------------
+
+  var months = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+  ];
+
+  data.outagePoints = [];
+  var lineCoordinates = [];
+
+  for (var m = 0; m < months.length; m++) {
+    var value = randomChange(20 + (m * 2), 8);
+
+    var x = 50 + (m * 56);
+    var y = 205 - (value * 3.5);
+
+    y = Math.max(25, Math.min(205, y));
+
+    data.outagePoints.push({
+      month: months[m],
+      value: value,
+      x: x,
+      y: y
+    });
+
+    lineCoordinates.push(x + "," + y);
+  }
+
+  data.outageLinePoints = lineCoordinates.join(" ");
+
+  // ------------------------------------------
+  // INFRASTRUCTURE BAR CHARTS
+  // ------------------------------------------
+
+  data.feeders = prepareBars([
+    { name: "Ramapuram", value: randomChange(28, 4), color: colors.blue },
+    { name: "Proddatur", value: randomChange(22, 3), color: colors.green },
+    { name: "Gandhi Nagar", value: randomChange(19, 3), color: colors.violet },
+    { name: "Kadapa Central", value: randomChange(16, 3), color: colors.orange },
+    { name: "Jammalamadugu", value: randomChange(12, 2), color: colors.teal }
+  ]);
+
+  data.transformers = prepareBars([
+    { name: "Transformer 01", value: randomChange(18, 3), color: colors.violet },
+    { name: "Transformer 02", value: randomChange(15, 3), color: colors.blue },
+    { name: "Transformer 03", value: randomChange(12, 2), color: colors.green },
+    { name: "Transformer 04", value: randomChange(9, 2), color: colors.orange },
+    { name: "Transformer 05", value: randomChange(7, 2), color: colors.red }
+  ]);
+
+  data.substations = prepareBars([
+    { name: "Ramapuram", value: randomChange(36, 4), color: colors.teal },
+    { name: "Proddatur", value: randomChange(29, 4), color: colors.blue },
+    { name: "Gandhi Nagar", value: randomChange(25, 3), color: colors.violet },
+    { name: "Kadapa", value: randomChange(18, 3), color: colors.yellow }
+  ]);
+
+  // ------------------------------------------
+  // APPROVAL DONUT CHART
+  // ------------------------------------------
+
+  data.approvals = [
+    { name: "Approved", value: approvedTotal, color: colors.green },
+    { name: "Pending", value: pendingTotal, color: colors.yellow },
+    { name: "Rejected", value: randomChange(12, 2), color: colors.red }
+  ];
+
+  data.approvalTotal = total(data.approvals);
+  data.approvalGradient = makeGradient(data.approvals);
+
+  // ------------------------------------------
+  // CREW PERFORMANCE
+  // ------------------------------------------
+
+  data.crews = [
+    {
+      name: "Ramapuram Crew",
+      total: 28,
+      completed: randomChange(20, 3),
+      pending: 0
+    },
+    {
+      name: "Proddatur Crew",
+      total: 24,
+      completed: randomChange(16, 3),
+      pending: 0
+    },
+    {
+      name: "Gandhi Nagar Crew",
+      total: 22,
+      completed: randomChange(17, 2),
+      pending: 0
+    }
+  ];
+
+  for (var c = 0; c < data.crews.length; c++) {
+    data.crews[c].completed = Math.min(
+      data.crews[c].completed,
+      data.crews[c].total
+    );
+
+    data.crews[c].pending =
+      data.crews[c].total - data.crews[c].completed;
+
+    data.crews[c].completedPercent = Math.round(
+      data.crews[c].completed / data.crews[c].total * 100
+    );
+
+    data.crews[c].pendingPercent =
+      100 - data.crews[c].completedPercent;
+  }
+
+  // ------------------------------------------
+  // WORK ORDER STATUS
+  // ------------------------------------------
+
+  data.workOrderStates = prepareBars([
+    { name: "Assigned", value: randomChange(14, 2), color: colors.blue },
+    { name: "In Progress", value: randomChange(26, 3), color: colors.orange },
+    { name: "Pending Permit", value: randomChange(9, 2), color: colors.yellow },
+    { name: "Completed", value: randomChange(20, 3), color: colors.green },
+    { name: "Verified", value: randomChange(5, 1), color: colors.violet }
+  ]);
+
+  // ------------------------------------------
+  // HIGH IMPACT COMPLAINT ZONES
+  // ------------------------------------------
+
+  data.impactZones = [
+    {
+      name: "Ramapuram",
+      complaints: randomChange(38, 4),
+      percent: 100,
+      impact: "High",
+      color: colors.red
+    },
+    {
+      name: "Proddatur",
+      complaints: randomChange(32, 4),
+      percent: 84,
+      impact: "High",
+      color: colors.orange
+    },
+    {
+      name: "Gandhi Nagar",
+      complaints: randomChange(27, 3),
+      percent: 71,
+      impact: "Medium",
+      color: colors.yellow
+    },
+    {
+      name: "Kadapa Central",
+      complaints: randomChange(19, 3),
+      percent: 50,
+      impact: "Medium",
+      color: colors.blue
+    },
+    {
+      name: "Jammalamadugu",
+      complaints: randomChange(12, 2),
+      percent: 32,
+      impact: "Low",
+      color: colors.green
+    }
+  ];
+
+  // ------------------------------------------
+  // APPROVAL ACTIVITY TABLE
+  // ------------------------------------------
+
+  data.approvalRecords = [
+    {
+      number: "UFSREQ1001",
+      type: "New Connection",
+      submittedBy: "Ravi Kumar",
+      officer: "Head Officer A",
+      date: "12 Dec 2026",
+      status: "Approved",
+      statusClass: "approved"
+    },
+    {
+      number: "UFSREQ1002",
+      type: "Meter Fault",
+      submittedBy: "Suresh Reddy",
+      officer: "Head Officer B",
+      date: "11 Dec 2026",
+      status: "Pending",
+      statusClass: "pending"
+    },
+    {
+      number: "UFSREQ1003",
+      type: "Power Outage",
+      submittedBy: "Anil Kumar",
+      officer: "Head Officer A",
+      date: "11 Dec 2026",
+      status: "Approved",
+      statusClass: "approved"
+    },
+    {
+      number: "UFSREQ1004",
+      type: "New Connection",
+      submittedBy: "Lakshmi Devi",
+      officer: "Head Officer C",
+      date: "10 Dec 2026",
+      status: "Rejected",
+      statusClass: "rejected"
+    },
+    {
+      number: "UFSREQ1005",
+      type: "Maintenance",
+      submittedBy: "Field Operations",
+      officer: "Head Officer B",
+      date: "10 Dec 2026",
+      status: "Pending",
+      statusClass: "pending"
+    }
+  ];
+
+  // ------------------------------------------
+  // COMPLETE SAMPLE REQUEST REGISTER
+  // ------------------------------------------
+
+  data.allRequests = [
+    {
+      number: "UFSREQ1001",
+      category: "New Connection",
+      subtype: "Residential",
+      description: "New residential electricity connection",
+      priority: "Medium",
+      priorityClass: "medium",
+      area: "Ramapuram",
+      substation: "Ramapuram Substation",
+      feeder: "Ramapuram Feeder",
+      transformer: "Transformer 01",
+      state: "Approved",
+      stateClass: "approved"
+    },
+    {
+      number: "UFSREQ1002",
+      category: "Meter Fault",
+      subtype: "Meter Not Working",
+      description: "Electricity meter display not functioning",
+      priority: "High",
+      priorityClass: "high",
+      area: "Proddatur",
+      substation: "Proddatur Substation",
+      feeder: "Proddatur Feeder",
+      transformer: "Transformer 02",
+      state: "Under Review",
+      stateClass: "progress"
+    },
+    {
+      number: "UFSREQ1003",
+      category: "Power Outage",
+      subtype: "Complete Power Failure",
+      description: "Multiple houses reported power failure",
+      priority: "High",
+      priorityClass: "high",
+      area: "Ramapuram",
+      substation: "Ramapuram Substation",
+      feeder: "Ramapuram Feeder",
+      transformer: "Transformer 03",
+      state: "Work In Progress",
+      stateClass: "progress"
+    },
+    {
+      number: "UFSREQ1004",
+      category: "New Connection",
+      subtype: "Commercial",
+      description: "New commercial electricity connection",
+      priority: "Low",
+      priorityClass: "low",
+      area: "Gandhi Nagar",
+      substation: "Gandhi Nagar Substation",
+      feeder: "Gandhi Nagar Feeder",
+      transformer: "Transformer 04",
+      state: "Pending Acceptance",
+      stateClass: "pending"
+    },
+    {
+      number: "UFSREQ1005",
+      category: "Meter Fault",
+      subtype: "Incorrect Reading",
+      description: "Meter showing incorrect consumption reading",
+      priority: "Medium",
+      priorityClass: "medium",
+      area: "Kadapa",
+      substation: "Kadapa Substation",
+      feeder: "Kadapa Feeder",
+      transformer: "Transformer 05",
+      state: "Assigned",
+      stateClass: "progress"
+    },
+    {
+      number: "UFSREQ1006",
+      category: "Power Outage",
+      subtype: "Partial Power Failure",
+      description: "Partial power supply interruption",
+      priority: "High",
+      priorityClass: "high",
+      area: "Proddatur",
+      substation: "Proddatur Substation",
+      feeder: "Proddatur Feeder",
+      transformer: "Transformer 06",
+      state: "Resolved",
+      stateClass: "approved"
+    },
+    {
+      number: "UFSREQ1007",
+      category: "Maintenance",
+      subtype: "Transformer Maintenance",
+      description: "Scheduled transformer inspection",
+      priority: "Medium",
+      priorityClass: "medium",
+      area: "Ramapuram",
+      substation: "Ramapuram Substation",
+      feeder: "Ramapuram Feeder",
+      transformer: "Transformer 01",
+      state: "Work In Progress",
+      stateClass: "progress"
+    },
+    {
+      number: "UFSREQ1008",
+      category: "New Connection",
+      subtype: "Residential",
+      description: "New connection for residential property",
+      priority: "Low",
+      priorityClass: "low",
+      area: "Jammalamadugu",
+      substation: "Jammalamadugu Substation",
+      feeder: "Jammalamadugu Feeder",
+      transformer: "Transformer 07",
+      state: "Submitted",
+      stateClass: "pending"
+    },
+    {
+      number: "UFSREQ1009",
+      category: "Power Outage",
+      subtype: "Complete Power Failure",
+      description: "Power failure affecting nearby houses",
+      priority: "High",
+      priorityClass: "high",
+      area: "Gandhi Nagar",
+      substation: "Gandhi Nagar Substation",
+      feeder: "Gandhi Nagar Feeder",
+      transformer: "Transformer 08",
+      state: "Assigned",
+      stateClass: "progress"
+    },
+    {
+      number: "UFSREQ1010",
+      category: "Meter Fault",
+      subtype: "Meter Damage",
+      description: "Physical damage reported on electricity meter",
+      priority: "Medium",
+      priorityClass: "medium",
+      area: "Kadapa",
+      substation: "Kadapa Substation",
+      feeder: "Kadapa Feeder",
+      transformer: "Transformer 09",
+      state: "Closed",
+      stateClass: "approved"
+    },
+    {
+      number: "UFSREQ1011",
+      category: "Maintenance",
+      subtype: "Feeder Inspection",
+      description: "Routine inspection of distribution feeder",
+      priority: "Low",
+      priorityClass: "low",
+      area: "Proddatur",
+      substation: "Proddatur Substation",
+      feeder: "Proddatur Feeder",
+      transformer: "Transformer 02",
+      state: "Submitted",
+      stateClass: "pending"
+    },
+    {
+      number: "UFSREQ1012",
+      category: "Power Outage",
+      subtype: "Partial Power Failure",
+      description: "Low voltage and intermittent power",
+      priority: "High",
+      priorityClass: "high",
+      area: "Ramapuram",
+      substation: "Ramapuram Substation",
+      feeder: "Ramapuram Feeder",
+      transformer: "Transformer 03",
+      state: "Work In Progress",
+      stateClass: "progress"
+    }
+  ];
+
+  // ------------------------------------------
+  // REFRESH TIMESTAMP
+  // ------------------------------------------
+
+  data.lastUpdated = new GlideDateTime().getDisplayValue();
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 19:35:45</sys_created_on>
+        <sys_id>19aea31e540593107f448914b60cad7c</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>FSNOC Admin Dashboard</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sp_widget_19aea31e540593107f448914b60cad7c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 20:27:09</sys_updated_on>
+        <template><![CDATA[
+<div class="fsnoc-admin">
+
+  <header class="admin-header">
+    <div>
+      <div class="eyebrow">FIELD SERVICE NETWORK OPERATIONS CENTER</div>
+      <h1>Administration Overview</h1>
+      <p>Network performance, service requests and field operations</p>
+    </div>
+    <div class="header-right">
+      <span class="live-dot"></span>
+      <span>Operations Overview</span>
+      <button class="refresh-btn" ng-click="c.refresh()" ng-disabled="c.loading">
+        <i class="fa fa-refresh" ng-class="{'fa-spin': c.loading}"></i>
+        {{c.loading ? 'Refreshing...' : 'Refresh'}}
+      </button>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card blue">
+      <span>Total Requests</span>
+      <strong>{{c.data.kpis.requests}}</strong>
+      <small>All service requests</small>
+    </div>
+    <div class="kpi-card red">
+      <span>Outage Complaints</span>
+      <strong>{{c.data.kpis.outages}}</strong>
+      <small>Reported power outages</small>
+    </div>
+    <div class="kpi-card violet">
+      <span>Work Orders</span>
+      <strong>{{c.data.kpis.workOrders}}</strong>
+      <small>Field execution activities</small>
+    </div>
+    <div class="kpi-card green">
+      <span>Approved Requests</span>
+      <strong>{{c.data.kpis.approved}}</strong>
+      <small>Requests approved by officers</small>
+    </div>
+    <div class="kpi-card yellow">
+      <span>Pending Approvals</span>
+      <strong>{{c.data.kpis.pending}}</strong>
+      <small>Waiting for officer review</small>
+    </div>
+    <div class="kpi-card teal">
+      <span>Field Teams</span>
+      <strong>{{c.data.kpis.crewGroups}}</strong>
+      <small>Operational crew groups</small>
+    </div>
+  </section>
+
+  <!-- SERVICE ANALYTICS -->
+  <div class="section-heading">
+    <div>
+      <h2>Service Operations Analytics</h2>
+      <p>Request categories, lifecycle status and outage trends</p>
+    </div>
+    <span class="section-tag">SERVICE OPERATIONS</span>
+  </div>
+
+  <section class="chart-grid">
+
+    <!-- DONUT CHART -->
+    <div class="chart-card">
+      <div class="chart-heading">
+        <div>
+          <h3>Request Categories</h3>
+          <p>Distribution by request type</p>
+        </div>
+        <i class="fa fa-pie-chart"></i>
+      </div>
+
+      <div class="donut-layout">
+        <div class="donut-chart"
+             ng-style="{'background': c.data.categoryGradient}"
+             title="Total requests: {{c.data.kpis.requests}}">
+          <div class="donut-hole">
+            <strong>{{c.data.kpis.requests}}</strong>
+            <small>Requests</small>
+          </div>
+        </div>
+
+        <div class="chart-legend">
+          <div class="legend-row"
+               ng-repeat="item in c.data.categories track by $index"
+               title="{{item.name}}: {{item.value}} requests">
+            <span class="legend-dot" ng-style="{'background': item.color}"></span>
+            <span>{{item.name}}</span>
+            <strong>{{item.value}}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATUS BAR CHART -->
+    <div class="chart-card">
+      <div class="chart-heading">
+        <div>
+          <h3>Request Status</h3>
+          <p>Current request lifecycle distribution</p>
+        </div>
+        <i class="fa fa-tasks"></i>
+      </div>
+
+      <div class="horizontal-chart">
+        <div class="horizontal-row"
+             ng-repeat="item in c.data.requestStates track by $index"
+             title="{{item.name}}: {{item.value}} requests">
+          <div class="horizontal-label">
+            <span>{{item.name}}</span>
+            <strong>{{item.value}}</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill"
+                 ng-style="{'width': item.percent + '%', 'background': item.color}">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LINE CHART -->
+    <div class="chart-card chart-wide">
+      <div class="chart-heading">
+        <div>
+          <h3>Monthly Outage Trends</h3>
+          <p>Monthly outage complaints recorded</p>
+        </div>
+        <i class="fa fa-line-chart"></i>
+      </div>
+
+      <div class="line-chart-wrap">
+        <svg class="line-chart" viewBox="0 0 700 250" preserveAspectRatio="none">
+          <line x1="45" y1="25" x2="680" y2="25" class="grid-line"/>
+          <line x1="45" y1="75" x2="680" y2="75" class="grid-line"/>
+          <line x1="45" y1="125" x2="680" y2="125" class="grid-line"/>
+          <line x1="45" y1="175" x2="680" y2="175" class="grid-line"/>
+          <line x1="45" y1="215" x2="680" y2="215" class="axis-line"/>
+
+          <polyline ng-attr-points="{{c.data.outageLinePoints}}"
+                    class="line-series"></polyline>
+
+          <g ng-repeat="point in c.data.outagePoints track by $index">
+            <circle ng-attr-cx="{{point.x}}"
+                    ng-attr-cy="{{point.y}}"
+                    r="5"
+                    class="line-point">
+              <title>{{point.month}}: {{point.value}} complaints</title>
+            </circle>
+            <text ng-attr-x="{{point.x}}"
+                  y="239"
+                  text-anchor="middle"
+                  class="axis-label">{{point.month}}</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- INFRASTRUCTURE -->
+  <div class="section-heading">
+    <div>
+      <h2>Network Infrastructure Analytics</h2>
+      <p>Feeder, transformer and substation performance</p>
+    </div>
+    <span class="section-tag">INFRASTRUCTURE</span>
+  </div>
+
+  <section class="chart-grid">
+
+    <div class="chart-card">
+      <div class="chart-heading">
+        <div><h3>Feeder Performance</h3><p>Requests by feeder</p></div>
+        <i class="fa fa-sitemap"></i>
+      </div>
+      <div class="horizontal-chart">
+        <div class="horizontal-row"
+             ng-repeat="item in c.data.feeders track by $index"
+             title="{{item.name}}: {{item.value}} requests">
+          <div class="horizontal-label">
+            <span>{{item.name}}</span><strong>{{item.value}}</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill"
+                 ng-style="{'width': item.percent + '%', 'background': item.color}">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-heading">
+        <div><h3>Transformer Performance</h3><p>Requests by transformer</p></div>
+        <i class="fa fa-cogs"></i>
+      </div>
+      <div class="horizontal-chart">
+        <div class="horizontal-row"
+             ng-repeat="item in c.data.transformers track by $index"
+             title="{{item.name}}: {{item.value}} requests">
+          <div class="horizontal-label">
+            <span>{{item.name}}</span><strong>{{item.value}}</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill"
+                 ng-style="{'width': item.percent + '%', 'background': item.color}">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-heading">
+        <div><h3>Substation Performance</h3><p>Requests by substation</p></div>
+        <i class="fa fa-industry"></i>
+      </div>
+      <div class="horizontal-chart">
+        <div class="horizontal-row"
+             ng-repeat="item in c.data.substations track by $index"
+             title="{{item.name}}: {{item.value}} requests">
+          <div class="horizontal-label">
+            <span>{{item.name}}</span><strong>{{item.value}}</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill"
+                 ng-style="{'width': item.percent + '%', 'background': item.color}">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIE CHART -->
+    <div class="chart-card">
+      <div class="chart-heading">
+        <div><h3>Approval Distribution</h3><p>Approval decision breakdown</p></div>
+        <i class="fa fa-check-circle"></i>
+      </div>
+
+      <div class="donut-layout">
+        <div class="donut-chart"
+             ng-style="{'background': c.data.approvalGradient}"
+             title="Total approval records: {{c.data.approvalTotal}}">
+          <div class="donut-hole">
+            <strong>{{c.data.approvalTotal}}</strong>
+            <small>Decisions</small>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-row"
+               ng-repeat="item in c.data.approvals track by $index"
+               title="{{item.name}}: {{item.value}}">
+            <span class="legend-dot" ng-style="{'background': item.color}"></span>
+            <span>{{item.name}}</span>
+            <strong>{{item.value}}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FIELD OPERATIONS -->
+  <div class="section-heading">
+    <div>
+      <h2>Field Team Analytics</h2>
+      <p>Crew productivity and work-order completion</p>
+    </div>
+    <span class="section-tag">FIELD OPERATIONS</span>
+  </div>
+
+  <section class="chart-grid">
+
+    <div class="chart-card chart-wide">
+      <div class="chart-heading">
+        <div><h3>Crew Performance</h3><p>Completed and pending work orders by crew</p></div>
+        <i class="fa fa-users"></i>
+      </div>
+
+      <div class="crew-chart">
+        <div class="crew-row"
+             ng-repeat="crew in c.data.crews track by $index"
+             title="{{crew.name}}: {{crew.completed}} completed, {{crew.pending}} pending">
+          <div class="crew-name">{{crew.name}}</div>
+          <div class="crew-stack">
+            <div class="crew-completed"
+                 ng-style="{'width': crew.completedPercent + '%'}"></div>
+            <div class="crew-pending"
+                 ng-style="{'width': crew.pendingPercent + '%'}"></div>
+          </div>
+          <div class="crew-total">{{crew.total}} total</div>
+        </div>
+        <div class="crew-legend">
+          <span><i class="legend-dot green-dot"></i> Completed</span>
+          <span><i class="legend-dot yellow-dot"></i> Pending</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-heading">
+        <div><h3>Work Order Status</h3><p>Work-order lifecycle</p></div>
+        <i class="fa fa-wrench"></i>
+      </div>
+
+      <div class="horizontal-chart">
+        <div class="horizontal-row"
+             ng-repeat="item in c.data.workOrderStates track by $index"
+             title="{{item.name}}: {{item.value}} work orders">
+          <div class="horizontal-label">
+            <span>{{item.name}}</span><strong>{{item.value}}</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill"
+                 ng-style="{'width': item.percent + '%', 'background': item.color}">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-heading">
+        <div><h3>High-Impact Complaint Zones</h3><p>Areas with higher complaint volume</p></div>
+        <i class="fa fa-map-marker"></i>
+      </div>
+
+      <div class="horizontal-chart">
+        <div class="horizontal-row"
+             ng-repeat="zone in c.data.impactZones track by $index"
+             title="{{zone.name}}: {{zone.complaints}} complaints. Impact: {{zone.impact}}">
+          <div class="horizontal-label">
+            <span>{{zone.name}} <small class="impact-label">{{zone.impact}}</small></span>
+            <strong>{{zone.complaints}}</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill"
+                 ng-style="{'width': zone.percent + '%', 'background': zone.color}">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- APPROVAL REGISTER -->
+  <section class="recent-card">
+    <div class="recent-heading">
+      <div>
+        <h2>Approval Activity</h2>
+        <p>Mock approval records for dashboard presentation</p>
+      </div>
+      <span class="recent-count">{{c.data.approvalRecords.length}} records</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="request-table">
+        <thead>
+          <tr>
+            <th>Request Number</th>
+            <th>Category</th>
+            <th>Submitted By</th>
+            <th>Officer</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="r in c.data.approvalRecords track by $index">
+            <td class="request-number">{{r.number}}</td>
+            <td>{{r.type}}</td>
+            <td>{{r.submittedBy}}</td>
+            <td>{{r.officer}}</td>
+            <td>{{r.date}}</td>
+            <td><span class="status-pill" ng-class="r.statusClass">{{r.status}}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- COMPLETE REQUEST REGISTER -->
+  <section class="recent-card">
+    <div class="recent-heading">
+      <div>
+        <h2>Service Request Register</h2>
+        <p>All sample request records displayed in this dashboard</p>
+      </div>
+      <span class="recent-count">{{c.data.allRequests.length}} records</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="request-table">
+        <thead>
+          <tr>
+            <th>Request Number</th>
+            <th>Category</th>
+            <th>Subtype</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Area</th>
+            <th>Substation</th>
+            <th>Feeder</th>
+            <th>Transformer</th>
+            <th>State</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="r in c.data.allRequests track by $index">
+            <td class="request-number">{{r.number}}</td>
+            <td>{{r.category}}</td>
+            <td>{{r.subtype}}</td>
+            <td>{{r.description}}</td>
+            <td><span class="status-pill" ng-class="r.priorityClass">{{r.priority}}</span></td>
+            <td>{{r.area}}</td>
+            <td>{{r.substation}}</td>
+            <td>{{r.feeder}}</td>
+            <td>{{r.transformer}}</td>
+            <td><span class="status-pill" ng-class="r.stateClass">{{r.state}}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="dashboard-footer">
+    <span>FSNOC Administration Overview</span>
+    <span>Last refreshed: {{c.data.lastUpdated}}</span>
+  </footer>
+
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

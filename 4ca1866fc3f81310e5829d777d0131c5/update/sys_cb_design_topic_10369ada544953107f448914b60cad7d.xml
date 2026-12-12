@@ -1,0 +1,553 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_cb_design_topic">
+    <sys_cb_design_topic action="INSERT_OR_UPDATE">
+        <compiled_topic display_value="Test_FSNOC">08369ada544953107f448914b60cad6a</compiled_topic>
+        <design_definition>{"type":"FlowTopic","triggers":[{"type":"Trigger","name":"fc42157eed8d45468179e3b277d6ace1","triggerType":"request","applicability":{"type":"Applicability","mode":"script","value":"true"},"id":"fc42157eed8d45468179e3b277d6ace1"}],"goals":[{"name":"primary","trigger_id":"fc42157eed8d45468179e3b277d6ace1","nodes":[{"type":"StartGoal","goal_id":"primary","greeting_msg":{"type":"String","mode":"string","value":""},"id":"a052d6d2a3a9454aa5d3856e7c55a575","name":"Start","expert_mode":false},{"type":"TerminateGoal","goal_id":"primary","confirmation_msg":{"type":"String","mode":"string","value":""},"id":"a9c2d9428daa4eb1a1f3ad7236c5793d","name":"End","expert_mode":false},{"type":"ChoiceInputPrompt","expression_mode":"simple","metadataScript":"","cardName":"","cardFields":[],"id":"f984fc3a6bf848b0aafdb76fa5a1da4a","name":"Request Type","goal_id":"primary","applicability":{"type":"Applicability","mode":"script","value":"true"},"expert_mode":false,"variable_id":"75aa2ff7691945039354c2613b74faf7","message":{"type":"String","mode":"string","value":"gs.getMessageLang(\"type\", vaContext.getRequesterLang())"},"request_feedback":false,"skippable":{"type":"Applicability","mode":"script","value":"false"},"skipreprompt":{"type":"Applicability","mode":"script","value":"false"},"nlu_entity_binding":{"type":"NLUEntityBinding","allow_text_input":false,"use_confirmation_prompt":true},"description":""},{"type":"Decision","name":"Request Catogeory Type","branches":[{"type":"Branch","label":"New Connection","expression":{"type":"Applicability","mode":"query","value":"request_type=new_connection"},"id":"8e581de79d4f47af8720c6c24b620fc2","name":"New Connection","expert_mode":false}],"id":"d4430323d44c445ba6d1f10f358401b4","goal_id":"primary","expert_mode":false},{"type":"ChoiceInputPrompt","expression_mode":"simple","metadataScript":"","cardName":"","cardFields":[],"id":"d14e44a5d6264ac6acd3647a87c93c22","name":"Req Sub Type","goal_id":"primary","applicability":{"type":"Applicability","mode":"script","value":"true"},"expert_mode":false,"variable_id":"29797b5918bc421cb5182df8ceee12a2","message":{"type":"String","mode":"string","value":"gs.getMessageLang(\"req\", vaContext.getRequesterLang())"},"request_feedback":false,"skippable":{"type":"Applicability","mode":"script","value":"false"},"skipreprompt":{"type":"Applicability","mode":"script","value":"false"},"nlu_entity_binding":{"type":"NLUEntityBinding","allow_text_input":false,"use_confirmation_prompt":true},"description":""},{"type":"InputPrompt","variable_id":"08cfc0a021cf48dfb7299e6992717a55","message":{"type":"String","mode":"string","value":"gs.getMessageLang(\"Set by NLU\", vaContext.getRequesterLang())"},"nlu_entity_binding":{"type":"NLUEntityBinding","allow_text_input":false,"use_confirmation_prompt":false},"request_feedback":false,"skippable":{"type":"Applicability","mode":"script","value":"false"},"skipreprompt":{"type":"Applicability","mode":"script","value":"false"},"metadataScript":"","cardName":"","cardFields":[],"id":"ba8107ffb0ea44d3a7f776f9eb768274","name":"Customer Name","goal_id":"primary","applicability":{"type":"Applicability","mode":"script","value":"(function() { return (function() { return false; })()})()"},"expert_mode":false,"formatType":"Text","validationScript":"","description":""},{"type":"ReferenceChoiceInputPrompt","mode":"glide_record","id":"d293865522b9463f86277908c6b96776","name":"Trnasformer","goal_id":"primary","applicability":{"type":"Applicability","mode":"script","value":"true"},"expert_mode":false,"variable_id":"091eab999db8402fa9bbeb3fe213c97b","message":{"type":"String","mode":"string","value":"gs.getMessageLang(\"Select Transformer\", vaContext.getRequesterLang())"},"request_feedback":false,"skippable":{"type":"Applicability","mode":"script","value":"false"},"metadataScript":"","cardName":"","cardFields":[],"skipreprompt":{"type":"Applicability","mode":"script","value":"false"},"nlu_entity_binding":{"type":"NLUEntityBinding","allow_text_input":false,"use_confirmation_prompt":true},"expression_mode":"simple","no_options_found_message":{"type":"String","mode":"string","value":"gs.getMessageLang(\"empty\", vaContext.getRequesterLang())"},"condition":{"type":"Condition","mode":"glide_query","value":"active=true"},"description":""},{"type":"InputPrompt","variable_id":"5b2e3e09045d44d4b663a149e0ce869c","message":{"type":"String","mode":"string","value":"gs.getMessageLang(\"How can i help you\", vaContext.getRequesterLang())"},"nlu_entity_binding":{"type":"NLUEntityBinding","allow_text_input":false,"use_confirmation_prompt":true},"request_feedback":true,"skippable":{"type":"Applicability","mode":"script","value":"false"},"skipreprompt":{"type":"Applicability","mode":"script","value":"false"},"metadataScript":"","cardName":"","cardFields":[],"id":"59dd99ee8385417088ba50f859229a07","name":"Enter your full name ","goal_id":"primary","applicability":{"type":"Applicability","mode":"script","value":"true"},"expert_mode":false,"formatType":"Text","validationScript":"","description":""}],"edges":[{"type":"Edge","source_node_id":"a052d6d2a3a9454aa5d3856e7c55a575","target_node_id":"ba8107ffb0ea44d3a7f776f9eb768274","id":"132ac8150c0e4302b540fb3c72a7c3f1"},{"type":"Edge","source_node_id":"f984fc3a6bf848b0aafdb76fa5a1da4a","target_node_id":"d4430323d44c445ba6d1f10f358401b4","id":"9d95a39b381d47ba92aff65382cbbc82"},{"type":"Edge","source_node_id":"d4430323d44c445ba6d1f10f358401b4","target_node_id":"d14e44a5d6264ac6acd3647a87c93c22","branch_id":"8e581de79d4f47af8720c6c24b620fc2","id":"24fc10f6963d40aabc0284202fdfa7fa","name":"8e581de79d4f47af8720c6c24b620fc2"},{"type":"Edge","source_node_id":"d14e44a5d6264ac6acd3647a87c93c22","target_node_id":"d293865522b9463f86277908c6b96776","id":"a2ceb73cb33d48f7ad157bfef329aed0"},{"type":"Edge","source_node_id":"d293865522b9463f86277908c6b96776","target_node_id":"a9c2d9428daa4eb1a1f3ad7236c5793d","id":"209727a44bb04c24a92cbe1fd6109664"},{"type":"Edge","source_node_id":"ba8107ffb0ea44d3a7f776f9eb768274","target_node_id":"59dd99ee8385417088ba50f859229a07","id":"7ce49c7d6ca149d3911d99eada2c765a"},{"type":"Edge","source_node_id":"59dd99ee8385417088ba50f859229a07","target_node_id":"f984fc3a6bf848b0aafdb76fa5a1da4a","id":"8fb1e48514f84337adef08af3b99b910"}],"id":"primary"}],"script_variables":[],"glide_variables":[{"type":"Reference","table":"sys_user","auto_select":false,"id":"current-user","name":"user","formatType":"text","secure":false,"sensitive":false,"aiInput":false,"list":false},{"type":"Choice","choices":[{"name":"meter_fault","element":"meter_fault"},{"name":"new_connection","element":"new_connection"},{"name":"power_outage","element":"power_outage"},{"name":"utility_maintenance","element":"utility_maintenance"}],"id":"75aa2ff7691945039354c2613b74faf7","name":"request_type","formatType":"text","secure":false,"sensitive":false,"aiInput":false,"list":false,"label":"Request Type"},{"type":"Choice","choices":[{"name":"agricultural_connection","element":"agricultural_connection"},{"name":"commercial_connection","element":"commercial_connection"},{"name":"domestic_connection","element":"domestic_connection"},{"name":"industrial_connection","element":"industrial_connection"}],"id":"29797b5918bc421cb5182df8ceee12a2","name":"req_sub_type","formatType":"text","secure":false,"sensitive":false,"aiInput":false,"list":false,"label":"Req Sub Type"},{"type":"String","name":"customer_name","list":false,"id":"08cfc0a021cf48dfb7299e6992717a55","formatType":"text","secure":false,"sensitive":false,"aiInput":false},{"type":"Reference","table":"x_2335532_field_0_ufs_xfrmr","reference_qualifier_condition":"active=true","auto_select":false,"id":"091eab999db8402fa9bbeb3fe213c97b","name":"trnasformer","formatType":"text","secure":false,"sensitive":false,"aiInput":false,"list":false},{"type":"String","name":"enter_your_full_name_","list":false,"id":"5b2e3e09045d44d4b663a149e0ce869c","formatType":"Text","validationScript":"","secure":false,"sensitive":false,"aiInput":false}],"applicability":{"type":"Applicability","mode":"script","value":"true"},"roles":[],"scope":"4ca1866fc3f81310e5829d777d0131c5","domain":"global","topic_type":"STANDARD","channels":[],"dialog_acts_enabled":false,"id":"490c4296540953107f448914b60cadee","name":"Test_FSNOC","key_phrases":["Test_FSNOC","test"],"nlu_provider":"","nlu_model":"","nlu_model_label":"","nlu_intent":"","nlu_intent_label":"","flexible_conversation_switching":false,"autopilot_topic":false,"design_categories":[],"triggerable_by_notification":false,"description":"testing","model_type":"nlu_keyword","foundational":false,"modify_confirmation_enabled":false,"context_profiles":[],"title":"Test_FSNOC","library":false,"readOnly":false,"nluMapping":"[]"}</design_definition>
+        <design_topic_id>490c4296540953107f448914b60cadee</design_topic_id>
+        <graph>{
+  "graph_api_version": "1.0.82",
+  "goals": {
+    "primary": {
+      "id": "primary",
+      "trigger": {
+        "type": "primary"
+      },
+      "name": "primary",
+      "applicability": "",
+      "description": "",
+      "nodes": {
+        "a052d6d2a3a9454aa5d3856e7c55a575": {
+          "id": "a052d6d2a3a9454aa5d3856e7c55a575",
+          "stepType": "Start",
+          "name": "Start",
+          "greetingResponse": {
+            "mode": "simple",
+            "value": ""
+          }
+        },
+        "a9c2d9428daa4eb1a1f3ad7236c5793d": {
+          "id": "a9c2d9428daa4eb1a1f3ad7236c5793d",
+          "stepType": "TerminateGoal",
+          "name": "End",
+          "confirmationMessage": {
+            "mode": "simple",
+            "value": ""
+          }
+        },
+        "f984fc3a6bf848b0aafdb76fa5a1da4a": {
+          "name": "Request Type",
+          "prompt": {
+            "value": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "text": "type"
+                  }
+                ]
+              }
+            ],
+            "mode": "simple"
+          },
+          "confirmMessage": {
+            "value": "",
+            "mode": "simple"
+          },
+          "acknowledgeMsg": {
+            "value": "",
+            "mode": "simple"
+          },
+          "applicability": {
+            "value": "",
+            "mode": "query"
+          },
+          "skippable": {
+            "value": "",
+            "mode": "query"
+          },
+          "skipReprompt": {
+            "value": "",
+            "mode": "query"
+          },
+          "defaultValue": {
+            "value": "",
+            "mode": "simple"
+          },
+          "variableId": "75aa2ff7691945039354c2613b74faf7",
+          "detailDescription": "",
+          "id": "f984fc3a6bf848b0aafdb76fa5a1da4a",
+          "stepType": "ChoicePrompt",
+          "hasCardHeader": false,
+          "cardMetadata": {
+            "mode": "card",
+            "metadataScript": "",
+            "cardTemplate": "",
+            "cardFields": {},
+            "cardDefinition": {}
+          },
+          "withNluUserInput": false,
+          "skipIfFulfilled": false
+        },
+        "d4430323d44c445ba6d1f10f358401b4": {
+          "id": "d4430323d44c445ba6d1f10f358401b4",
+          "stepType": "Decision",
+          "name": "Request Catogeory Type"
+        },
+        "d14e44a5d6264ac6acd3647a87c93c22": {
+          "name": "Req Sub Type",
+          "prompt": {
+            "value": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "text": "req"
+                  }
+                ]
+              }
+            ],
+            "mode": "simple"
+          },
+          "confirmMessage": {
+            "value": "",
+            "mode": "simple"
+          },
+          "acknowledgeMsg": {
+            "value": "",
+            "mode": "simple"
+          },
+          "applicability": {
+            "value": "",
+            "mode": "query"
+          },
+          "skippable": {
+            "value": "",
+            "mode": "query"
+          },
+          "skipReprompt": {
+            "value": "",
+            "mode": "query"
+          },
+          "defaultValue": {
+            "value": "",
+            "mode": "simple"
+          },
+          "variableId": "29797b5918bc421cb5182df8ceee12a2",
+          "detailDescription": "",
+          "id": "d14e44a5d6264ac6acd3647a87c93c22",
+          "stepType": "ChoicePrompt",
+          "hasCardHeader": false,
+          "cardMetadata": {
+            "mode": "card",
+            "metadataScript": "",
+            "cardTemplate": "",
+            "cardFields": {},
+            "cardDefinition": {}
+          },
+          "withNluUserInput": false,
+          "skipIfFulfilled": false
+        },
+        "ba8107ffb0ea44d3a7f776f9eb768274": {
+          "id": "ba8107ffb0ea44d3a7f776f9eb768274",
+          "stepType": "SlotFillPrompt",
+          "name": "Customer Name",
+          "type": "string",
+          "withNluUserInput": false,
+          "skipIfFulfilled": true,
+          "variableId": "08cfc0a021cf48dfb7299e6992717a55",
+          "values": {
+            "supportedControlNote": "",
+            "name": "",
+            "variableName": "",
+            "label": "Text 38",
+            "prompt": {
+              "mode": "simple",
+              "value": "Set by NLU"
+            },
+            "inputType": {
+              "format": "Text",
+              "script": ""
+            },
+            "detailDescription": "",
+            "skipIfFulfilled": false,
+            "node_id": "",
+            "variable_name": "",
+            "headerCardNote": "Add cards which may include images or YouTube videos.",
+            "hasCardHeader": false,
+            "cardMetadata": {
+              "mode": "card",
+              "metadataScript": "",
+              "cardTemplate": "",
+              "cardFields": {},
+              "cardDefinition": {}
+            },
+            "helpTextNote": "Add help text that will display from an icon next to the message.",
+            "helpText": false,
+            "helpTextMessage": {
+              "mode": "simple",
+              "value": ""
+            },
+            "secureNote": "User input will be securely masked. For passwords, please use Action inputs instead.",
+            "secure": false,
+            "encryptionHashFunction": "SHA-256",
+            "encryptionSalt": {
+              "value": "MTc5Njk5MjcwMTQ2MyBWQSBEZXNpZ25lciBpcyBhd2Vzb21l",
+              "mode": "simple"
+            },
+            "defaultValueNote": "Define a value for the user response to the prompt. For example, if we already know the user name, the default value might be (Script Variables &gt; Last username).",
+            "defaultValue": {
+              "value": "",
+              "mode": "simple"
+            },
+            "acknowledgeMsg": {
+              "value": "",
+              "mode": "simple"
+            },
+            "confirmMessage": {
+              "value": "",
+              "mode": "simple"
+            },
+            "withNluUserInput": false,
+            "applicabilityNote": "By default, this node will be shown in the conversation and input from the user will be required.",
+            "applicability": {
+              "mode": "script",
+              "value": "(function() { return false; })()"
+            },
+            "skippable": {
+              "value": "",
+              "mode": "query"
+            },
+            "skipReprompt": {
+              "value": "",
+              "mode": "query"
+            }
+          },
+          "hidden": true,
+          "detailDescription": ""
+        },
+        "d293865522b9463f86277908c6b96776": {
+          "name": "Trnasformer",
+          "prompt": {
+            "value": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "text": "Select Transformer"
+                  }
+                ]
+              }
+            ],
+            "mode": "simple"
+          },
+          "confirmMessage": {
+            "value": "",
+            "mode": "simple"
+          },
+          "acknowledgeMsg": {
+            "value": "",
+            "mode": "simple"
+          },
+          "applicability": {
+            "value": "",
+            "mode": "query"
+          },
+          "skippable": {
+            "value": "",
+            "mode": "query"
+          },
+          "skipReprompt": {
+            "value": "",
+            "mode": "query"
+          },
+          "defaultValue": {
+            "value": "",
+            "mode": "simple"
+          },
+          "variableId": "091eab999db8402fa9bbeb3fe213c97b",
+          "detailDescription": "",
+          "id": "d293865522b9463f86277908c6b96776",
+          "stepType": "ReferenceChoicePrompt",
+          "mode": "glide_record",
+          "script": "",
+          "metadataScript": "",
+          "cardData": {},
+          "isMultipleSelect": false,
+          "noRecordsResponseMsg": {
+            "value": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "text": "empty"
+                  }
+                ]
+              }
+            ],
+            "mode": "simple"
+          },
+          "condition": {
+            "mode": "glide_query",
+            "value": "active=true"
+          },
+          "hasCardHeader": false,
+          "cardMetadata": {
+            "mode": "card",
+            "metadataScript": "",
+            "cardTemplate": "",
+            "cardFields": {},
+            "cardDefinition": {}
+          },
+          "withNluUserInput": false,
+          "skipIfFulfilled": false
+        },
+        "59dd99ee8385417088ba50f859229a07": {
+          "id": "59dd99ee8385417088ba50f859229a07",
+          "stepType": "TextPrompt",
+          "name": "Enter your full name ",
+          "prompt": {
+            "value": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "text": "How can i help you "
+                  }
+                ]
+              }
+            ],
+            "mode": "simple"
+          },
+          "confirmMessage": {
+            "value": "",
+            "mode": "simple"
+          },
+          "acknowledgeMsg": {
+            "value": "",
+            "mode": "simple"
+          },
+          "applicability": {
+            "value": "",
+            "mode": "query"
+          },
+          "skippable": {
+            "value": "",
+            "mode": "query"
+          },
+          "skipReprompt": {
+            "value": "",
+            "mode": "query"
+          },
+          "defaultValue": {
+            "value": "",
+            "mode": "simple"
+          },
+          "hasCardHeader": false,
+          "cardMetadata": {
+            "mode": "card",
+            "metadataScript": "",
+            "cardTemplate": "",
+            "cardFields": {},
+            "cardDefinition": {}
+          },
+          "withNluUserInput": false,
+          "skipIfFulfilled": false,
+          "variableId": "5b2e3e09045d44d4b663a149e0ce869c",
+          "detailDescription": "",
+          "inputType": {
+            "format": "Text",
+            "script": ""
+          },
+          "requestFeedback": true
+        }
+      },
+      "edges": [
+        {
+          "id": "132ac8150c0e4302b540fb3c72a7c3f1",
+          "edgeType": "Edge",
+          "source": "a052d6d2a3a9454aa5d3856e7c55a575",
+          "target": "ba8107ffb0ea44d3a7f776f9eb768274",
+          "sourcePort": "",
+          "targetPort": ""
+        },
+        {
+          "id": "9d95a39b381d47ba92aff65382cbbc82",
+          "edgeType": "Edge",
+          "source": "f984fc3a6bf848b0aafdb76fa5a1da4a",
+          "target": "d4430323d44c445ba6d1f10f358401b4",
+          "sourcePort": "",
+          "targetPort": ""
+        },
+        {
+          "id": "24fc10f6963d40aabc0284202fdfa7fa",
+          "edgeType": "Branch",
+          "source": "d4430323d44c445ba6d1f10f358401b4",
+          "target": "d14e44a5d6264ac6acd3647a87c93c22",
+          "sourcePort": "",
+          "targetPort": "",
+          "expression": {
+            "value": "vaInputs.request_type=new_connection",
+            "mode": "query"
+          },
+          "label": "New Connection"
+        },
+        {
+          "id": "a2ceb73cb33d48f7ad157bfef329aed0",
+          "edgeType": "Edge",
+          "source": "d14e44a5d6264ac6acd3647a87c93c22",
+          "target": "d293865522b9463f86277908c6b96776",
+          "sourcePort": "",
+          "targetPort": ""
+        },
+        {
+          "id": "209727a44bb04c24a92cbe1fd6109664",
+          "edgeType": "Edge",
+          "source": "d293865522b9463f86277908c6b96776",
+          "target": "a9c2d9428daa4eb1a1f3ad7236c5793d",
+          "sourcePort": "",
+          "targetPort": ""
+        },
+        {
+          "id": "7ce49c7d6ca149d3911d99eada2c765a",
+          "edgeType": "Edge",
+          "source": "ba8107ffb0ea44d3a7f776f9eb768274",
+          "target": "59dd99ee8385417088ba50f859229a07",
+          "sourcePort": "",
+          "targetPort": ""
+        },
+        {
+          "id": "8fb1e48514f84337adef08af3b99b910",
+          "edgeType": "Edge",
+          "source": "59dd99ee8385417088ba50f859229a07",
+          "target": "f984fc3a6bf848b0aafdb76fa5a1da4a",
+          "sourcePort": "",
+          "targetPort": ""
+        }
+      ]
+    }
+  },
+  "variables": {
+    "current-user": {
+      "category": "vaInputs",
+      "id": "current-user",
+      "label": "User",
+      "name": "user",
+      "table": "sys_user",
+      "varType": "reference"
+    },
+    "75aa2ff7691945039354c2613b74faf7": {
+      "id": "75aa2ff7691945039354c2613b74faf7",
+      "name": "request_type",
+      "label": "Request Type",
+      "varType": "choice",
+      "choices": [
+        {
+          "label": "meter_fault",
+          "value": "meter_fault"
+        },
+        {
+          "label": "new_connection",
+          "value": "new_connection"
+        },
+        {
+          "label": "power_outage",
+          "value": "power_outage",
+          "checked": true,
+          "meta": {}
+        },
+        {
+          "label": "utility_maintenance",
+          "value": "utility_maintenance",
+          "checked": true,
+          "meta": {}
+        }
+      ],
+      "category": "vaInputs",
+      "nodeId": "f984fc3a6bf848b0aafdb76fa5a1da4a",
+      "isHidden": false
+    },
+    "29797b5918bc421cb5182df8ceee12a2": {
+      "id": "29797b5918bc421cb5182df8ceee12a2",
+      "name": "req_sub_type",
+      "label": "Req Sub Type",
+      "varType": "choice",
+      "choices": [
+        {
+          "label": "agricultural_connection",
+          "value": "agricultural_connection"
+        },
+        {
+          "label": "commercial_connection",
+          "value": "commercial_connection"
+        },
+        {
+          "label": "domestic_connection",
+          "value": "domestic_connection",
+          "checked": true,
+          "meta": {}
+        },
+        {
+          "label": "industrial_connection",
+          "value": "industrial_connection",
+          "checked": true,
+          "meta": {}
+        }
+      ],
+      "category": "vaInputs",
+      "nodeId": "d14e44a5d6264ac6acd3647a87c93c22",
+      "isHidden": false
+    },
+    "08cfc0a021cf48dfb7299e6992717a55": {
+      "id": "08cfc0a021cf48dfb7299e6992717a55",
+      "name": "customer_name",
+      "label": "Customer Name",
+      "varType": "string",
+      "category": "vaInputs",
+      "nodeId": "ba8107ffb0ea44d3a7f776f9eb768274",
+      "isHidden": true
+    },
+    "091eab999db8402fa9bbeb3fe213c97b": {
+      "id": "091eab999db8402fa9bbeb3fe213c97b",
+      "name": "trnasformer",
+      "label": "Trnasformer",
+      "varType": "reference",
+      "table": "x_2335532_field_0_ufs_xfrmr",
+      "category": "vaInputs",
+      "autoSelect": false,
+      "autoSelectExpression": "",
+      "nodeId": "d293865522b9463f86277908c6b96776",
+      "isHidden": false
+    },
+    "5b2e3e09045d44d4b663a149e0ce869c": {
+      "id": "5b2e3e09045d44d4b663a149e0ce869c",
+      "name": "enter_your_full_name_",
+      "label": "Enter Your Full Name ",
+      "varType": "string",
+      "secure": false,
+      "category": "vaInputs",
+      "encryptionHashFunction": "SHA-256",
+      "encryptionSalt": {
+        "value": "MTc5Njk5Mzg5NDAxMiBWQSBEZXNpZ25lciBpcyBhd2Vzb21l",
+        "mode": "simple"
+      },
+      "nodeId": "59dd99ee8385417088ba50f859229a07",
+      "isHidden": false
+    }
+  }
+}</graph>
+        <name>Test_FSNOC</name>
+        <sys_class_name>sys_cb_design_topic</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 13:08:45</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>10369ada544953107f448914b60cad7d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FlowTopic</sys_name>
+        <sys_package display_value="Field Service Network Operations Center" source="x_2335532_field_0">4ca1866fc3f81310e5829d777d0131c5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Field Service Network Operations Center">4ca1866fc3f81310e5829d777d0131c5</sys_scope>
+        <sys_update_name>sys_cb_design_topic_10369ada544953107f448914b60cad7d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 13:08:45</sys_updated_on>
+        <type>FlowTopic</type>
+    </sys_cb_design_topic>
+</record_update>
